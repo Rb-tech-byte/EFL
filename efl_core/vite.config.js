@@ -10,18 +10,4 @@ export default defineConfig({
         }),
         react(),
     ],
-    build: {
-        outDir: 'public/build',
-        emptyOutDir: true,
-        chunkSizeWarningLimit: 1500,
-        rollupOptions: {
-            output: {
-                manualChunks(id) {
-                    if (id.includes('node_modules')) {
-                        return 'vendor';
-                    }
-                },
-            },
-        },
-    },
 });

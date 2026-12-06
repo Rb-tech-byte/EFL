@@ -20,10 +20,10 @@ class ApplicationController extends Controller
 
         $program = Program::with('university')->findOrFail($programId);
 
-        // Find existing draft
+        // Find existing application for this program
         $application = Application::where('user_id', Auth::id())
             ->where('program_id', $programId)
-            ->where('status', 'draft')
+            ->latest()
             ->first();
 
         if (!$application) {
@@ -31,9 +31,9 @@ class ApplicationController extends Controller
 
             // Initialize with user data if available
             $initialData = [
-                'first_name' => $user->name, // Simple name split usually better
+                'first_name' => $user->name,
                 'email' => $user->email,
-                'phone' => '', // If user has phone
+                'phone' => '',
             ];
 
             $application = Application::create([
@@ -43,6 +43,28 @@ class ApplicationController extends Controller
                 'data' => $initialData,
                 'current_step' => 1
             ]);
+        }
+
+        return Inertia::render('Application/Apply', [
+            'program' => $program,
+            'application' => $application
+        ]);
+    }
+
+    public function edit(Application $application)
+    {
+        if ($application->user_id !== Auth::id() && Auth::user()?->role !== 'admin') {
+            abort(403);
+        }
+
+        $program = $application->program;
+        if (!$program) {
+            $program = new Program([
+                'title' => $application->data['course'] ?? $application->data['entry_level'] ?? 'Quick Application',
+            ]);
+            $program->setRelation('university', new \App\Models\University([
+                'name' => isset($application->data['country_of_residence']) ? 'LSA Direct (' . $application->data['country_of_residence'] . ')' : 'Liberty Study Abroad',
+            ]));
         }
 
         return Inertia::render('Application/Apply', [
@@ -64,7 +86,7 @@ class ApplicationController extends Controller
         // Handle File Uploads
         $fileKeys = ['passport_file', 'transcript_file', 'english_test_file'];
         foreach ($fileKeys as $key) {
-            $pathKey = $key . '_path';
+            $pathKey = str_replace('_file', '_path', $key);
             if ($request->hasFile("data.{$key}")) {
                 $path = $request->file("data.{$key}")->store("applications/{$application->id}", 'public');
                 $inputData[$pathKey] = '/storage/' . $path;
@@ -74,6 +96,8 @@ class ApplicationController extends Controller
                     unset($inputData[$pathKey]);
                 }
             }
+            // Remove file objects/keys from inputData array before persisting to JSON
+            unset($inputData[$key]);
         }
 
         // Merge recursively or simple merge? Simple merge of top keys usually enough for wizard steps.
@@ -96,6 +120,25 @@ class ApplicationController extends Controller
                 'status' => 'submitted',
                 'submitted_at' => now(),
             ]);
+
+            // 1. Notify the Student
+            \App\Models\SystemNotification::notifyUser(
+                $application->user_id,
+                'Application Submitted 🎓',
+                'Your admission application #' . $application->id . ' has been submitted and is under verification.',
+                'application',
+                route('dashboard')
+            );
+
+            // 2. Notify Staff and Admin
+            \App\Models\SystemNotification::notifyStaffAndAdmins(
+                'New Application Dossier 📑',
+                'Student ' . (Auth::user()?->name ?? 'Applicant') . ' submitted application #' . $application->id . ' for admissions review.',
+                'application',
+                route('admin.applications.show', $application->id),
+                Auth::id()
+            );
+
             return redirect()->route('dashboard')->with('success', 'Application Submitted Successfully!');
         }
 

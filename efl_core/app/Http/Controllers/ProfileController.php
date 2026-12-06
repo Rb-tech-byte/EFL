@@ -45,6 +45,10 @@ class ProfileController extends Controller
      */
     public function destroy(Request $request): RedirectResponse
     {
+        if ($request->user()->role !== 'admin') {
+            abort(403, 'Only administrators are authorized to delete user accounts.');
+        }
+
         $request->validate([
             'password' => ['required', 'current_password'],
         ]);

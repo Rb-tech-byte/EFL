@@ -27,7 +27,7 @@ export default function Welcome({ auth, universities, scholarships, hero, stats,
 
     return (
         <PublicLayout>
-            <Head title="Global Education Redefined - ELF" />
+            <Head title="Global Education Redefined" />
 
             {/* Premium Hero Slider Section - Reduced Height */}
             <section className="relative h-[45vh] w-full overflow-hidden bg-slate-900">

@@ -68,21 +68,62 @@ class ApplicationController extends Controller
         $request->validate([
             'status' => 'required|string|in:draft,submitted,under_review,accepted,rejected',
             'notes' => 'nullable|string',
-            'statement' => 'nullable|string',
+            'program_id' => 'nullable|exists:programs,id',
         ]);
 
-        $data = $application->data ?? [];
-        if ($request->has('statement')) {
-            $data['statement'] = $request->statement;
+        $currentData = $application->data ?? [];
+        $inputData = $request->input('data', []);
+
+        if (!is_array($inputData)) {
+            $inputData = [];
         }
 
-        $application->update([
+        // Handle File Uploads from Admin
+        $fileKeys = ['passport_file', 'transcript_file', 'english_test_file'];
+        foreach ($fileKeys as $key) {
+            $pathKey = str_replace('_file', '_path', $key);
+            if ($request->hasFile("data.{$key}")) {
+                $path = $request->file("data.{$key}")->store("applications/{$application->id}", 'public');
+                $inputData[$pathKey] = '/storage/' . $path;
+            } elseif ($request->hasFile($key)) {
+                $path = $request->file($key)->store("applications/{$application->id}", 'public');
+                $inputData[$pathKey] = '/storage/' . $path;
+            } else {
+                if (isset($inputData[$pathKey]) && empty($inputData[$pathKey]) && !empty($currentData[$pathKey])) {
+                    unset($inputData[$pathKey]);
+                }
+            }
+            unset($inputData[$key]);
+        }
+
+        if ($request->has('statement') && !isset($inputData['statement'])) {
+            $inputData['statement'] = $request->input('statement');
+        }
+
+        $mergedData = array_merge($currentData, $inputData);
+
+        $updatePayload = [
             'status' => $request->status,
             'notes' => $request->notes,
-            'data' => $data,
-        ]);
+            'data' => $mergedData,
+        ];
 
-        return redirect()->back()->with('success', 'Application updated.');
+        if ($request->filled('program_id')) {
+            $updatePayload['program_id'] = $request->program_id;
+        }
+
+        $application->update($updatePayload);
+
+        // Notify student of the updated status
+        \App\Models\SystemNotification::notifyUser(
+            $application->user_id,
+            'Application Status Updated 🔔',
+            'Your university admission application #' . $application->id . ' has been updated to ' . strtoupper(str_replace('_', ' ', $request->status)) . '.',
+            'application',
+            route('dashboard')
+        );
+
+        return redirect()->route('admin.applications.show', $application->id)->with('success', 'Application updated successfully.');
     }
 
     public function destroy(Application $application)

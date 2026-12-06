@@ -92,49 +92,81 @@ export default function ProgramsIndex({ programs, destinations, universitiesList
                 </div>
             </div>
 
-            {/* Use grid for programs */}
-            <div className="bg-white py-16 min-h-screen">
+            {/* Programs Grid */}
+            <div className="bg-slate-50 py-16 min-h-screen">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                         {programs.data.length > 0 ? (
                             programs.data.map((program: any) => (
-                                <div key={program.id} className="bg-white rounded-xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col h-full group">
-                                    {/* Image Placeholder - use different logic or random gradients */}
-                                    <div className="h-48 bg-gray-200 relative overflow-hidden">
-                                        <div className={`absolute inset-0 bg-gradient-to-br ${['from-blue-600 to-indigo-600', 'from-purple-600 to-pink-600', 'from-teal-500 to-emerald-500'][program.id % 3]} opacity-90 group-hover:scale-110 transition-transform duration-700`}></div>
+                                <Link
+                                    key={program.id}
+                                    href={route('programs.show', program.slug)}
+                                    className="group bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 overflow-hidden flex flex-col h-full cursor-pointer relative focus:outline-none focus:ring-2 focus:ring-primary-500"
+                                >
+                                    {/* Card Header & Banner */}
+                                    <div className="h-48 bg-slate-900 relative overflow-hidden">
+                                        <div className={`absolute inset-0 bg-gradient-to-br ${['from-indigo-600 to-blue-700', 'from-purple-600 to-pink-600', 'from-teal-600 to-emerald-600', 'from-amber-600 to-rose-600'][program.id % 4]} opacity-90 group-hover:scale-110 transition-transform duration-700`}></div>
 
-                                        {/* Overlay Content */}
-                                        <div className="absolute inset-0 flex flex-col justify-end p-6">
-                                            <div className="bg-white/20 backdrop-blur-sm w-12 h-12 rounded-lg flex items-center justify-center mb-auto border border-white/30 text-white text-2xl">
-                                                📚
+                                        {/* Floating Badge */}
+                                        <div className="absolute inset-0 flex flex-col justify-between p-6">
+                                            <div className="flex justify-between items-start">
+                                                <div className="bg-white/20 backdrop-blur-md w-12 h-12 rounded-xl flex items-center justify-center border border-white/30 text-white text-2xl shadow-inner">
+                                                    🎓
+                                                </div>
+                                                <span className="px-3 py-1 bg-black/40 backdrop-blur-md text-white text-[11px] font-black uppercase tracking-wider rounded-full border border-white/20">
+                                                    {program.level || 'Degree'}
+                                                </span>
                                             </div>
+
+                                            {program.university?.name && (
+                                                <div className="text-white/90 text-xs font-semibold truncate flex items-center gap-1.5">
+                                                    <span>🏛️</span>
+                                                    <span className="truncate">{program.university.name}</span>
+                                                </div>
+                                            )}
                                         </div>
                                     </div>
 
-                                    <div className="p-6 flex-grow flex flex-col bg-white">
-                                        <h3 className="text-lg font-bold text-gray-900 mb-1 group-hover:text-blue-600 transition-colors">{program.title}</h3>
-                                        <p className="text-sm text-gray-500 mb-4">{program.level}</p>
+                                    {/* Card Body */}
+                                    <div className="p-6 flex-grow flex flex-col justify-between bg-white">
+                                        <div>
+                                            <h3 className="text-lg font-extrabold text-slate-900 mb-2 group-hover:text-primary-600 transition-colors line-clamp-2">
+                                                {program.title}
+                                            </h3>
+                                            <p className="text-xs text-slate-500 font-medium mb-5">
+                                                {program.faculty || 'Faculty of Academic Studies'}
+                                            </p>
 
-                                        <div className="space-y-3 mb-6 mt-auto">
-                                            <div className="flex items-center text-xs text-gray-500">
-                                                <span className="mr-2 w-4">🎓</span>
-                                                {program.level}
-                                            </div>
-                                            <div className="flex items-center text-xs text-gray-500">
-                                                <span className="mr-2 w-4">📍</span>
-                                                {program.university?.name}, {program.university?.country}
-                                            </div>
-                                            <div className="flex items-center text-xs text-gray-500">
-                                                <span className="mr-2 w-4">📅</span>
-                                                Intake: {program.intake_date || 'Rolling Admissions'}
+                                            <div className="space-y-2.5 text-xs text-slate-600 border-t border-slate-100 pt-4">
+                                                <div className="flex items-center">
+                                                    <span className="mr-2.5 text-sm">🎓</span>
+                                                    <span className="font-semibold text-slate-800 mr-1.5">Degree Level:</span>
+                                                    <span>{program.level}</span>
+                                                </div>
+                                                <div className="flex items-center">
+                                                    <span className="mr-2.5 text-sm">📍</span>
+                                                    <span className="font-semibold text-slate-800 mr-1.5">Location:</span>
+                                                    <span className="truncate">{program.university?.country || 'International'}</span>
+                                                </div>
+                                                <div className="flex items-center">
+                                                    <span className="mr-2.5 text-sm">📅</span>
+                                                    <span className="font-semibold text-slate-800 mr-1.5">Intake:</span>
+                                                    <span>{program.intake_date || 'Rolling Admissions'}</span>
+                                                </div>
                                             </div>
                                         </div>
 
-                                        <Link href={route('programs.show', program.slug)} className="text-[#0a1045] font-bold text-sm flex items-center mt-4 group-hover:translate-x-1 transition-transform">
-                                            More Details & Subject <span className="ml-1">→</span>
-                                        </Link>
+                                        {/* Action Bar */}
+                                        <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-primary-600 font-bold text-xs">
+                                            <span className="group-hover:text-primary-700 transition-colors">
+                                                View Program Details & Apply
+                                            </span>
+                                            <span className="w-8 h-8 rounded-full bg-primary-50 group-hover:bg-primary-600 group-hover:text-white flex items-center justify-center transition-all group-hover:translate-x-1">
+                                                →
+                                            </span>
+                                        </div>
                                     </div>
-                                </div>
+                                </Link>
                             ))
                         ) : (
                             <div className="col-span-full text-center py-20 text-gray-500">

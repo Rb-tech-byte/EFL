@@ -34,8 +34,12 @@ class AppointmentController extends Controller
             'time' => 'required',
             'status' => 'required|string',
             'type' => 'required|string',
+            'topic' => 'nullable|string|max:255',
+            'phone' => 'nullable|string|max:50',
+            'university_name' => 'nullable|string|max:255',
+            'communication_channel' => 'nullable|string|max:50',
             'notes' => 'nullable|string',
-            'meeting_link' => 'nullable|url',
+            'meeting_link' => 'nullable|string',
         ]);
 
         Appointment::create($validated);
@@ -52,8 +56,12 @@ class AppointmentController extends Controller
             'time' => 'required',
             'status' => 'required|string',
             'type' => 'required|string',
+            'topic' => 'nullable|string|max:255',
+            'phone' => 'nullable|string|max:50',
+            'university_name' => 'nullable|string|max:255',
+            'communication_channel' => 'nullable|string|max:50',
             'notes' => 'nullable|string',
-            'meeting_link' => 'nullable|url',
+            'meeting_link' => 'nullable|string',
         ]);
 
         $appointment->update($validated);

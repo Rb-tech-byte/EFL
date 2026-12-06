@@ -21,13 +21,13 @@ class StudentController extends Controller
             ->map(function ($app) {
                 return [
                     'id' => $app->id,
-                    'university' => $app->program?->university?->name ?? 'Unknown University',
+                    'university' => $app->program?->university?->name ?? ($app->data['country_of_residence'] ? 'LSA Direct (' . $app->data['country_of_residence'] . ')' : 'Direct Application'),
                     'university_logo' => $app->program?->university?->logo_url ?? null,
-                    'program' => $app->program?->title ?? 'Unknown Program',
+                    'program' => $app->program?->title ?? ($app->data['course'] ?? $app->data['entry_level'] ?? 'Quick Application'),
                     'program_id' => $app->program_id,
                     'status' => $app->status,
                     'status_label' => ucfirst(str_replace('_', ' ', $app->status)),
-                    'date' => $app->created_at->format('M d, Y'),
+                    'date' => $app->created_at ? $app->created_at->format('M d, Y') : '',
                     'data' => $app->data,
                 ];
             });
@@ -110,13 +110,74 @@ class StudentController extends Controller
 
     public function events()
     {
-        // Students see public events or events they are invited to (logic to be improved later)
-        // For now, show public events
-        $events = \App\Models\Event::where('is_public', true)
-            ->latest()
-            ->paginate(12);
+        $userId = Auth::id();
+        $registeredEventIds = \Illuminate\Support\Facades\DB::table('event_registrations')
+            ->where('user_id', $userId)
+            ->pluck('event_id')
+            ->toArray();
 
-        return Inertia::render('Student/Events', ['events' => $events]);
+        $events = \App\Models\Event::where('is_public', true)
+            ->latest('start_time')
+            ->paginate(12)
+            ->through(function ($event) use ($registeredEventIds) {
+                return [
+                    'id' => $event->id,
+                    'title' => $event->title,
+                    'slug' => $event->slug,
+                    'description' => $event->description,
+                    'start_time' => $event->start_time,
+                    'end_time' => $event->end_time,
+                    'location' => $event->location,
+                    'type' => $event->type,
+                    'link' => $event->link,
+                    'is_registered' => in_array($event->id, $registeredEventIds),
+                ];
+            });
+
+        return Inertia::render('Student/Events', [
+            'events' => $events,
+            'myRegistrationsCount' => count($registeredEventIds),
+        ]);
+    }
+
+    public function registerEvent(Request $request, \App\Models\Event $event)
+    {
+        $userId = Auth::id();
+        \Illuminate\Support\Facades\DB::table('event_registrations')->updateOrInsert(
+            ['event_id' => $event->id, 'user_id' => $userId],
+            ['status' => 'registered', 'updated_at' => now(), 'created_at' => now()]
+        );
+
+        // Notify the Student
+        \App\Models\SystemNotification::notifyUser(
+            $userId,
+            'Event RSVP Confirmed 🎟️',
+            'You are registered for ' . $event->title . ' (' . $event->type . '). Join with the session link at start time.',
+            'event',
+            route('student.events')
+        );
+
+        // Notify Staff and Admins
+        \App\Models\SystemNotification::notifyStaffAndAdmins(
+            'New Event Registration 🎙️',
+            'Student ' . (Auth::user()?->name ?? 'Student') . ' registered for event: ' . $event->title . '.',
+            'event',
+            route('student.events'),
+            $userId
+        );
+
+        return redirect()->back()->with('success', 'You have successfully registered for ' . $event->title . '! You can join directly with the meeting link at event time.');
+    }
+
+    public function unregisterEvent(Request $request, \App\Models\Event $event)
+    {
+        $userId = Auth::id();
+        \Illuminate\Support\Facades\DB::table('event_registrations')
+            ->where('event_id', $event->id)
+            ->where('user_id', $userId)
+            ->delete();
+
+        return redirect()->back()->with('success', 'Your registration for ' . $event->title . ' has been cancelled.');
     }
 
     public function messages()
@@ -129,7 +190,7 @@ class StudentController extends Controller
                 'bg_color' => 'bg-blue-100 text-blue-600',
                 'subject' => 'Welcome to Your Portal',
                 'preview' => 'Please complete your profile to start applying...',
-                'body' => 'Welcome to the Education For Liberty platform! We are excited to assist you in your academic journey. Please ensure your profile is fully updated with accurate information to streamline your application process.',
+                'body' => 'Welcome to the Liberty Study Abroad platform! We are excited to assist you in your academic journey. Please ensure your profile is fully updated with accurate information to streamline your application process.',
                 'date' => '1 day ago',
                 'is_read' => false,
                 'attachments' => [

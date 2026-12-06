@@ -178,9 +178,12 @@ export default function EventShow({ event }: { event: any }) {
                                 <p className="text-indigo-200 text-sm leading-relaxed mb-6">
                                     If you have trouble registering or accessing the event, contact our support team.
                                 </p>
-                                <button className="text-white font-bold text-sm bg-white/10 w-full py-3 rounded-xl border border-white/20 hover:bg-white/20 transition-all">
-                                    support@efl-global.com
-                                </button>
+                                <a
+                                    href="mailto:support@libertystudyabroad.com"
+                                    className="block text-center text-white font-bold text-sm bg-white/10 w-full py-3 rounded-xl border border-white/20 hover:bg-white/20 transition-all"
+                                >
+                                    support@libertystudyabroad.com
+                                </a>
                             </div>
                         </div>
                     </div>

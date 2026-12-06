@@ -11,7 +11,7 @@ class SettingsSeeder extends Seeder
     {
         $defaultSettings = [
             // System Settings
-            ['key' => 'site_name', 'value' => 'EducationForLiberty', 'category' => 'system', 'type' => 'text'],
+            ['key' => 'site_name', 'value' => 'Liberty Study Abroad', 'category' => 'system', 'type' => 'text'],
             ['key' => 'site_description', 'value' => 'Your gateway to quality education worldwide', 'category' => 'system', 'type' => 'textarea'],
             ['key' => 'timezone', 'value' => 'UTC', 'category' => 'system', 'type' => 'text'],
             ['key' => 'date_format', 'value' => 'Y-m-d', 'category' => 'system', 'type' => 'text'],
@@ -26,7 +26,7 @@ class SettingsSeeder extends Seeder
             // Payment Settings
             ['key' => 'pesapal_environment', 'value' => 'sandbox', 'category' => 'payment', 'type' => 'text'],
             ['key' => 'offline_payment_enabled', 'value' => 'true', 'category' => 'payment', 'type' => 'boolean'],
-            ['key' => 'offline_payment_instructions', 'value' => '<p>Please make payment to the following bank account:</p><ul><li>Bank: Example Bank</li><li>Account Name: EducationForLiberty</li><li>Account Number: 1234567890</li></ul>', 'category' => 'payment', 'type' => 'richtext'],
+            ['key' => 'offline_payment_instructions', 'value' => '<p>Please make payment to the following bank account:</p><ul><li>Bank: Example Bank</li><li>Account Name: Liberty Study Abroad</li><li>Account Number: 1234567890</li></ul>', 'category' => 'payment', 'type' => 'richtext'],
 
             // Homepage Settings
             ['key' => 'hero_title', 'value' => 'Your Future Starts <br><span class="text-gradient">With Quality Education</span>', 'category' => 'homepage', 'type' => 'richtext'],

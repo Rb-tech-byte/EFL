@@ -11,7 +11,11 @@ use Illuminate\Support\Facades\Storage;
 Route::get('/', function () {
     $universities = \App\Models\University::inRandomOrder()->take(6)->get()->map(function ($uni) {
         if ($uni->logo && !str_starts_with($uni->logo, 'http')) {
-            $uni->logo = asset(Storage::url($uni->logo));
+            if (str_starts_with($uni->logo, '/storage/') || str_starts_with($uni->logo, 'storage/')) {
+                $uni->logo = asset(ltrim($uni->logo, '/'));
+            } else {
+                $uni->logo = asset(Storage::url($uni->logo));
+            }
         }
         return $uni;
     });
@@ -72,7 +76,7 @@ Route::get('/', function () {
             'announcement' => $settings['hero_announcement'] ?? 'Spring 2026 Intake Now Open',
             'backgrounds' => isset($settings['hero_backgrounds']) ? explode(',', $settings['hero_backgrounds']) : [$settings['hero_background'] ?? null],
             'cta_title' => $settings['cta_title'] ?? 'Ready to Shape Your <br /><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-indigo-600">Global Future?</span>',
-            'cta_subtitle' => $settings['cta_subtitle'] ?? 'Join thousands of students achieving their dreams with EducationForLiberty. Expert guidance is just a click away.',
+            'cta_subtitle' => $settings['cta_subtitle'] ?? 'Join thousands of students achieving their dreams with Liberty Study Abroad. Expert guidance is just a click away.',
             'cta_badge' => $settings['cta_badge'] ?? 'Start Your Journey',
             'features_title' => $settings['features_title'] ?? 'Simplified Admissions, <span class="text-primary-600">Global Success.</span>',
             'features_subtitle' => $settings['features_subtitle'] ?? 'We\'ve partnered with top-tier institutions to provide you with a direct, transparent, and successful application journey.',
@@ -110,9 +114,25 @@ Route::get('/blog', [\App\Http\Controllers\PublicController::class, 'blog'])->na
 Route::get('/events', [\App\Http\Controllers\PublicController::class, 'events'])->name('events.index');
 Route::get('/blog/{slug}', [\App\Http\Controllers\PublicController::class, 'blogShow'])->name('blog.show');
 Route::get('/events/{slug}', [\App\Http\Controllers\PublicController::class, 'eventShow'])->name('events.show');
-Route::get('/appointments', function () {
-    return redirect()->route('student.appointments');
-});
+Route::post('/enquire', [PublicController::class, 'storeEnquiry'])->name('public.enquire');
+Route::get('/appointments', [PublicController::class, 'appointments'])->name('appointments.index');
+Route::post('/appointments', [PublicController::class, 'storeAppointment'])->name('appointments.store');
+
+Route::get('/faq', [PublicController::class, 'faq'])->name('faq');
+Route::get('/privacy', [PublicController::class, 'privacy'])->name('privacy');
+Route::get('/terms', [PublicController::class, 'terms'])->name('terms');
+Route::get('/cookies', [PublicController::class, 'cookies'])->name('cookies');
+Route::get('/student-portal', [PublicController::class, 'studentPortal'])->name('student-portal');
+Route::get('/success-center', [PublicController::class, 'successCenter'])->name('success-center');
+Route::get('/short-courses', [PublicController::class, 'shortCourses'])->name('short-courses');
+Route::get('/online-degrees', [PublicController::class, 'onlineDegrees'])->name('online-degrees');
+Route::get('/process/how-to-apply', [PublicController::class, 'howToApply'])->name('process.howToApply');
+Route::get('/process/requirements', [PublicController::class, 'requirements'])->name('process.requirements');
+Route::get('/process/deadlines', [PublicController::class, 'deadlines'])->name('process.deadlines');
+Route::get('/process/visa', [PublicController::class, 'visa'])->name('process.visa');
+Route::get('/process/financing', [PublicController::class, 'financing'])->name('process.financing');
+Route::get('/contact', [PublicController::class, 'contact'])->name('contact');
+Route::post('/contact', [PublicController::class, 'storeContact'])->name('contact.store');
 
 Route::get('/shop', [\App\Http\Controllers\Shop\BookController::class, 'index'])->name('shop.index');
 Route::get('/shop/{slug}', [\App\Http\Controllers\Shop\BookController::class, 'show'])->name('shop.show');
@@ -133,8 +153,15 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
+    // Notification API Endpoints
+    Route::get('/api/notifications', [\App\Http\Controllers\NotificationController::class, 'index'])->name('notifications.index');
+    Route::post('/api/notifications/{id}/read', [\App\Http\Controllers\NotificationController::class, 'markAsRead'])->name('notifications.read');
+    Route::post('/api/notifications/read-all', [\App\Http\Controllers\NotificationController::class, 'markAllAsRead'])->name('notifications.readAll');
+    Route::delete('/api/notifications/{id}', [\App\Http\Controllers\NotificationController::class, 'destroy'])->name('notifications.destroy');
+
     // Application Routes
     Route::get('/apply', [\App\Http\Controllers\ApplicationController::class, 'create'])->name('application.create');
+    Route::get('/application/{application}/edit', [\App\Http\Controllers\ApplicationController::class, 'edit'])->name('application.edit');
     Route::patch('/application/{application}', [\App\Http\Controllers\ApplicationController::class, 'update'])->name('application.update');
 
     // Generic Message Routes (accessible by all authenticated users)
@@ -152,7 +179,7 @@ Route::middleware('auth')->group(function () {
 
         // New Resources
         Route::resource('appointments', \App\Http\Controllers\Admin\AppointmentController::class)->names('admin.appointments');
-        Route::resource('payments', \App\Http\Controllers\Admin\PaymentController::class)->names('admin.payments');
+        Route::get('payments', [\App\Http\Controllers\Admin\PaymentController::class, 'index'])->name('admin.payments.index');
         Route::resource('events', \App\Http\Controllers\Admin\EventController::class)->names('admin.events');
         Route::resource('posts', \App\Http\Controllers\Admin\PostController::class)->names('admin.posts'); // Assuming PostController
 
@@ -223,8 +250,6 @@ Route::middleware('auth')->group(function () {
         Route::get('reviews', [\App\Http\Controllers\Admin\ReviewController::class, 'index'])->name('admin.reviews.index');
         Route::patch('reviews/{id}/approve', [\App\Http\Controllers\Admin\ReviewController::class, 'approve'])->name('admin.reviews.approve');
         Route::delete('reviews/{id}', [\App\Http\Controllers\Admin\ReviewController::class, 'destroy'])->name('admin.reviews.destroy');
-
-        Route::get('payments', [\App\Http\Controllers\Admin\PaymentController::class, 'index'])->name('admin.payments.index');
     });
 
     // Staff Routes
@@ -253,6 +278,8 @@ Route::middleware('auth')->group(function () {
         Route::get('/student/appointments', [\App\Http\Controllers\StudentController::class, 'appointments'])->name('student.appointments');
         Route::post('/student/appointments', [\App\Http\Controllers\StudentController::class, 'storeAppointment'])->name('student.appointments.store');
         Route::get('/student/events', [\App\Http\Controllers\StudentController::class, 'events'])->name('student.events');
+        Route::post('/student/events/{event}/register', [\App\Http\Controllers\StudentController::class, 'registerEvent'])->name('student.events.register');
+        Route::delete('/student/events/{event}/unregister', [\App\Http\Controllers\StudentController::class, 'unregisterEvent'])->name('student.events.unregister');
         Route::get('/student/blog', [\App\Http\Controllers\StudentController::class, 'blog'])->name('student.blog');
 
 

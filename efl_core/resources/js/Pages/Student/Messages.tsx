@@ -331,7 +331,7 @@ export default function Messages({ messages, advisors, auth }: any) {
                                     <div className="w-32 h-32 bg-gray-200 rounded-full flex items-center justify-center mb-6">
                                         <svg className="w-16 h-16 text-gray-400" fill="currentColor" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" /></svg>
                                     </div>
-                                    <h3 className="text-2xl font-light text-gray-700 mb-2">EducationForLiberty Web</h3>
+                                    <h3 className="text-2xl font-light text-gray-700 mb-2">Liberty Study Abroad Web</h3>
                                     <p className="text-sm">Send and receive messages with {auth.user.role === 'student' ? 'your advisors' : 'students'}.</p>
                                     <p className="text-sm mt-4 text-gray-400 flex items-center gap-1"><span className="text-xs">🔒</span> End-to-end encrypted</p>
 

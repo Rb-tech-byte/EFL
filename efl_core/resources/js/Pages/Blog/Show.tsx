@@ -56,10 +56,10 @@ export default function PostShow({ post }: { post: any }) {
                                 <h3 className="text-sm font-bold text-slate-400 uppercase tracking-widest mb-6">Published by</h3>
                                 <div className="flex items-center gap-4 mb-4">
                                     <div className="w-12 h-12 rounded-2xl bg-blue-600 flex items-center justify-center text-white font-bold text-xl">
-                                        {post.author?.name?.charAt(0) || 'E'}
+                                        {post.author?.name?.charAt(0) || 'L'}
                                     </div>
                                     <div>
-                                        <div className="font-bold text-slate-900">{post.author?.name || 'Education For Liberty'}</div>
+                                        <div className="font-bold text-slate-900">{post.author?.name || 'Liberty Study Abroad'}</div>
                                         <div className="text-xs text-slate-500 font-medium">Editorial Team</div>
                                     </div>
                                 </div>

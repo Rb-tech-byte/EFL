@@ -5,9 +5,16 @@ import InputLabel from '@/Components/InputLabel';
 import TextInput from '@/Components/TextInput';
 import PrimaryButton from '@/Components/PrimaryButton';
 import SecondaryButton from '@/Components/SecondaryButton';
+import DocumentPreviewModal from '@/Components/DocumentPreviewModal';
 
 export default function Apply({ program, application, auth }: any) {
     const steps = ['Personal Details', 'Academic History', 'Documents', 'Review'];
+
+    const [docModal, setDocModal] = useState<{ show: boolean; title: string; url: string | null }>({
+        show: false,
+        title: '',
+        url: null,
+    });
 
     // Initial data setup
     const { data, setData, post, processing, errors, transform } = useForm({
@@ -29,6 +36,9 @@ export default function Apply({ program, application, auth }: any) {
             prev_qualification: application.data?.prev_qualification || '',
             completion_year: application.data?.completion_year || '',
             gpa: application.data?.gpa || '',
+            grading_system: application.data?.grading_system || 'gpa_4',
+            max_scale: application.data?.max_scale || '4.0',
+            academic_rank: application.data?.academic_rank || '',
 
             statement: application.data?.statement || '',
 
@@ -139,25 +149,156 @@ export default function Apply({ program, application, auth }: any) {
                 );
             case 2:
                 return (
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div className="col-span-2">
-                            <h3 className="font-semibold text-lg mb-2">Previous Education</h3>
+                    <div className="space-y-6">
+                        <div className="border-b border-gray-200 pb-3">
+                            <h3 className="font-extrabold text-lg text-slate-900 flex items-center gap-2">
+                                <span>🎓</span> Previous Education & Academic Records
+                            </h3>
+                            <p className="text-xs text-gray-500 mt-1">
+                                Enter your academic qualifications, grading system, and scores. You can enter letters (e.g. A*, Distinction), numbers (e.g. 3.85, 85%), or marks.
+                            </p>
                         </div>
-                        <div>
-                            <InputLabel htmlFor="prev_institution" value="Institution Name" />
-                            <TextInput id="prev_institution" value={data.data.prev_institution} onChange={e => updateField('prev_institution', e.target.value)} className="mt-1 block w-full" placeholder="e.g. High School Name" />
-                        </div>
-                        <div>
-                            <InputLabel htmlFor="prev_qualification" value="Qualification" />
-                            <TextInput id="prev_qualification" value={data.data.prev_qualification} onChange={e => updateField('prev_qualification', e.target.value)} className="mt-1 block w-full" placeholder="e.g. A Levels, IB, HSC" />
-                        </div>
-                        <div>
-                            <InputLabel htmlFor="completion_year" value="Completion Year" />
-                            <TextInput id="completion_year" value={data.data.completion_year} onChange={e => updateField('completion_year', e.target.value)} className="mt-1 block w-full" />
-                        </div>
-                        <div>
-                            <InputLabel htmlFor="gpa" value="GPA / Percentage" />
-                            <TextInput id="gpa" value={data.data.gpa} onChange={e => updateField('gpa', e.target.value)} className="mt-1 block w-full" />
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <InputLabel htmlFor="prev_institution" value="Previous Institution Name *" />
+                                <TextInput
+                                    id="prev_institution"
+                                    value={data.data.prev_institution}
+                                    onChange={e => updateField('prev_institution', e.target.value)}
+                                    className="mt-1 block w-full"
+                                    placeholder="e.g. High School Name / University"
+                                />
+                            </div>
+
+                            <div>
+                                <InputLabel htmlFor="prev_qualification" value="Highest Qualification *" />
+                                <TextInput
+                                    id="prev_qualification"
+                                    value={data.data.prev_qualification}
+                                    onChange={e => updateField('prev_qualification', e.target.value)}
+                                    className="mt-1 block w-full"
+                                    placeholder="e.g. High School Diploma, A Levels, IB, Bachelor's"
+                                />
+                            </div>
+
+                            <div>
+                                <InputLabel htmlFor="completion_year" value="Completion Year *" />
+                                <TextInput
+                                    id="completion_year"
+                                    value={data.data.completion_year}
+                                    onChange={e => updateField('completion_year', e.target.value)}
+                                    className="mt-1 block w-full"
+                                    placeholder="e.g. 2024"
+                                />
+                            </div>
+
+                            <div>
+                                <InputLabel htmlFor="grading_system" value="Grading Scale / Format *" />
+                                <select
+                                    id="grading_system"
+                                    value={data.data.grading_system || 'gpa_4'}
+                                    onChange={e => {
+                                        const val = e.target.value;
+                                        let defaultMax = '4.0';
+                                        if (val === 'gpa_5') defaultMax = '5.0';
+                                        if (val === 'cgpa_10') defaultMax = '10.0';
+                                        if (val === 'percentage') defaultMax = '100%';
+                                        if (val === 'ib') defaultMax = '45';
+                                        if (val === 'letter' || val === 'honours') defaultMax = 'N/A';
+
+                                        setData('data', {
+                                            ...data.data,
+                                            grading_system: val,
+                                            max_scale: defaultMax
+                                        });
+                                    }}
+                                    className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-md shadow-sm text-sm"
+                                >
+                                    <option value="gpa_4">GPA 4.0 Scale (e.g. 3.8 / 4.0)</option>
+                                    <option value="gpa_5">GPA 5.0 Scale (e.g. 4.5 / 5.0)</option>
+                                    <option value="cgpa_10">10.0 CGPA Scale (e.g. 8.9 / 10.0)</option>
+                                    <option value="percentage">Percentage & Marks % (e.g. 88%)</option>
+                                    <option value="letter">Letter Grade (e.g. A+, A*, Distinction)</option>
+                                    <option value="honours">UK / Commonwealth Honours (e.g. 1st Class, 2:1)</option>
+                                    <option value="ib">IB Points / A-Levels / Custom Marks (e.g. 38/45, A*AA)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <InputLabel htmlFor="gpa" value="GPA / Grade / Marks / Score *" />
+                                <TextInput
+                                    id="gpa"
+                                    value={data.data.gpa}
+                                    onChange={e => updateField('gpa', e.target.value)}
+                                    className="mt-1 block w-full font-bold"
+                                    placeholder={
+                                        data.data.grading_system === 'letter'
+                                            ? 'e.g. A*, A+, Distinction'
+                                            : (data.data.grading_system === 'honours'
+                                                ? 'e.g. First Class Honours (1st)'
+                                                : (data.data.grading_system === 'percentage'
+                                                    ? 'e.g. 88.5%'
+                                                    : 'e.g. 3.85'))
+                                    }
+                                />
+
+                                {/* Quick Selection Pills for Letter Grades */}
+                                {data.data.grading_system === 'letter' && (
+                                    <div className="mt-2 flex flex-wrap gap-1.5 items-center">
+                                        <span className="text-[10px] text-gray-500 font-bold mr-1">Quick Select:</span>
+                                        {['A*', 'A+', 'A', 'A-', 'B+', 'B', 'Distinction', 'Merit', 'Pass'].map((badge) => (
+                                            <button
+                                                key={badge}
+                                                type="button"
+                                                onClick={() => updateField('gpa', badge)}
+                                                className={`px-2 py-0.5 text-xs font-bold rounded-md border transition ${data.data.gpa === badge ? 'bg-primary-600 text-white border-primary-600' : 'bg-gray-100 text-gray-700 hover:bg-gray-200 border-gray-200'}`}
+                                            >
+                                                {badge}
+                                            </button>
+                                        ))}
+                                    </div>
+                                )}
+
+                                {/* Quick Selection Pills for Honours */}
+                                {data.data.grading_system === 'honours' && (
+                                    <div className="mt-2 flex flex-wrap gap-1.5 items-center">
+                                        <span className="text-[10px] text-gray-500 font-bold mr-1">Quick Select:</span>
+                                        {['First Class (1st)', 'Upper Second (2:1)', 'Lower Second (2:2)', 'Third Class (3rd)', 'Distinction'].map((badge) => (
+                                            <button
+                                                key={badge}
+                                                type="button"
+                                                onClick={() => updateField('gpa', badge)}
+                                                className={`px-2 py-0.5 text-xs font-bold rounded-md border transition ${data.data.gpa === badge ? 'bg-primary-600 text-white border-primary-600' : 'bg-gray-100 text-gray-700 hover:bg-gray-200 border-gray-200'}`}
+                                            >
+                                                {badge}
+                                            </button>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+
+                            <div>
+                                <InputLabel htmlFor="max_scale" value="Grading Scale Maximum / Out Of (Optional)" />
+                                <TextInput
+                                    id="max_scale"
+                                    value={data.data.max_scale || ''}
+                                    onChange={e => updateField('max_scale', e.target.value)}
+                                    className="mt-1 block w-full"
+                                    placeholder="e.g. 4.0, 100%, 5.0, 45"
+                                />
+                            </div>
+
+                            <div className="col-span-2">
+                                <InputLabel htmlFor="academic_rank" value="Academic Standing / Honours / Distinction (Optional)" />
+                                <TextInput
+                                    id="academic_rank"
+                                    value={data.data.academic_rank || ''}
+                                    onChange={e => updateField('academic_rank', e.target.value)}
+                                    className="mt-1 block w-full"
+                                    placeholder="e.g. Top 5% of class, Dean's List, Valedictorian, Division 1 with Distinction"
+                                />
+                            </div>
                         </div>
                     </div>
                 );
@@ -178,22 +319,52 @@ export default function Apply({ program, application, auth }: any) {
                             <h3 className="font-semibold text-lg mb-4">Documents Upload</h3>
 
                             <div className="grid grid-cols-1 gap-4">
-                                <div className="border p-4 rounded bg-gray-50">
-                                    <InputLabel htmlFor="passport_file" value="Passport Copy" />
-                                    <input type="file" id="passport_file" onChange={e => handleFileChange('passport_file', e)} className="mt-2" />
-                                    {data.data.passport_path && <p className="text-green-600 text-sm mt-1">✓ File uploaded: <a href={data.data.passport_path} target="_blank" className="underline">View</a></p>}
+                                <div className="border p-4 rounded bg-gray-50 flex items-center justify-between">
+                                    <div>
+                                        <InputLabel htmlFor="passport_file" value="Passport Copy" />
+                                        <input type="file" id="passport_file" onChange={e => handleFileChange('passport_file', e)} className="mt-2 text-xs" />
+                                    </div>
+                                    {data.data.passport_path && (
+                                        <button
+                                            type="button"
+                                            onClick={() => setDocModal({ show: true, title: 'Passport Document', url: data.data.passport_path })}
+                                            className="px-3 py-1.5 bg-indigo-50 border border-indigo-200 text-indigo-700 font-bold text-xs rounded hover:bg-indigo-100 transition cursor-pointer"
+                                        >
+                                            👁️ Preview Document
+                                        </button>
+                                    )}
                                 </div>
 
-                                <div className="border p-4 rounded bg-gray-50">
-                                    <InputLabel htmlFor="transcript_file" value="Academic Transcripts" />
-                                    <input type="file" id="transcript_file" onChange={e => handleFileChange('transcript_file', e)} className="mt-2" />
-                                    {data.data.transcript_path && <p className="text-green-600 text-sm mt-1">✓ File uploaded: <a href={data.data.transcript_path} target="_blank" className="underline">View</a></p>}
+                                <div className="border p-4 rounded bg-gray-50 flex items-center justify-between">
+                                    <div>
+                                        <InputLabel htmlFor="transcript_file" value="Academic Transcripts" />
+                                        <input type="file" id="transcript_file" onChange={e => handleFileChange('transcript_file', e)} className="mt-2 text-xs" />
+                                    </div>
+                                    {data.data.transcript_path && (
+                                        <button
+                                            type="button"
+                                            onClick={() => setDocModal({ show: true, title: 'Academic Transcripts', url: data.data.transcript_path })}
+                                            className="px-3 py-1.5 bg-indigo-50 border border-indigo-200 text-indigo-700 font-bold text-xs rounded hover:bg-indigo-100 transition cursor-pointer"
+                                        >
+                                            👁️ Preview Document
+                                        </button>
+                                    )}
                                 </div>
 
-                                <div className="border p-4 rounded bg-gray-50">
-                                    <InputLabel htmlFor="english_test_file" value="English Test Result (IELTS/TOEFL)" />
-                                    <input type="file" id="english_test_file" onChange={e => handleFileChange('english_test_file', e)} className="mt-2" />
-                                    {data.data.english_test_path && <p className="text-green-600 text-sm mt-1">✓ File uploaded: <a href={data.data.english_test_path} target="_blank" className="underline">View</a></p>}
+                                <div className="border p-4 rounded bg-gray-50 flex items-center justify-between">
+                                    <div>
+                                        <InputLabel htmlFor="english_test_file" value="English Test Result (IELTS/TOEFL)" />
+                                        <input type="file" id="english_test_file" onChange={e => handleFileChange('english_test_file', e)} className="mt-2 text-xs" />
+                                    </div>
+                                    {data.data.english_test_path && (
+                                        <button
+                                            type="button"
+                                            onClick={() => setDocModal({ show: true, title: 'English Test Result', url: data.data.english_test_path })}
+                                            className="px-3 py-1.5 bg-indigo-50 border border-indigo-200 text-indigo-700 font-bold text-xs rounded hover:bg-indigo-100 transition cursor-pointer"
+                                        >
+                                            👁️ Preview Document
+                                        </button>
+                                    )}
                                 </div>
                             </div>
                         </div>
@@ -208,7 +379,25 @@ export default function Apply({ program, application, auth }: any) {
                                 <div><span className="font-bold">Name:</span> {data.data.first_name} {data.data.last_name}</div>
                                 <div><span className="font-bold">Email:</span> {data.data.email}</div>
                                 <div><span className="font-bold">Program:</span> {program.title}</div>
-                                <div><span className="font-bold">University:</span> {program.university.name}</div>
+                                <div><span className="font-bold">University:</span> {program.university?.name}</div>
+                            </div>
+                            <hr />
+                            <div className="space-y-2">
+                                <h4 className="font-bold text-sm text-slate-800 uppercase tracking-wider">Previous Education & Grades</h4>
+                                <div className="grid grid-cols-2 gap-2 text-sm">
+                                    <div><span className="font-semibold text-gray-600">Institution:</span> {data.data.prev_institution || 'N/A'}</div>
+                                    <div><span className="font-semibold text-gray-600">Qualification:</span> {data.data.prev_qualification || 'N/A'}</div>
+                                    <div><span className="font-semibold text-gray-600">Graduation Year:</span> {data.data.completion_year || 'N/A'}</div>
+                                    <div>
+                                        <span className="font-semibold text-gray-600">GPA / Grade / Marks:</span>{' '}
+                                        <span className="font-bold text-primary-700 bg-primary-50 px-2.5 py-0.5 rounded border border-primary-200">
+                                            {data.data.gpa || 'N/A'} {data.data.max_scale && data.data.max_scale !== 'N/A' ? `(Scale: ${data.data.max_scale})` : ''}
+                                        </span>
+                                    </div>
+                                    {data.data.academic_rank && (
+                                        <div className="col-span-2"><span className="font-semibold text-gray-600">Honours / Standing:</span> {data.data.academic_rank}</div>
+                                    )}
+                                </div>
                             </div>
                             <hr />
                             <div>
@@ -217,10 +406,43 @@ export default function Apply({ program, application, auth }: any) {
                             </div>
                             <div>
                                 <span className="font-bold">Documents:</span>
-                                <ul className="list-disc pl-5 mt-1">
-                                    <li>Passport: {data.data.passport_path ? 'Uploaded' : 'Pending'}</li>
-                                    <li>Transcripts: {data.data.transcript_path ? 'Uploaded' : 'Pending'}</li>
-                                    <li>English Test: {data.data.english_test_path ? 'Uploaded' : 'Pending'}</li>
+                                <ul className="space-y-2 mt-2">
+                                    <li className="flex items-center justify-between bg-white border p-3 rounded">
+                                        <span>Passport Copy</span>
+                                        {data.data.passport_path ? (
+                                            <button
+                                                type="button"
+                                                onClick={() => setDocModal({ show: true, title: 'Passport Document', url: data.data.passport_path })}
+                                                className="px-3 py-1 bg-indigo-50 border border-indigo-200 text-indigo-700 font-bold text-xs rounded cursor-pointer"
+                                            >
+                                                👁️ Preview
+                                            </button>
+                                        ) : <span className="text-xs text-amber-600 font-semibold bg-amber-50 px-2 py-0.5 rounded">Pending</span>}
+                                    </li>
+                                    <li className="flex items-center justify-between bg-white border p-3 rounded">
+                                        <span>Academic Transcripts</span>
+                                        {data.data.transcript_path ? (
+                                            <button
+                                                type="button"
+                                                onClick={() => setDocModal({ show: true, title: 'Academic Transcripts', url: data.data.transcript_path })}
+                                                className="px-3 py-1 bg-indigo-50 border border-indigo-200 text-indigo-700 font-bold text-xs rounded cursor-pointer"
+                                            >
+                                                👁️ Preview
+                                            </button>
+                                        ) : <span className="text-xs text-amber-600 font-semibold bg-amber-50 px-2 py-0.5 rounded">Pending</span>}
+                                    </li>
+                                    <li className="flex items-center justify-between bg-white border p-3 rounded">
+                                        <span>English Test Result</span>
+                                        {data.data.english_test_path ? (
+                                            <button
+                                                type="button"
+                                                onClick={() => setDocModal({ show: true, title: 'English Test Result', url: data.data.english_test_path })}
+                                                className="px-3 py-1 bg-indigo-50 border border-indigo-200 text-indigo-700 font-bold text-xs rounded cursor-pointer"
+                                            >
+                                                👁️ Preview
+                                            </button>
+                                        ) : <span className="text-xs text-amber-600 font-semibold bg-amber-50 px-2 py-0.5 rounded">Pending</span>}
+                                    </li>
                                 </ul>
                             </div>
                         </div>
@@ -252,27 +474,37 @@ export default function Apply({ program, application, auth }: any) {
                         </div>
                     </div>
 
-                    <div className="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
+                    {/* Step Content */}
+                    <div className="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6 mb-6">
                         {renderStep()}
+                    </div>
 
-                        <div className="mt-8 flex justify-between">
-                            <SecondaryButton onClick={prevStep} disabled={data.current_step === 1 || processing}>
-                                Previous
-                            </SecondaryButton>
+                    {/* Navigation Buttons */}
+                    <div className="flex justify-between">
+                        <SecondaryButton onClick={prevStep} disabled={data.current_step === 1 || processing}>
+                            Previous
+                        </SecondaryButton>
 
-                            {data.current_step < steps.length ? (
-                                <PrimaryButton onClick={nextStep} disabled={processing}>
-                                    Next Step
-                                </PrimaryButton>
-                            ) : (
-                                <PrimaryButton onClick={finalSubmit} disabled={processing} className="bg-primary-600 hover:bg-primary-700">
-                                    Submit Application
-                                </PrimaryButton>
-                            )}
-                        </div>
+                        {data.current_step < steps.length ? (
+                            <PrimaryButton onClick={nextStep} disabled={processing}>
+                                Save & Next
+                            </PrimaryButton>
+                        ) : (
+                            <PrimaryButton onClick={finalSubmit} disabled={processing} className="bg-green-600 hover:bg-green-700">
+                                Submit Application
+                            </PrimaryButton>
+                        )}
                     </div>
                 </div>
             </div>
+
+            {/* Document Format Preview Modal */}
+            <DocumentPreviewModal
+                show={docModal.show}
+                title={docModal.title}
+                fileUrl={docModal.url}
+                onClose={() => setDocModal({ ...docModal, show: false })}
+            />
         </AuthenticatedLayout>
     );
 }

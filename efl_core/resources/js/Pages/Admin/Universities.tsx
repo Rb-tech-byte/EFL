@@ -57,6 +57,52 @@ interface University {
     stories: any[];
 }
 
+function parseAdminVideoUrl(url: string | null | undefined): { isEmbed: boolean; embedUrl: string; isDirectVideo: boolean } | null {
+    if (!url) return null;
+    const trimmed = url.trim();
+    if (!trimmed) return null;
+
+    const ytMatch = trimmed.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=|shorts\/))([\w-]{11})/);
+    if (ytMatch && ytMatch[1]) {
+        return {
+            isEmbed: true,
+            embedUrl: `https://www.youtube.com/embed/${ytMatch[1]}`,
+            isDirectVideo: false,
+        };
+    }
+
+    const vimeoMatch = trimmed.match(/(?:vimeo\.com\/(?:channels\/(?:\w+\/)?|groups\/([^\/]*)\/videos\/|album\/(\d+)\/video\/|video\/|)(\d+))/);
+    if (vimeoMatch && vimeoMatch[3]) {
+        return {
+            isEmbed: true,
+            embedUrl: `https://player.vimeo.com/video/${vimeoMatch[3]}`,
+            isDirectVideo: false,
+        };
+    }
+
+    if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(trimmed)) {
+        return {
+            isEmbed: false,
+            embedUrl: trimmed,
+            isDirectVideo: true,
+        };
+    }
+
+    if (trimmed.includes('embed') || trimmed.includes('player.')) {
+        return {
+            isEmbed: true,
+            embedUrl: trimmed,
+            isDirectVideo: false,
+        };
+    }
+
+    return {
+        isEmbed: true,
+        embedUrl: trimmed,
+        isDirectVideo: false,
+    };
+}
+
 export default function Universities({ universities }: { universities: University[] }) {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [editingUni, setEditingUni] = useState<University | null>(null);
@@ -565,17 +611,49 @@ export default function Universities({ universities }: { universities: Universit
                                                     )}
                                                 </div>
 
-                                                <div>
+                                                <div className="space-y-2">
                                                     <InputLabel htmlFor="video_url" value="Campus Tour Video URL" />
                                                     <TextInput
                                                         id="video_url"
                                                         value={data.video_url}
                                                         onChange={(e) => setData('video_url', e.target.value)}
                                                         className="mt-1 block w-full"
-                                                        placeholder="https://youtube.com/watch?v=..."
+                                                        placeholder="e.g. https://www.youtube.com/watch?v=cfFNHAxKUSM or Vimeo / MP4"
                                                     />
                                                     <InputError message={errors.video_url} className="mt-2" />
-                                                    <p className="mt-1 text-xs text-gray-500">YouTube or Vimeo URL for campus tour video</p>
+                                                    <p className="mt-1 text-xs text-gray-500">Supports YouTube (watch, embed, youtu.be, shorts), Vimeo, or direct MP4 video link</p>
+
+                                                    {/* Live Interactive Video Preview */}
+                                                    {(() => {
+                                                        const adminVideo = parseAdminVideoUrl(data.video_url);
+                                                        if (!adminVideo) return null;
+                                                        return (
+                                                            <div className="mt-3 p-3 bg-gray-900 rounded-xl border border-gray-700 space-y-2">
+                                                                <div className="flex items-center justify-between text-xs text-gray-300 font-semibold">
+                                                                    <span className="flex items-center gap-1.5 text-green-400">
+                                                                        <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                                                                        Live Video Preview Ready
+                                                                    </span>
+                                                                    <a href={data.video_url} target="_blank" rel="noopener noreferrer" className="text-indigo-400 hover:underline">
+                                                                        Test Link ↗
+                                                                    </a>
+                                                                </div>
+                                                                <div className="aspect-video w-full rounded-lg overflow-hidden bg-black border border-gray-800">
+                                                                    {adminVideo.isDirectVideo ? (
+                                                                        <video src={adminVideo.embedUrl} controls className="w-full h-full" />
+                                                                    ) : (
+                                                                        <iframe
+                                                                            src={adminVideo.embedUrl}
+                                                                            title="Campus Tour Live Preview"
+                                                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                                                            allowFullScreen
+                                                                            className="w-full h-full border-0"
+                                                                        />
+                                                                    )}
+                                                                </div>
+                                                            </div>
+                                                        );
+                                                    })()}
                                                 </div>
                                             </div>
                                         )}

@@ -30,7 +30,7 @@ export default function Guest({ children }: PropsWithChildren) {
                     <div className="w-20 h-20 group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 ease-out">
                         <ApplicationLogo className="w-full h-full shadow-[0_20px_50px_rgba(30,64,175,0.3)] rounded-[2rem]" />
                     </div>
-                    <span className="mt-5 text-4xl font-black text-white tracking-[0.2em] uppercase">E L F</span>
+                    <span className="mt-5 text-4xl font-black text-white tracking-[0.2em] uppercase">L S A</span>
                 </Link>
             </div>
 
@@ -39,7 +39,7 @@ export default function Guest({ children }: PropsWithChildren) {
             </div>
 
             <div className="mt-12 text-center text-xs font-bold text-gray-500 uppercase tracking-[0.3em] relative z-10">
-                &copy; {new Date().getFullYear()} ELF. GLOBAL EDUCATION REDEFINED.
+                &copy; {new Date().getFullYear()} LIBERTY STUDY ABROAD. GLOBAL EDUCATION REDEFINED.
             </div>
         </div>
     );

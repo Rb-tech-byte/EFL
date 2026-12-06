@@ -3,10 +3,15 @@ import { Head, Link } from '@inertiajs/react';
 import { useState } from 'react';
 import Modal from '@/Components/Modal';
 import SecondaryButton from '@/Components/SecondaryButton';
-import PrimaryButton from '@/Components/PrimaryButton';
+import DocumentPreviewModal from '@/Components/DocumentPreviewModal';
 
 export default function Applications({ applications }: any) {
     const [previewApp, setPreviewApp] = useState<any>(null);
+    const [docModal, setDocModal] = useState<{ show: boolean; title: string; url: string | null }>({
+        show: false,
+        title: '',
+        url: null,
+    });
 
     const openPreview = (app: any) => {
         setPreviewApp(app);
@@ -77,12 +82,19 @@ export default function Applications({ applications }: any) {
                                                         {app.status_label}
                                                     </span>
                                                 </td>
-                                                <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                                                    {app.status === 'draft' ? (
-                                                        <Link href={route('application.create', { program_id: app.program_id })} className="text-primary-600 hover:text-primary-900 font-bold">Continue</Link>
-                                                    ) : (
-                                                        <button onClick={() => openPreview(app)} className="text-gray-600 hover:text-gray-900">View Details</button>
-                                                    )}
+                                                <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-2">
+                                                    <Link
+                                                        href={app.program_id ? route('application.create', { program_id: app.program_id }) : route('application.edit', app.id)}
+                                                        className="inline-flex items-center px-3 py-1.5 bg-indigo-50 border border-indigo-200 text-indigo-700 hover:bg-indigo-100 rounded-md text-xs font-bold transition shadow-sm"
+                                                    >
+                                                        ✏️ Edit / Continue
+                                                    </Link>
+                                                    <button
+                                                        onClick={() => openPreview(app)}
+                                                        className="inline-flex items-center px-3 py-1.5 bg-gray-100 border border-gray-200 text-gray-700 hover:bg-gray-200 rounded-md text-xs font-bold transition shadow-sm cursor-pointer"
+                                                    >
+                                                        👁️ View Details
+                                                    </button>
                                                 </td>
                                             </tr>
                                         ))}
@@ -94,7 +106,7 @@ export default function Applications({ applications }: any) {
                 </div>
             </div>
 
-            {/* Preview Modal (Same as Dashboard) */}
+            {/* Preview Modal */}
             <Modal show={!!previewApp} onClose={closePreview}>
                 <div className="p-6">
                     {previewApp && (
@@ -123,17 +135,43 @@ export default function Applications({ applications }: any) {
                                         <div>
                                             <h3 className="font-bold text-sm mb-2 text-gray-800">Attached Documents</h3>
                                             <ul className="space-y-2">
-                                                <li className="flex items-center justify-between bg-white border p-2 rounded text-sm">
-                                                    <span className="flex items-center gap-2">🛂 Passport</span>
-                                                    {previewApp.data.passport_path ? <a href={previewApp.data.passport_path} target="_blank" className="text-primary-600 hover:underline">View</a> : <span className="text-gray-400">Missing</span>}
+                                                <li className="flex items-center justify-between bg-white border p-3 rounded-lg text-sm">
+                                                    <span className="flex items-center gap-2 font-semibold text-gray-800">🛂 Passport Copy</span>
+                                                    {previewApp.data.passport_path ? (
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => setDocModal({ show: true, title: 'Passport Document', url: previewApp.data.passport_path })}
+                                                            className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs rounded-md border border-indigo-200 transition cursor-pointer flex items-center gap-1"
+                                                        >
+                                                            👁️ Preview Document
+                                                        </button>
+                                                    ) : <span className="text-xs text-amber-600 font-semibold bg-amber-50 px-2 py-1 rounded">Missing</span>}
                                                 </li>
-                                                <li className="flex items-center justify-between bg-white border p-2 rounded text-sm">
-                                                    <span className="flex items-center gap-2">📜 Transcripts</span>
-                                                    {previewApp.data.transcript_path ? <a href={previewApp.data.transcript_path} target="_blank" className="text-primary-600 hover:underline">View</a> : <span className="text-gray-400">Missing</span>}
+
+                                                <li className="flex items-center justify-between bg-white border p-3 rounded-lg text-sm">
+                                                    <span className="flex items-center gap-2 font-semibold text-gray-800">📜 Academic Transcripts</span>
+                                                    {previewApp.data.transcript_path ? (
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => setDocModal({ show: true, title: 'Academic Transcripts', url: previewApp.data.transcript_path })}
+                                                            className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs rounded-md border border-indigo-200 transition cursor-pointer flex items-center gap-1"
+                                                        >
+                                                            👁️ Preview Document
+                                                        </button>
+                                                    ) : <span className="text-xs text-amber-600 font-semibold bg-amber-50 px-2 py-1 rounded">Missing</span>}
                                                 </li>
-                                                <li className="flex items-center justify-between bg-white border p-2 rounded text-sm">
-                                                    <span className="flex items-center gap-2">🗣️ English Test</span>
-                                                    {previewApp.data.english_test_path ? <a href={previewApp.data.english_test_path} target="_blank" className="text-primary-600 hover:underline">View</a> : <span className="text-gray-400">Missing</span>}
+
+                                                <li className="flex items-center justify-between bg-white border p-3 rounded-lg text-sm">
+                                                    <span className="flex items-center gap-2 font-semibold text-gray-800">🗣️ English Test Result</span>
+                                                    {previewApp.data.english_test_path ? (
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => setDocModal({ show: true, title: 'English Test Result', url: previewApp.data.english_test_path })}
+                                                            className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs rounded-md border border-indigo-200 transition cursor-pointer flex items-center gap-1"
+                                                        >
+                                                            👁️ Preview Document
+                                                        </button>
+                                                    ) : <span className="text-xs text-amber-600 font-semibold bg-amber-50 px-2 py-1 rounded">Missing</span>}
                                                 </li>
                                             </ul>
                                         </div>
@@ -148,6 +186,14 @@ export default function Applications({ applications }: any) {
                     )}
                 </div>
             </Modal>
+
+            {/* Document Format Preview Modal */}
+            <DocumentPreviewModal
+                show={docModal.show}
+                title={docModal.title}
+                fileUrl={docModal.url}
+                onClose={() => setDocModal({ ...docModal, show: false })}
+            />
         </AuthenticatedLayout>
     );
 }

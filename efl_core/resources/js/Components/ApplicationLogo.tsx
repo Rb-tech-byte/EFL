@@ -30,7 +30,7 @@ export default function ApplicationLogo(props: SVGAttributes<SVGElement>) {
                 fontFamily="system-ui, -apple-system, sans-serif"
                 style={{ letterSpacing: '-0.05em' }}
             >
-                ELF
+                LSA
             </text>
         </svg>
     );

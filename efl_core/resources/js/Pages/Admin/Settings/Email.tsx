@@ -119,7 +119,7 @@ export default function EmailSettings({ settings }: { settings: any }) {
                                             value={data.mail_from_address}
                                             onChange={(e) => setData('mail_from_address', e.target.value)}
                                             className="mt-1 block w-full"
-                                            placeholder="noreply@example.com"
+                                            placeholder="noreply@libertystudyabroad.com"
                                         />
                                         <InputError message={errors.mail_from_address} className="mt-2" />
                                     </div>
@@ -131,7 +131,7 @@ export default function EmailSettings({ settings }: { settings: any }) {
                                             value={data.mail_from_name}
                                             onChange={(e) => setData('mail_from_name', e.target.value)}
                                             className="mt-1 block w-full"
-                                            placeholder="EducationForLiberty"
+                                            placeholder="Liberty Study Abroad"
                                         />
                                         <InputError message={errors.mail_from_name} className="mt-2" />
                                     </div>
