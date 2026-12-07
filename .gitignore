@@ -8,8 +8,9 @@
 .DS_Store
 Thumbs.db
 
-# Logs
+# Logs & database dumps
 *.log
+*.sql
 error_log
 
 # IDEs
@@ -22,6 +23,7 @@ error_log
 # Core (Backend) Ignored Files
 efl_core/node_modules
 efl_core/vendor
+efl_core/vendor_old
 efl_core/.phpunit.cache
 efl_core/.phpunit.result.cache
 efl_core/phpunit.result.cache
