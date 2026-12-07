@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # ==============================================================================
-# Liberty Study Abroad (LSA) â€” Complete Infrastructure, Storage, Email & DNS Tool
+# Liberty Study Abroad (LSA) Ã¢â‚¬â€ Complete Infrastructure, Storage, Email & DNS Tool
 # ==============================================================================
 # Automates production setup and verification for:
 #   1) Cloudflare R2 (S3-compatible) Storage Configuration + Live Read/Write Test
@@ -70,6 +70,7 @@ MAIL_USERNAME="${MAIL_USERNAME:-}"
 MAIL_PASSWORD="${MAIL_PASSWORD:-}"
 MAIL_FROM_ADDRESS="${MAIL_FROM_ADDRESS:-}"
 TEST_EMAIL="${TEST_EMAIL:-}"
+SAVE_DEPLOY_ENV="false"
 
 # Action Switches
 DO_STORAGE="false"
@@ -80,7 +81,7 @@ DRY_RUN="false"
 
 usage() {
     cat << 'USAGE'
-Liberty Study Abroad â€” Storage, Email Security & Cloudflare DNS Setup
+Liberty Study Abroad Ã¢â‚¬â€ Storage, Email Security & Cloudflare DNS Setup
 
 Actions:
   --all                     Run --storage, --dns, --email, and --verify
@@ -113,6 +114,7 @@ DNS & Email Security Options:
   --mail-user=EMAIL         SMTP username (default: info@<domain>)
   --mail-pass=PASS          SMTP mailbox password
   --test-email=EMAIL        Send a live multipart HTML+text verification email after setup
+  --save-env                Persist updated MAIL_HOST/MAIL_PORT/MAIL_USERNAME/MAIL_PASSWORD into .deploy.env (chmod 600)
   --dry-run                 Preview DNS changes without modifying Cloudflare
   --help, -h                Show this help
 USAGE
@@ -148,6 +150,7 @@ for arg in "$@"; do
         --mail-user=*)     MAIL_USERNAME="${arg#*=}" ;;
         --mail-pass=*)     MAIL_PASSWORD="${arg#*=}" ;;
         --test-email=*)    TEST_EMAIL="${arg#*=}" ;;
+        --save-env)        SAVE_DEPLOY_ENV="true" ;;
         --help|-h)         usage; exit 0 ;;
         *)                 echo "Unknown option: $arg" >&2; usage; exit 1 ;;
     esac
@@ -156,7 +159,7 @@ done
 # Interactive menu when invoked with no action flags
 if [ "$DO_STORAGE" = "false" ] && [ "$DO_DNS" = "false" ] && [ "$DO_EMAIL" = "false" ] && [ "$DO_VERIFY" = "false" ]; then
     if [ -t 0 ]; then
-        echo "Liberty Study Abroad â€” Infrastructure Setup Menu"
+        echo "Liberty Study Abroad Ã¢â‚¬â€ Infrastructure Setup Menu"
         echo "  1) Full Setup (Storage R2 + Email DNS + SMTP + Verify)"
         echo "  2) Cloudflare R2 Storage Only"
         echo "  3) Email DNS & Security Sync to Cloudflare Only"
@@ -205,14 +208,20 @@ command -v curl >/dev/null 2>&1 || fail "curl is required."
 upsert_env() {
     local key="$1"
     local val="$2"
-    local mode="${3:-raw}" # raw | quote
-    [ -f "$ENV_FILE" ] || fail "${ENV_FILE} not found. Run deploy.sh first."
+    local mode="${3:-raw}" # raw | quote | envref
+    local target_file="${4:-$ENV_FILE}"
+    [ -f "$target_file" ] || touch "$target_file"
     "$PHP_BIN" -r '
         [$s, $file, $key, $val, $mode] = $argv;
         $content = file_get_contents($file);
-        $formatted = ($mode === "quote")
-            ? "\"" . str_replace(["\\", "\""], ["\\\\", "\\\""], $val) . "\""
-            : $val;
+        if ($mode === "quote") {
+            $escaped = str_replace(["\\", "\"", "$"], ["\\\\", "\\\"", "\\$"], $val);
+            $formatted = "\"" . $escaped . "\"";
+        } elseif ($mode === "envref") {
+            $formatted = "\"" . str_replace(["\\", "\""], ["\\\\", "\\\""], $val) . "\"";
+        } else {
+            $formatted = $val;
+        }
         $line = $key . "=" . $formatted;
         if (preg_match("/^" . preg_quote($key, "/") . "=.*/m", $content)) {
             $content = preg_replace("/^" . preg_quote($key, "/") . "=.*/m", addcslashes($line, "\\$"), $content, 1);
@@ -220,7 +229,51 @@ upsert_env() {
             $content = rtrim($content, "\r\n") . "\n" . $line . "\n";
         }
         file_put_contents($file, $content);
-    ' "$ENV_FILE" "$key" "$val" "$mode"
+    ' "$target_file" "$key" "$val" "$mode"
+}
+
+upsert_deploy_env_single_quoted() {
+    local key="$1"
+    local val="$2"
+    local target_file="${PROJECT_ROOT}/.deploy.env"
+    [ -f "$target_file" ] || touch "$target_file"
+    "$PHP_BIN" -r '
+        [$s, $file, $key, $val] = $argv;
+        $content = file_get_contents($file);
+        $escaped = str_replace("\x27", "\x27\\\x27\x27", $val);
+        $line = $key . "=\x27" . $escaped . "\x27";
+        if (preg_match("/^" . preg_quote($key, "/") . "=.*/m", $content)) {
+            $content = preg_replace("/^" . preg_quote($key, "/") . "=.*/m", addcslashes($line, "\\$"), $content, 1);
+        } else {
+            $content = rtrim($content, "\r\n") . "\n" . $line . "\n";
+        }
+        file_put_contents($file, $content);
+    ' "$target_file" "$key" "$val"
+    chmod 600 "$target_file" 2>/dev/null || true
+}
+
+check_smtp_tls_host() {
+    local host="$1"
+    local port="$2"
+    "$PHP_BIN" -r '
+        [$s, $host, $port] = $argv;
+        $scheme = ((int)$port === 465) ? "ssl" : "tcp";
+        $ctx = stream_context_create([
+            "ssl" => [
+                "verify_peer" => true,
+                "verify_peer_name" => true,
+                "peer_name" => $host,
+                "capture_peer_cert" => true,
+            ],
+        ]);
+        $fp = @stream_socket_client("{$scheme}://{$host}:{$port}", $errno, $errstr, 6, STREAM_CLIENT_CONNECT, $ctx);
+        if (!$fp) {
+            fwrite(STDERR, $errstr . "\n");
+            exit(1);
+        }
+        fclose($fp);
+        exit(0);
+    ' "$host" "$port" 2>/dev/null
 }
 
 detect_server_ip() {
@@ -333,7 +386,7 @@ run_dns_setup() {
         fail "CF_API_TOKEN is required for Cloudflare DNS sync."
     fi
 
-    # Build SPF record (Gmail, Outlook, Yahoo, IBM compliant â€” max 10 DNS lookups)
+    # Build SPF record (Gmail, Outlook, Yahoo, IBM compliant Ã¢â‚¬â€ max 10 DNS lookups)
     SPF_VALUE="v=spf1 +a +mx +ip4:${SERVER_IP}"
     if [ -n "$SPF_INCLUDES" ]; then
         IFS=',' read -ra inc_list <<< "$SPF_INCLUDES"
@@ -421,7 +474,7 @@ EOF
     fi
 
     if [ "$DRY_RUN" = "true" ]; then
-        echo "Dry run enabled â€” skipping Cloudflare API writes."
+        echo "Dry run enabled Ã¢â‚¬â€ skipping Cloudflare API writes."
         return 0
     fi
 
@@ -516,6 +569,24 @@ run_email_setup() {
         echo ""
     fi
 
+    # Auto-verify TLS certificate on MAIL_HOST; if mail.<domain> cert isn't ready yet,
+    # trigger cPanel AutoSSL and seamlessly fall back to the server's valid TLS hostname.
+    if [ "$MAIL_PORT" = "465" ]; then
+        if ! check_smtp_tls_host "$MAIL_HOST" "$MAIL_PORT"; then
+            warn "TLS peer certificate for ${MAIL_HOST}:${MAIL_PORT} did not match yet."
+            if command -v uapi >/dev/null 2>&1; then
+                uapi SSL start_autossl_check >/dev/null 2>&1 || true
+            fi
+            FALLBACK_HOST="$(hostname -f 2>/dev/null || true)"
+            if [ -n "$FALLBACK_HOST" ] && [ "$FALLBACK_HOST" != "$MAIL_HOST" ] && check_smtp_tls_host "$FALLBACK_HOST" "$MAIL_PORT"; then
+                echo "  [AUTO-FALLBACK] Using verified server TLS hostname: ${FALLBACK_HOST} (From stays ${MAIL_FROM_ADDRESS})"
+                MAIL_HOST="$FALLBACK_HOST"
+            fi
+        else
+            echo "  [OK] Strict TLS certificate verified for ${MAIL_HOST}:${MAIL_PORT}"
+        fi
+    fi
+
     upsert_env "MAIL_MAILER" "smtp" "raw"
     upsert_env "MAIL_HOST" "$MAIL_HOST" "raw"
     upsert_env "MAIL_PORT" "$MAIL_PORT" "raw"
@@ -526,11 +597,41 @@ run_email_setup() {
         upsert_env "MAIL_PASSWORD" "$MAIL_PASSWORD" "quote"
     fi
     upsert_env "MAIL_FROM_ADDRESS" "$MAIL_FROM_ADDRESS" "quote"
-    upsert_env "MAIL_FROM_NAME" '${APP_NAME}' "quote"
+    upsert_env "MAIL_FROM_NAME" '${APP_NAME}' "envref"
+    upsert_env "MAIL_EHLO_DOMAIN" "$DOMAIN" "raw"
     chmod 600 "$ENV_FILE" 2>/dev/null || true
+
+    if [ "$SAVE_DEPLOY_ENV" = "true" ]; then
+        upsert_deploy_env_single_quoted "MAIL_HOST" "$MAIL_HOST"
+        upsert_deploy_env_single_quoted "MAIL_PORT" "$MAIL_PORT"
+        upsert_deploy_env_single_quoted "MAIL_ENCRYPTION" "$MAIL_ENCRYPTION"
+        upsert_deploy_env_single_quoted "MAIL_USERNAME" "$MAIL_USERNAME"
+        if [ -n "$MAIL_PASSWORD" ]; then
+            upsert_deploy_env_single_quoted "MAIL_PASSWORD" "$MAIL_PASSWORD"
+        fi
+        upsert_deploy_env_single_quoted "MAIL_FROM_ADDRESS" "$MAIL_FROM_ADDRESS"
+        echo "  Saved updated SMTP credentials cleanly to .deploy.env (chmod 600)."
+    fi
 
     cd "$EF_CORE"
     "$PHP_BIN" artisan config:clear >/dev/null 2>&1 || true
+
+    # Sync non-secret SMTP metadata into Admin -> Settings -> Email table
+    "$PHP_BIN" -r '
+        require "vendor/autoload.php";
+        $app = require "bootstrap/app.php";
+        $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
+        $rows = [
+            ["key" => "mail_driver", "value" => "smtp", "category" => "email", "type" => "text"],
+            ["key" => "mail_host", "value" => env("MAIL_HOST"), "category" => "email", "type" => "text"],
+            ["key" => "mail_port", "value" => (string) env("MAIL_PORT", "465"), "category" => "email", "type" => "text"],
+            ["key" => "mail_encryption", "value" => env("MAIL_ENCRYPTION", "ssl"), "category" => "email", "type" => "text"],
+        ];
+        foreach ($rows as $row) {
+            App\Models\Setting::updateOrCreate(["key" => $row["key"]], $row);
+        }
+    '
+
     "$PHP_BIN" artisan config:cache >/dev/null 2>&1 || true
     echo "  SMTP configured: ${MAIL_USERNAME} @ ${MAIL_HOST}:${MAIL_PORT} (${MAIL_ENCRYPTION})"
 
@@ -562,12 +663,10 @@ run_verify() {
         warn "dig not available on this host; skipping live DNS resolver checks."
     fi
 
-    if command -v openssl >/dev/null 2>&1; then
-        if echo | timeout 5 openssl s_client -connect "${MAIL_HOST}:465" -servername "${MAIL_HOST}" >/dev/null 2>&1; then
-            echo "  SMTP TLS (${MAIL_HOST}:465) : OK"
-        else
-            warn "SMTP TLS handshake check on ${MAIL_HOST}:465 did not complete (check port 465/587 or SSL cert on mail.${DOMAIN})."
-        fi
+    if check_smtp_tls_host "${MAIL_HOST}" "${MAIL_PORT}"; then
+        echo "  SMTP TLS (${MAIL_HOST}:${MAIL_PORT}) : OK (Strict cert SAN verified)"
+    else
+        warn "Strict TLS check failed on ${MAIL_HOST}:${MAIL_PORT} (run with --email to auto-fallback to verified server hostname)."
     fi
 
     if [ -f "${PROJECT_ROOT}/.well-known/mta-sts.txt" ]; then
