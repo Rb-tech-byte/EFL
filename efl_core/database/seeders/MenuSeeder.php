@@ -3,7 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use App\Models\MenuItem;
 use App\Models\MenuColumn;
 use App\Models\MenuLink;
@@ -12,13 +12,12 @@ class MenuSeeder extends Seeder
 {
     public function run(): void
     {
-        // Clear existing menu data (delete in correct order to avoid FK constraints)
-        /** @var \Illuminate\Database\DatabaseManager DB */
-        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+        // Clear existing menu data cleanly across MySQL & SQLite
+        Schema::disableForeignKeyConstraints();
         MenuLink::truncate();
         MenuColumn::truncate();
         MenuItem::truncate();
-        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+        Schema::enableForeignKeyConstraints();
 
         // Universities Menu
         $universities = MenuItem::create(['name' => 'Universities', 'order' => 1, 'is_active' => true]);

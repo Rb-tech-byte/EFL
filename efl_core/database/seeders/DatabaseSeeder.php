@@ -12,52 +12,47 @@ class DatabaseSeeder extends Seeder
     use WithoutModelEvents;
 
     /**
-     * Seed the application's database.
+     * Idempotently seed core users, settings, navigation menus, events, and partner catalog data.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        // Admin User
-        User::updateOrCreate(
-            ['email' => 'admin@efl.com'],
+        // Core platform accounts (firstOrCreate ensures existing production passwords are never overwritten)
+        User::firstOrCreate(
+            ['email' => 'admin@libertystudyabroad.com'],
             [
                 'name' => 'Super Admin',
-                'password' => Hash::make('password'),
+                'password' => Hash::make(env('SEED_ADMIN_PASSWORD', 'ChangeMeAdmin!2026')),
                 'role' => 'admin',
                 'email_verified_at' => now(),
             ]
         );
 
-        // Staff User
-        User::updateOrCreate(
-            ['email' => 'staff@efl.com'],
+        User::firstOrCreate(
+            ['email' => 'staff@libertystudyabroad.com'],
             [
-                'name' => 'Staff Member',
-                'password' => Hash::make('password'),
+                'name' => 'Admissions Advisor',
+                'password' => Hash::make(env('SEED_STAFF_PASSWORD', 'ChangeMeStaff!2026')),
                 'role' => 'staff',
                 'email_verified_at' => now(),
             ]
         );
 
-        // Student User
-        User::updateOrCreate(
-            ['email' => 'student@efl.com'],
+        User::firstOrCreate(
+            ['email' => 'student@libertystudyabroad.com'],
             [
-                'name' => 'John Doe',
-                'password' => Hash::make('password'),
+                'name' => 'Demo Student',
+                'password' => Hash::make(env('SEED_STUDENT_PASSWORD', 'ChangeMeStudent!2026')),
                 'role' => 'student',
                 'email_verified_at' => now(),
             ]
         );
 
-        // Call all seeders in order
+        // Seed settings, mega-menu navigation, real university/program catalog, and public events
         $this->call([
             SettingsSeeder::class,
             MenuSeeder::class,
-            DashboardSeeder::class,
-            UniversityProfileSeeder::class,
-            // PaymentSeeder::class, // Run this separately if needed
+            CatalogDataSeeder::class,
+            StudentEventsSeeder::class,
         ]);
     }
 }
