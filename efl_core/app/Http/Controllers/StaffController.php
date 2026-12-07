@@ -12,6 +12,41 @@ use Illuminate\Support\Facades\Auth;
 
 class StaffController extends Controller
 {
+    public function applications()
+    {
+        $applications = \App\Models\Application::with(['user:id,name,email', 'program.university'])
+            ->latest()
+            ->paginate(15);
+
+        return Inertia::render('Staff/Applications', [
+            'applications' => $applications,
+        ]);
+    }
+
+    public function tasks()
+    {
+        $tasks = \App\Models\Task::where('user_id', Auth::id())
+            ->latest()
+            ->paginate(15);
+
+        return Inertia::render('Staff/Tasks', [
+            'tasks' => $tasks,
+        ]);
+    }
+
+    public function toggleTask(\App\Models\Task $task)
+    {
+        if ($task->user_id !== Auth::id() && Auth::user()?->role !== 'admin') {
+            abort(403);
+        }
+
+        $task->update([
+            'status' => $task->status === 'completed' ? 'pending' : 'completed',
+        ]);
+
+        return back()->with('success', 'Task status updated.');
+    }
+
     public function appointments()
     {
         // Fetch appointments where the staff is the consultant

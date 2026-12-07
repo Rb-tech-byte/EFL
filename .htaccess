@@ -5,6 +5,12 @@
 
     RewriteEngine On
 
+    # Block direct access to internal Laravel core, dotfiles (except .well-known), and sensitive files
+    RewriteRule ^efl_core(/|$) - [F,L,NC]
+    RewriteRule ^\.(?!well-known/) - [F,L]
+    RewriteRule (^|/)(\.env|\.git|deploy\.sh|error_log|composer\.(json|lock)|package(-lock)?\.json)$ - [F,L,NC]
+    RewriteRule \.(sql|sh|md|log|bak|old|ini)$ - [F,L,NC]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

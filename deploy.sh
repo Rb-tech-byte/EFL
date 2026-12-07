@@ -33,6 +33,12 @@ cat << 'EOF' > "${PROJECT_ROOT}/.htaccess"
 
     RewriteEngine On
 
+    # Block direct access to internal Laravel core, dotfiles (except .well-known), and sensitive files
+    RewriteRule ^efl_core(/|$) - [F,L,NC]
+    RewriteRule ^\.(?!well-known/) - [F,L]
+    RewriteRule (^|/)(\.env|\.git|deploy\.sh|error_log|composer\.(json|lock)|package(-lock)?\.json)$ - [F,L,NC]
+    RewriteRule \.(sql|sh|md|log|bak|old|ini)$ - [F,L,NC]
+
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
@@ -100,8 +106,8 @@ ln -sfn "${EF_CORE}/storage/app/public" "${PROJECT_ROOT}/storage"
 rm -rf "${EF_CORE}/public/storage" 2>/dev/null || true
 ln -sfn "${EF_CORE}/storage/app/public" "${EF_CORE}/public/storage"
 
-# Ensure proper permissions (775/777) so web server (php-fpm/LiteSpeed) can write compiled views and uploads
-chmod -R 777 "${EF_CORE}/storage" "${EF_CORE}/bootstrap/cache" 2>/dev/null || true
+# Ensure proper permissions (775) so web server (php-fpm/LiteSpeed) can write compiled views and uploads safely
+chmod -R 775 "${EF_CORE}/storage" "${EF_CORE}/bootstrap/cache" 2>/dev/null || true
 
 # If running as root, restore ownership to parent directory owner
 OWNER_GROUP=$(stat -c '%U:%G' "${PROJECT_ROOT}" 2>/dev/null || echo "")

@@ -96,9 +96,9 @@ class BookController extends Controller
                 'reviews_count' => $book->reviews_count,
                 'downloads' => $book->downloads,
                 'author' => [
-                    'id' => $book->author->id,
-                    'name' => $book->author->user->name,
-                    'bio' => $book->author->bio,
+                    'id' => $book->author?->id,
+                    'name' => $book->author?->pen_name ?? $book->author?->user?->name ?? 'Liberty Study Abroad',
+                    'bio' => $book->author?->bio,
                 ],
                 'category' => $book->category ? [
                     'id' => $book->category->id,
@@ -165,10 +165,10 @@ class BookController extends Controller
                 'tags' => $book->tags,
                 'allow_reviews' => $book->allow_reviews,
                 'author' => [
-                    'id' => $book->author->id,
-                    'name' => $book->author->user->name,
-                    'bio' => $book->author->bio,
-                    'avatar' => $book->author->avatar,
+                    'id' => $book->author?->id,
+                    'name' => $book->author?->pen_name ?? $book->author?->user?->name ?? 'Liberty Study Abroad',
+                    'bio' => $book->author?->bio,
+                    'avatar' => $book->author?->avatar,
                 ],
                 'category' => $book->category ? [
                     'id' => $book->category->id,
@@ -196,7 +196,7 @@ class BookController extends Controller
                     'price' => $book->price,
                     'formatted_price' => $book->formatted_price,
                     'author' => [
-                        'name' => $book->author->user->name,
+                        'name' => $book->author?->pen_name ?? $book->author?->user?->name ?? 'Liberty Study Abroad',
                     ],
                 ];
             }),
@@ -250,6 +250,8 @@ class BookController extends Controller
 
         $total = max(0, $subtotal - $discount);
 
+        $isFreeCheckout = $total <= 0;
+
         DB::beginTransaction();
         try {
             $order = Order::create([
@@ -258,20 +260,15 @@ class BookController extends Controller
                 'tax' => 0,
                 'discount' => $discount,
                 'total' => $total,
-                'status' => 'completed', // Assuming payment success for now
+                'status' => $isFreeCheckout ? 'completed' : 'pending',
                 'payment_method' => $request->payment_method,
                 'coupon_code' => $coupon?->code,
-                'completed_at' => now(),
+                'completed_at' => $isFreeCheckout ? now() : null,
             ]);
 
             foreach ($books as $book) {
-                // Determine item-level discount (pro-rated or simple)
-                // For simplicity, we apply platform default or author rate
-                $commissionRate = $book->author->commission_rate ?? 70;
+                $commissionRate = $book->author?->commission_rate ?? 70;
                 $itemPrice = $book->price;
-
-                // If there's a global discount, we should ideally pro-rate it, 
-                // but here we mark the price as is and note the global discount on the order.
                 $authorEarnings = ($itemPrice * $commissionRate) / 100;
                 $platformCommission = $itemPrice - $authorEarnings;
 
@@ -286,15 +283,18 @@ class BookController extends Controller
                     'platform_commission' => $platformCommission,
                 ]);
 
-                // Add to library
-                UserLibrary::create([
-                    'user_id' => Auth::id(),
-                    'book_id' => $book->id,
-                ]);
+                // Only unlock downloads & credit earnings immediately for free / 100%-discounted orders
+                if ($isFreeCheckout) {
+                    UserLibrary::create([
+                        'user_id' => Auth::id(),
+                        'book_id' => $book->id,
+                    ]);
 
-                // Stats
-                $book->increment('downloads');
-                $book->author->increment('total_earnings', $authorEarnings);
+                    $book->increment('downloads');
+                    if ($book->author) {
+                        $book->author->increment('total_earnings', $authorEarnings);
+                    }
+                }
             }
 
             if ($coupon) {
@@ -308,7 +308,11 @@ class BookController extends Controller
 
             DB::commit();
 
-            return redirect()->route('student.library')->with('success', 'Purchase successful! Books added to your library.');
+            if ($isFreeCheckout) {
+                return redirect()->route('student.library')->with('success', 'Books added to your library!');
+            }
+
+            return redirect()->route('student.library')->with('success', 'Order #' . $order->id . ' created and awaiting payment confirmation. Your books will unlock once payment is verified.');
         } catch (\Exception $e) {
             DB::rollBack();
             return back()->with('error', 'Purchase failed: ' . $e->getMessage());

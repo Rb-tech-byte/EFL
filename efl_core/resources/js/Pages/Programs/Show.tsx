@@ -1,5 +1,6 @@
 import PublicLayout from '@/Layouts/PublicLayout';
 import { Head, Link } from '@inertiajs/react';
+import { sanitizeHtml } from '@/utils/sanitize';
 
 interface Program {
     id: number;
@@ -86,7 +87,7 @@ export default function ProgramShow({ program, relatedPrograms }: { program: Pro
                             {/* Overview */}
                             <section className="bg-white rounded-2xl p-8 shadow-sm">
                                 <h2 className="text-2xl font-serif font-bold text-gray-900 mb-4">Program Overview</h2>
-                                <div className="prose max-w-none text-gray-600" dangerouslySetInnerHTML={{ __html: program.description || '<p>No description available.</p>' }} />
+                                <div className="prose max-w-none text-gray-600" dangerouslySetInnerHTML={{ __html: sanitizeHtml(program.description || '<p>No description available.</p>') }} />
                             </section>
 
                             {/* Requirements */}

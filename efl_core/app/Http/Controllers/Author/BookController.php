@@ -75,19 +75,19 @@ class BookController extends Controller
             return redirect()->route('dashboard')->with('error', 'Author profile not found.');
         }
 
-        $request->validate([
+        $validated = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
             'category_id' => 'required|exists:book_categories,id',
             'type' => 'required|in:ebook,novel,magazine,audiobook',
-            'format' => 'required|string',
+            'format' => 'required|string|max:50',
             'price' => 'required|numeric|min:0',
             'is_free' => 'boolean',
-            'cover_image' => 'required|image|max:2048',
-            'file' => 'required|file|max:51200', // 50MB max
-            'preview_file' => 'nullable|file|max:10240', // 10MB max
+            'cover_image' => 'required|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'file' => 'required|file|mimes:pdf,epub,mobi,mp3,m4a,zip|max:51200', // 50MB max
+            'preview_file' => 'nullable|file|mimes:pdf,epub,mp3,m4a|max:10240', // 10MB max
             'isbn' => 'nullable|string|max:20',
-            'pages' => 'nullable|integer',
+            'pages' => 'nullable|integer|min:1',
             'language' => 'nullable|string|max:50',
             'publisher' => 'nullable|string|max:255',
             'published_date' => 'nullable|date',
@@ -96,22 +96,23 @@ class BookController extends Controller
             'screenshot_protected' => 'boolean',
         ]);
 
-        $data = $request->except(['cover_image', 'file', 'preview_file']);
+        unset($validated['cover_image'], $validated['file'], $validated['preview_file']);
+        $data = $validated;
         $data['author_id'] = $author->id;
-        $data['slug'] = Str::slug($request->title) . '-' . Str::random(6);
+        $data['slug'] = Str::slug($validated['title']) . '-' . Str::random(6);
         $data['status'] = 'pending'; // Requires admin approval
 
-        // Upload cover image
+        // Upload cover image (public)
         if ($request->hasFile('cover_image')) {
             $data['cover_image'] = $request->file('cover_image')->store('books/covers', 'public');
         }
 
-        // Upload book file
+        // Upload full book file to private disk so unpaid users cannot direct-download it
         if ($request->hasFile('file')) {
-            $data['file_path'] = $request->file('file')->store('books/files', 'public');
+            $data['file_path'] = $request->file('file')->store('books/files', 'local');
         }
 
-        // Upload preview file
+        // Upload preview file (public)
         if ($request->hasFile('preview_file')) {
             $data['preview_file'] = $request->file('preview_file')->store('books/previews', 'public');
         }
@@ -195,19 +196,19 @@ class BookController extends Controller
 
         $book = Book::where('author_id', $author->id)->findOrFail($id);
 
-        $request->validate([
+        $validated = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
             'category_id' => 'required|exists:book_categories,id',
             'type' => 'required|in:ebook,novel,magazine,audiobook',
-            'format' => 'required|string',
+            'format' => 'required|string|max:50',
             'price' => 'required|numeric|min:0',
             'is_free' => 'boolean',
-            'cover_image' => 'nullable|image|max:2048',
-            'file' => 'nullable|file|max:51200',
-            'preview_file' => 'nullable|file|max:10240',
+            'cover_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'file' => 'nullable|file|mimes:pdf,epub,mobi,mp3,m4a,zip|max:51200',
+            'preview_file' => 'nullable|file|mimes:pdf,epub,mp3,m4a|max:10240',
             'isbn' => 'nullable|string|max:20',
-            'pages' => 'nullable|integer',
+            'pages' => 'nullable|integer|min:1',
             'language' => 'nullable|string|max:50',
             'publisher' => 'nullable|string|max:255',
             'published_date' => 'nullable|date',
@@ -216,28 +217,30 @@ class BookController extends Controller
             'screenshot_protected' => 'boolean',
         ]);
 
-        $data = $request->except(['cover_image', 'file', 'preview_file']);
+        unset($validated['cover_image'], $validated['file'], $validated['preview_file']);
+        $data = $validated;
 
         // Upload new cover image
         if ($request->hasFile('cover_image')) {
             if ($book->cover_image) {
-                Storage::delete($book->cover_image);
+                Storage::disk('public')->delete($book->cover_image);
             }
             $data['cover_image'] = $request->file('cover_image')->store('books/covers', 'public');
         }
 
-        // Upload new book file
+        // Upload new book file to private disk
         if ($request->hasFile('file')) {
             if ($book->file_path) {
-                Storage::delete($book->file_path);
+                Storage::disk('local')->delete($book->file_path);
+                Storage::disk('public')->delete($book->file_path);
             }
-            $data['file_path'] = $request->file('file')->store('books/files', 'public');
+            $data['file_path'] = $request->file('file')->store('books/files', 'local');
         }
 
         // Upload new preview file
         if ($request->hasFile('preview_file')) {
             if ($book->preview_file) {
-                Storage::delete($book->preview_file);
+                Storage::disk('public')->delete($book->preview_file);
             }
             $data['preview_file'] = $request->file('preview_file')->store('books/previews', 'public');
         }

@@ -1,5 +1,6 @@
 import PublicLayout from '@/Layouts/PublicLayout';
 import { Head, Link } from '@inertiajs/react';
+import { sanitizeHtml } from '@/utils/sanitize';
 
 const IconMail = () => <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>;
 const IconCalendar = () => <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>;
@@ -66,26 +67,52 @@ export default function PostShow({ post }: { post: any }) {
                                 <p className="text-sm text-slate-600 leading-relaxed mb-6">
                                     Providing the latest updates and expert advice on global education opportunities.
                                 </p>
-                                <button className="w-full py-3 px-4 bg-white border border-slate-200 rounded-xl text-slate-700 font-bold text-sm hover:border-blue-600 hover:text-blue-600 transition-all flex items-center justify-center gap-2">
+                                <Link
+                                    href="/contact"
+                                    className="w-full py-3 px-4 bg-white border border-slate-200 rounded-xl text-slate-700 font-bold text-sm hover:border-blue-600 hover:text-blue-600 transition-all flex items-center justify-center gap-2"
+                                >
                                     <IconMail />
                                     Contact Team
-                                </button>
+                                </Link>
                             </div>
 
                             {/* Social Share */}
                             <div className="space-y-4">
                                 <h3 className="text-sm font-bold text-slate-400 uppercase tracking-widest px-4">Share this story</h3>
                                 <div className="flex gap-2">
-                                    <button className="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-600 hover:bg-blue-50 hover:text-blue-600 hover:border-blue-200 transition-all">
+                                    <a
+                                        href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(typeof window !== 'undefined' ? window.location.href : '')}`}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label="Share on Facebook"
+                                        className="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-600 hover:bg-blue-50 hover:text-blue-600 hover:border-blue-200 transition-all"
+                                    >
                                         <IconFacebook />
-                                    </button>
-                                    <button className="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-600 hover:bg-blue-50 hover:text-blue-400 hover:border-blue-200 transition-all">
+                                    </a>
+                                    <a
+                                        href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(typeof window !== 'undefined' ? window.location.href : '')}`}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label="Share on Twitter"
+                                        className="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-600 hover:bg-blue-50 hover:text-blue-400 hover:border-blue-200 transition-all"
+                                    >
                                         <IconTwitter />
-                                    </button>
-                                    <button className="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-600 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 transition-all">
+                                    </a>
+                                    <a
+                                        href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(typeof window !== 'undefined' ? window.location.href : '')}`}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label="Share on LinkedIn"
+                                        className="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-600 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 transition-all"
+                                    >
                                         <IconLinkedin />
-                                    </button>
-                                    <button className="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-600 hover:bg-slate-100 transition-all">
+                                    </a>
+                                    <button
+                                        type="button"
+                                        aria-label="Copy link"
+                                        onClick={() => typeof navigator !== 'undefined' && navigator.clipboard?.writeText(window.location.href)}
+                                        className="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-600 hover:bg-slate-100 transition-all"
+                                    >
                                         <IconShare />
                                     </button>
                                 </div>
@@ -99,7 +126,7 @@ export default function PostShow({ post }: { post: any }) {
                                 prose-p:text-slate-600 prose-p:leading-relaxed
                                 prose-a:text-blue-600 prose-a:no-underline hover:prose-a:underline
                                 prose-img:rounded-[2rem] prose-img:shadow-2xl prose-img:shadow-slate-200/50"
-                                dangerouslySetInnerHTML={{ __html: post.content }}
+                                dangerouslySetInnerHTML={{ __html: sanitizeHtml(post.content) }}
                             />
 
                             {/* Tags or Footer */}

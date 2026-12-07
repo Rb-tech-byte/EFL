@@ -2,6 +2,7 @@ import { Head, Link, router, usePage } from '@inertiajs/react';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import PublicLayout from '@/Layouts/PublicLayout';
 import { useState } from 'react';
+import { sanitizeHtml } from '@/utils/sanitize';
 
 export default function ShopShow({ book, userOwnsBook, relatedBooks }: any) {
     const { auth } = usePage().props as any;
@@ -201,7 +202,7 @@ export default function ShopShow({ book, userOwnsBook, relatedBooks }: any) {
                             <h2 className="text-xl font-bold text-gray-900 mb-4">Description</h2>
                             <div
                                 className="prose max-w-none text-gray-700"
-                                dangerouslySetInnerHTML={{ __html: book.description }}
+                                dangerouslySetInnerHTML={{ __html: sanitizeHtml(book.description) }}
                             />
                         </div>
 

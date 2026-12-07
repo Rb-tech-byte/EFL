@@ -66,10 +66,6 @@ class MessageController extends Controller
         return Inertia::render('Student/Messages', [
             'messages' => $messages,
             'advisors' => $advisors,
-            'auth' => [
-                'user' => $user,
-                // Add any other auth props needed
-            ]
         ]);
     }
 
@@ -80,21 +76,30 @@ class MessageController extends Controller
             'subject' => 'nullable|string|max:255',
             'body' => 'required|string',
             'parent_id' => 'nullable|exists:messages,id',
+            'attachments' => 'nullable|array|max:5',
+            'attachments.*' => 'file|mimes:pdf,jpg,jpeg,png,webp,doc,docx,txt,zip|max:10240',
         ]);
 
         /** @var \App\Models\User $user */
         $user = Auth::user();
 
+        $parent = null;
+        if ($request->parent_id) {
+            $parent = Message::findOrFail($request->parent_id);
+            if ($parent->sender_id !== $user->id && $parent->recipient_id !== $user->id && $user->role !== 'admin') {
+                abort(403, 'Unauthorized reply to this conversation.');
+            }
+        }
+
         // Handle Attachments
         $attachments = [];
         if ($request->hasFile('attachments')) {
             foreach ($request->file('attachments') as $file) {
-                // Store file
                 $path = $file->store('attachments', 'public');
                 $attachments[] = [
                     'name' => $file->getClientOriginalName(),
                     'path' => $path,
-                    'size' => $file->getSize(), // bytes
+                    'size' => $file->getSize(),
                     'type' => $file->getClientOriginalExtension(),
                     'mime' => $file->getMimeType(),
                 ];
@@ -105,9 +110,9 @@ class MessageController extends Controller
             'sender_id' => $user->id,
             'recipient_id' => $request->recipient_id,
             'parent_id' => $request->parent_id,
-            'subject' => $request->subject ?? ($request->parent_id ? 'Re: ' . Message::find($request->parent_id)->subject : 'No Subject'),
+            'subject' => $request->subject ?? ($parent ? 'Re: ' . $parent->subject : 'No Subject'),
             'body' => $request->body,
-            'attachments' => $attachments, // Save array (auto-cast to JSON)
+            'attachments' => $attachments,
             'is_read' => false,
         ]);
 

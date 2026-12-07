@@ -1,6 +1,7 @@
 import PublicLayout from '@/Layouts/PublicLayout';
 import { Head, Link } from '@inertiajs/react';
 import { useState, useEffect } from 'react';
+import { sanitizeHtml } from '@/utils/sanitize';
 
 interface Program {
     id: number;
@@ -186,7 +187,7 @@ export default function UniversityShow({ university, programs, relatedUniversiti
                             {/* Description */}
                             <div
                                 className="text-gray-600 leading-relaxed mb-6 prose prose-blue prose-sm max-w-none"
-                                dangerouslySetInnerHTML={{ __html: university.description || `<p>${university.name} is a leading institution committed to academic excellence and innovation. We provide world-class education and research opportunities for international students.</p>` }}
+                                dangerouslySetInnerHTML={{ __html: sanitizeHtml(university.description || `<p>${university.name} is a leading institution committed to academic excellence and innovation. We provide world-class education and research opportunities for international students.</p>`) }}
                             />
 
                             {/* Ranking Badges */}
@@ -310,7 +311,7 @@ export default function UniversityShow({ university, programs, relatedUniversiti
                             <div className="space-y-8 animate-fade-in">
                                 <div className="prose max-w-none text-gray-600">
                                     <h2 className="text-3xl font-serif font-bold text-gray-900 mb-4">About {university.name}</h2>
-                                    <div dangerouslySetInnerHTML={{ __html: university.about_content || '<p>No description available.</p>' }} />
+                                    <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(university.about_content || '<p>No description available.</p>') }} />
                                 </div>
                             </div>
                         )}
@@ -319,7 +320,7 @@ export default function UniversityShow({ university, programs, relatedUniversiti
                             <div className="space-y-8 animate-fade-in">
                                 <div className="prose max-w-none text-gray-600">
                                     <h2 className="text-3xl font-serif font-bold text-gray-900 mb-4">Academics</h2>
-                                    <div dangerouslySetInnerHTML={{ __html: university.academics_content || '<p>No academics information available.</p>' }} />
+                                    <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(university.academics_content || '<p>No academics information available.</p>') }} />
                                 </div>
                             </div>
                         )}
@@ -328,7 +329,7 @@ export default function UniversityShow({ university, programs, relatedUniversiti
                             <div className="space-y-8 animate-fade-in">
                                 <div className="prose max-w-none text-gray-600">
                                     <h2 className="text-3xl font-serif font-bold text-gray-900 mb-4">Admissions</h2>
-                                    <div dangerouslySetInnerHTML={{ __html: university.admissions_content || '<p>No admissions information available.</p>' }} />
+                                    <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(university.admissions_content || '<p>No admissions information available.</p>') }} />
                                 </div>
 
                                 {/* Important Dates */}
@@ -357,7 +358,7 @@ export default function UniversityShow({ university, programs, relatedUniversiti
                             <div className="space-y-8 animate-fade-in">
                                 <div className="prose max-w-none text-gray-600">
                                     <h2 className="text-3xl font-serif font-bold text-gray-900 mb-4">Tuition & Costs</h2>
-                                    <div dangerouslySetInnerHTML={{ __html: university.costs_content || '<p>No costs information available.</p>' }} />
+                                    <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(university.costs_content || '<p>No costs information available.</p>') }} />
                                 </div>
                             </div>
                         )}
@@ -366,7 +367,7 @@ export default function UniversityShow({ university, programs, relatedUniversiti
                             <div className="space-y-8 animate-fade-in">
                                 <div className="prose max-w-none text-gray-600">
                                     <h2 className="text-3xl font-serif font-bold text-gray-900 mb-4">Campus Life</h2>
-                                    <div dangerouslySetInnerHTML={{ __html: university.campus_life_content || '<p>Explore vibrant campus life, diverse student societies, state-of-the-art sports facilities, and international student communities.</p>' }} />
+                                    <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(university.campus_life_content || '<p>Explore vibrant campus life, diverse student societies, state-of-the-art sports facilities, and international student communities.</p>') }} />
                                 </div>
 
                                 {/* Embedded Video Player inside Campus Life Tab */}

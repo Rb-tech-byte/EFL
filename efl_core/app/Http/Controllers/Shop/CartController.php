@@ -42,7 +42,11 @@ class CartController extends Controller
 
     public function add(Request $request)
     {
-        $book = Book::findOrFail($request->book_id);
+        $request->validate([
+            'book_id' => 'required|integer|exists:books,id',
+        ]);
+
+        $book = Book::with('author.user')->published()->findOrFail($request->book_id);
 
         $cart = session()->get('cart', []);
 
@@ -57,7 +61,7 @@ class CartController extends Controller
             'price' => $book->price,
             'formatted_price' => '$' . number_format($book->price, 2),
             'cover' => $book->cover_url,
-            'author' => $book->author->name,
+            'author' => $book->author?->pen_name ?? $book->author?->user?->name ?? 'Liberty Study Abroad',
             'slug' => $book->slug,
         ];
 

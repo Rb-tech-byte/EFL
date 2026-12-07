@@ -153,17 +153,24 @@ class PublicController extends Controller
         /** @var \App\Models\User|null $user */
         $user = Auth::user();
         if (!$user) {
-            $user = \App\Models\User::where('email', $validated['email'])->first();
-            if (!$user) {
+            $existingUser = \App\Models\User::where('email', $validated['email'])->first();
+            if ($existingUser) {
+                if ($existingUser->role !== 'student') {
+                    return back()->withErrors([
+                        'email' => 'This email belongs to a staff or admin account. Please sign in first.',
+                    ]);
+                }
+                // Never auto-login into an existing account without password verification
+                $user = $existingUser;
+            } else {
                 $user = \App\Models\User::create([
                     'name' => $validated['full_name'],
                     'email' => $validated['email'],
-                    'password' => \Illuminate\Support\Facades\Hash::make(\Illuminate\Support\Str::random(12)),
+                    'password' => \Illuminate\Support\Facades\Hash::make(\Illuminate\Support\Str::random(24)),
                     'role' => 'student',
                 ]);
+                Auth::login($user);
             }
-            // Auto login user to maintain session level!
-            Auth::login($user);
         }
 
         \App\Models\Application::create([
@@ -220,16 +227,24 @@ class PublicController extends Controller
         /** @var \App\Models\User|null $user */
         $user = Auth::user();
         if (!$user) {
-            $user = \App\Models\User::where('email', $validated['email'])->first();
-            if (!$user) {
+            $existingUser = \App\Models\User::where('email', $validated['email'])->first();
+            if ($existingUser) {
+                if ($existingUser->role !== 'student') {
+                    return back()->withErrors([
+                        'email' => 'This email belongs to a staff or admin account. Please sign in first.',
+                    ]);
+                }
+                // Never auto-login into an existing account without password verification
+                $user = $existingUser;
+            } else {
                 $user = \App\Models\User::create([
                     'name' => $validated['full_name'],
                     'email' => $validated['email'],
-                    'password' => \Illuminate\Support\Facades\Hash::make(\Illuminate\Support\Str::random(12)),
+                    'password' => \Illuminate\Support\Facades\Hash::make(\Illuminate\Support\Str::random(24)),
                     'role' => 'student',
                 ]);
+                Auth::login($user);
             }
-            Auth::login($user);
         }
 
         $appointment = \App\Models\Appointment::create([

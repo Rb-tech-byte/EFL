@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import PublicLayout from '@/Layouts/PublicLayout';
 import { Head, Link, router } from '@inertiajs/react';
+import { sanitizeHtml } from '@/utils/sanitize';
 
 interface University {
     id: number;
@@ -199,7 +200,7 @@ export default function UniversitiesIndex({ universities }: { universities: Univ
 
                                             <div
                                                 className="text-xs text-slate-600 line-clamp-2 leading-relaxed"
-                                                dangerouslySetInnerHTML={{ __html: uni.description || `<p>${uni.name} offers world-class academic degrees, research facilities, and scholarship opportunities for international students.</p>` }}
+                                                dangerouslySetInnerHTML={{ __html: sanitizeHtml(uni.description || `<p>${uni.name} offers world-class academic degrees, research facilities, and scholarship opportunities for international students.</p>`) }}
                                             />
                                         </div>
 

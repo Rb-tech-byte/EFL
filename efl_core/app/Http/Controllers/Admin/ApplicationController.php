@@ -69,6 +69,12 @@ class ApplicationController extends Controller
             'status' => 'required|string|in:draft,submitted,under_review,accepted,rejected',
             'notes' => 'nullable|string',
             'program_id' => 'nullable|exists:programs,id',
+            'data.passport_file' => 'nullable|file|mimes:pdf,jpg,jpeg,png,webp,doc,docx|max:10240',
+            'data.transcript_file' => 'nullable|file|mimes:pdf,jpg,jpeg,png,webp,doc,docx|max:10240',
+            'data.english_test_file' => 'nullable|file|mimes:pdf,jpg,jpeg,png,webp,doc,docx|max:10240',
+            'passport_file' => 'nullable|file|mimes:pdf,jpg,jpeg,png,webp,doc,docx|max:10240',
+            'transcript_file' => 'nullable|file|mimes:pdf,jpg,jpeg,png,webp,doc,docx|max:10240',
+            'english_test_file' => 'nullable|file|mimes:pdf,jpg,jpeg,png,webp,doc,docx|max:10240',
         ]);
 
         $currentData = $application->data ?? [];

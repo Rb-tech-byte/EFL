@@ -2,6 +2,7 @@ import PublicLayout from '@/Layouts/PublicLayout';
 import { Head, Link } from '@inertiajs/react';
 import { PageProps } from '@/types';
 import { useState, useEffect } from 'react';
+import { sanitizeHtml } from '@/utils/sanitize';
 
 export default function Welcome({ auth, universities, scholarships, hero, stats, features, options, counts }: PageProps & { universities: any[], scholarships: any[], hero: any, stats: any[], features: any[], options: any, counts: any }) {
     const [currentSlide, setCurrentSlide] = useState(0);
@@ -51,8 +52,8 @@ export default function Welcome({ auth, universities, scholarships, hero, stats,
                                 <span className="text-xs font-bold uppercase tracking-widest">{hero.announcement || 'Announcement'}</span>
                             </div>
 
-                            <h1 className="text-4xl md:text-6xl font-display font-bold text-white mb-4 leading-tight animate-slide-up" dangerouslySetInnerHTML={{ __html: hero.title }}></h1>
-                            <p className="text-lg text-slate-300 mb-8 max-w-2xl leading-relaxed animate-slide-up delay-100" dangerouslySetInnerHTML={{ __html: hero.subtitle }}></p>
+                            <h1 className="text-4xl md:text-6xl font-display font-bold text-white mb-4 leading-tight animate-slide-up" dangerouslySetInnerHTML={{ __html: sanitizeHtml(hero.title) }}></h1>
+                            <p className="text-lg text-slate-300 mb-8 max-w-2xl leading-relaxed animate-slide-up delay-100" dangerouslySetInnerHTML={{ __html: sanitizeHtml(hero.subtitle) }}></p>
 
                             <div className="flex flex-col sm:flex-row gap-5 animate-slide-up delay-200">
                                 <Link href={route('register')} className="px-10 py-4 bg-primary-600 text-white font-black text-xs uppercase tracking-[0.2em] rounded-2xl shadow-2xl shadow-primary-500/40 hover:bg-primary-500 hover:scale-105 transition-all text-center">
@@ -308,8 +309,8 @@ export default function Welcome({ auth, universities, scholarships, hero, stats,
                     <div className="flex flex-col lg:flex-row items-center gap-20">
                         <div className="flex-1 text-left">
                             <span className="text-primary-600 font-bold tracking-widest uppercase text-xs mb-4 block">Why Choose Us</span>
-                            <h2 className="text-4xl md:text-5xl font-display font-bold text-slate-900 mb-8 leading-tight" dangerouslySetInnerHTML={{ __html: hero.features_title }}></h2>
-                            <p className="text-lg text-slate-600 mb-10 max-w-xl leading-relaxed" dangerouslySetInnerHTML={{ __html: hero.features_subtitle }}></p>
+                            <h2 className="text-4xl md:text-5xl font-display font-bold text-slate-900 mb-8 leading-tight" dangerouslySetInnerHTML={{ __html: sanitizeHtml(hero.features_title) }}></h2>
+                            <p className="text-lg text-slate-600 mb-10 max-w-xl leading-relaxed" dangerouslySetInnerHTML={{ __html: sanitizeHtml(hero.features_subtitle) }}></p>
 
                             <div className="grid gap-8">
                                 {features.slice(0, 3).map((f: any, i: number) => (

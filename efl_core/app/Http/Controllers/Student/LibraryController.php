@@ -60,16 +60,23 @@ class LibraryController extends Controller
             ->firstOrFail();
 
         $book = $libraryItem->book;
+        $filePath = ltrim((string) $book->file_path, '/');
 
-        // Increment download count
-        $libraryItem->increment('download_count');
+        // Check private disk first (for protected paid books), then fallback to public disk (legacy uploads)
+        $disk = null;
+        if ($filePath && Storage::disk('local')->exists($filePath)) {
+            $disk = 'local';
+        } elseif ($filePath && Storage::disk('public')->exists($filePath)) {
+            $disk = 'public';
+        }
 
-        // Check if file exists
-        if (!Storage::exists($book->file_path)) {
+        if (!$disk) {
             return back()->with('error', 'File not found.');
         }
 
-        // Return file download
-        return Storage::download($book->file_path, $book->title . '.' . $book->format);
+        // Increment download count only after confirming the file exists
+        $libraryItem->increment('download_count');
+
+        return Storage::disk($disk)->download($filePath, $book->title . '.' . $book->format);
     }
 }

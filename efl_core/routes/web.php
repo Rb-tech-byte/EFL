@@ -178,10 +178,10 @@ Route::middleware('auth')->group(function () {
         Route::resource('scholarships', \App\Http\Controllers\Admin\ScholarshipController::class)->only(['index', 'store', 'update', 'destroy'])->names('admin.scholarships');
 
         // New Resources
-        Route::resource('appointments', \App\Http\Controllers\Admin\AppointmentController::class)->names('admin.appointments');
+        Route::resource('appointments', \App\Http\Controllers\Admin\AppointmentController::class)->except(['create', 'show', 'edit'])->names('admin.appointments');
         Route::get('payments', [\App\Http\Controllers\Admin\PaymentController::class, 'index'])->name('admin.payments.index');
-        Route::resource('events', \App\Http\Controllers\Admin\EventController::class)->names('admin.events');
-        Route::resource('posts', \App\Http\Controllers\Admin\PostController::class)->names('admin.posts'); // Assuming PostController
+        Route::resource('events', \App\Http\Controllers\Admin\EventController::class)->except(['create', 'show', 'edit'])->names('admin.events');
+        Route::resource('posts', \App\Http\Controllers\Admin\PostController::class)->except(['create', 'show', 'edit'])->names('admin.posts');
 
         // Messages
         Route::get('messages', [\App\Http\Controllers\MessageController::class, 'index'])->name('admin.messages');
@@ -235,15 +235,15 @@ Route::middleware('auth')->group(function () {
         Route::delete('menu/link/{id}', [\App\Http\Controllers\Admin\MenuController::class, 'destroyLink'])->name('admin.menu.link.destroy');
 
         // eBook Marketplace - Admin Routes
-        Route::resource('authors', \App\Http\Controllers\Admin\AuthorController::class)->names('admin.authors');
+        Route::resource('authors', \App\Http\Controllers\Admin\AuthorController::class)->except(['create', 'show', 'edit'])->names('admin.authors');
         Route::patch('authors/{id}/approve', [\App\Http\Controllers\Admin\AuthorController::class, 'approve'])->name('admin.authors.approve');
         Route::patch('authors/{id}/reject', [\App\Http\Controllers\Admin\AuthorController::class, 'reject'])->name('admin.authors.reject');
 
-        Route::resource('books', \App\Http\Controllers\Admin\BookController::class)->names('admin.books');
+        Route::resource('books', \App\Http\Controllers\Admin\BookController::class)->except(['create', 'show', 'edit'])->names('admin.books');
         Route::patch('books/{book}/publish', [\App\Http\Controllers\Admin\BookController::class, 'publish'])->name('admin.books.publish');
         Route::patch('books/{book}/unpublish', [\App\Http\Controllers\Admin\BookController::class, 'unpublish'])->name('admin.books.unpublish');
 
-        Route::resource('book-categories', \App\Http\Controllers\Admin\BookCategoryController::class)->names('admin.book-categories');
+        Route::resource('book-categories', \App\Http\Controllers\Admin\BookCategoryController::class)->except(['create', 'show', 'edit'])->names('admin.book-categories');
 
         Route::resource('orders', \App\Http\Controllers\Admin\OrderController::class)->only(['index', 'show'])->names('admin.orders');
 
@@ -254,12 +254,9 @@ Route::middleware('auth')->group(function () {
 
     // Staff Routes
     Route::middleware('can:staff')->prefix('staff')->group(function () {
-        Route::get('/applications', function () {
-            return Inertia::render('Staff/Applications');
-        })->name('staff.applications');
-        Route::get('/tasks', function () {
-            return Inertia::render('Staff/Tasks');
-        })->name('staff.tasks');
+        Route::get('/applications', [\App\Http\Controllers\StaffController::class, 'applications'])->name('staff.applications');
+        Route::get('/tasks', [\App\Http\Controllers\StaffController::class, 'tasks'])->name('staff.tasks');
+        Route::patch('/tasks/{task}/toggle', [\App\Http\Controllers\StaffController::class, 'toggleTask'])->name('staff.tasks.toggle');
         Route::get('/messages', [\App\Http\Controllers\MessageController::class, 'index'])->name('staff.messages');
 
         // New Staff Features

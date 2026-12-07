@@ -80,6 +80,14 @@ class ApplicationController extends Controller
             abort(403);
         }
 
+        $request->validate([
+            'current_step' => 'nullable|integer|min:1|max:10',
+            'data' => 'nullable|array',
+            'data.passport_file' => 'nullable|file|mimes:pdf,jpg,jpeg,png,webp,doc,docx|max:10240',
+            'data.transcript_file' => 'nullable|file|mimes:pdf,jpg,jpeg,png,webp,doc,docx|max:10240',
+            'data.english_test_file' => 'nullable|file|mimes:pdf,jpg,jpeg,png,webp,doc,docx|max:10240',
+        ]);
+
         $currentData = $application->data ?? [];
         $inputData = $request->input('data', []);
 
