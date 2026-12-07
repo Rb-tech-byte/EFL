@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # ==============================================================================
-# Liberty Study Abroad (LSA) â€” Automated Production Deployment Script
+# Liberty Study Abroad (LSA) Ã¢â‚¬â€ Automated Production Deployment Script
 # ==============================================================================
 # Fetches latest codebase from Git, configures efl_core/.env, installs Composer
 # packages, syncs/builds frontend assets + icons, runs DB migrations + full
@@ -32,6 +32,7 @@ set -euo pipefail
 
 export COMPOSER_ALLOW_SUPERUSER=1
 
+ORIG_PWD="$(pwd)"
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 EF_CORE="${PROJECT_ROOT}/efl_core"
 
@@ -69,7 +70,7 @@ IMPORT_SQL_FILE="${IMPORT_SQL_FILE:-}"
 
 usage() {
     cat << 'USAGE'
-Liberty Study Abroad â€” Automated Deployment Script
+Liberty Study Abroad Ã¢â‚¬â€ Automated Deployment Script
 
 Options:
   --repo=URL              Git repository URL (default: https://github.com/Rb-tech-byte/EFL.git)
@@ -120,6 +121,15 @@ fail() {
     exit 1
 }
 
+# Resolve --import-sql relative to caller's directory or project root BEFORE any cd
+if [ -n "$IMPORT_SQL_FILE" ] && [[ "$IMPORT_SQL_FILE" != /* ]]; then
+    if [ -f "${ORIG_PWD}/${IMPORT_SQL_FILE}" ]; then
+        IMPORT_SQL_FILE="${ORIG_PWD}/${IMPORT_SQL_FILE}"
+    elif [ -f "${PROJECT_ROOT}/${IMPORT_SQL_FILE}" ]; then
+        IMPORT_SQL_FILE="${PROJECT_ROOT}/${IMPORT_SQL_FILE}"
+    fi
+fi
+
 # Detect PHP 8.3+ binary (cPanel EA-PHP, Plesk, or standard Linux paths)
 detect_php() {
     local candidates=(
@@ -160,7 +170,7 @@ detect_composer() {
 
 COMPOSER_BIN="$(detect_composer || true)"
 if [ -z "$COMPOSER_BIN" ]; then
-    log "Composer not found in PATH â€” downloading composer.phar locally"
+    log "Composer not found in PATH Ã¢â‚¬â€ downloading composer.phar locally"
     curl -fsSL https://getcomposer.org/installer -o "${PROJECT_ROOT}/composer-setup.php"
     "$PHP_BIN" "${PROJECT_ROOT}/composer-setup.php" --install-dir="${PROJECT_ROOT}" --filename=composer.phar --quiet
     rm -f "${PROJECT_ROOT}/composer-setup.php"
@@ -205,6 +215,7 @@ if [ "$SKIP_GIT" != "true" ]; then
     log "Syncing codebase from Git (${REPO_URL} @ ${BRANCH})"
     if [ -d "${PROJECT_ROOT}/.git" ]; then
         cd "${PROJECT_ROOT}"
+        git config core.fileMode false 2>/dev/null || true
         git remote set-url origin "${REPO_URL}" 2>/dev/null || true
         git fetch --all --prune
         git checkout -B "${BRANCH}" "origin/${BRANCH}"
@@ -214,6 +225,8 @@ if [ "$SKIP_GIT" != "true" ]; then
         git clone --depth=1 --branch "${BRANCH}" "${REPO_URL}" "${TMP_CLONE}"
         cp -a "${TMP_CLONE}/." "${PROJECT_ROOT}/"
         rm -rf "${TMP_CLONE}"
+        cd "${PROJECT_ROOT}"
+        git config core.fileMode false 2>/dev/null || true
     fi
 fi
 
@@ -388,7 +401,8 @@ ln -sfn "${EF_CORE}/storage/app/public" "${PROJECT_ROOT}/storage"
 rm -rf "${EF_CORE}/public/storage" 2>/dev/null || true
 ln -sfn "${EF_CORE}/storage/app/public" "${EF_CORE}/public/storage"
 
-chmod -R 775 "${EF_CORE}/storage" "${EF_CORE}/bootstrap/cache" 2>/dev/null || true
+find "${EF_CORE}/storage" "${EF_CORE}/bootstrap/cache" -type d -exec chmod 775 {} + 2>/dev/null || true
+find "${EF_CORE}/storage" "${EF_CORE}/bootstrap/cache" -type f ! -name '.gitignore' -exec chmod 664 {} + 2>/dev/null || true
 
 # ------------------------------------------------------------------------------
 # 7. Database Connection Check, Optional SQL Import, Migrations & Full Seeding
@@ -406,7 +420,7 @@ log "Verifying MySQL database connectivity (${DB_USERNAME}@${DB_HOST}:${DB_PORT}
 ' "$DB_HOST" "$DB_PORT" "$DB_DATABASE" "$DB_USERNAME" "$DB_PASSWORD"
 
 if [ -n "$IMPORT_SQL_FILE" ]; then
-    [ -f "$IMPORT_SQL_FILE" ] || fail "SQL import file not found: ${IMPORT_SQL_FILE}"
+    [ -f "$IMPORT_SQL_FILE" ] || fail "SQL import file not found: ${IMPORT_SQL_FILE} (Upload your .sql dump to ${PROJECT_ROOT}/ first, since *.sql files are excluded from Git for security.)"
     command -v mysql >/dev/null 2>&1 || fail "mysql CLI client is required for --import-sql"
     log "Importing SQL dump ${IMPORT_SQL_FILE} into ${DB_DATABASE}"
     MYSQL_PWD="$DB_PASSWORD" mysql -h "$DB_HOST" -P "$DB_PORT" -u "$DB_USERNAME" "$DB_DATABASE" < "$IMPORT_SQL_FILE"
