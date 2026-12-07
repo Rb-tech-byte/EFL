@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # ==============================================================================
-# Liberty Study Abroad (LSA) Ã¢â‚¬â€ Automated Production Deployment Script
+# Liberty Study Abroad (LSA) ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Automated Production Deployment Script
 # ==============================================================================
 # Fetches latest codebase from Git, configures efl_core/.env, installs Composer
 # packages, syncs/builds frontend assets + icons, runs DB migrations + full
@@ -70,7 +70,7 @@ IMPORT_SQL_FILE="${IMPORT_SQL_FILE:-}"
 
 usage() {
     cat << 'USAGE'
-Liberty Study Abroad Ã¢â‚¬â€ Automated Deployment Script
+Liberty Study Abroad ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Automated Deployment Script
 
 Options:
   --repo=URL              Git repository URL (default: https://github.com/Rb-tech-byte/EFL.git)
@@ -170,7 +170,7 @@ detect_composer() {
 
 COMPOSER_BIN="$(detect_composer || true)"
 if [ -z "$COMPOSER_BIN" ]; then
-    log "Composer not found in PATH Ã¢â‚¬â€ downloading composer.phar locally"
+    log "Composer not found in PATH ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â downloading composer.phar locally"
     curl -fsSL https://getcomposer.org/installer -o "${PROJECT_ROOT}/composer-setup.php"
     "$PHP_BIN" "${PROJECT_ROOT}/composer-setup.php" --install-dir="${PROJECT_ROOT}" --filename=composer.phar --quiet
     rm -f "${PROJECT_ROOT}/composer-setup.php"
@@ -421,9 +421,25 @@ log "Verifying MySQL database connectivity (${DB_USERNAME}@${DB_HOST}:${DB_PORT}
 
 if [ -n "$IMPORT_SQL_FILE" ]; then
     [ -f "$IMPORT_SQL_FILE" ] || fail "SQL import file not found: ${IMPORT_SQL_FILE} (Upload your .sql dump to ${PROJECT_ROOT}/ first, since *.sql files are excluded from Git for security.)"
-    command -v mysql >/dev/null 2>&1 || fail "mysql CLI client is required for --import-sql"
-    log "Importing SQL dump ${IMPORT_SQL_FILE} into ${DB_DATABASE}"
-    MYSQL_PWD="$DB_PASSWORD" mysql -h "$DB_HOST" -P "$DB_PORT" -u "$DB_USERNAME" "$DB_DATABASE" < "$IMPORT_SQL_FILE"
+    MYSQL_CLIENT="$(command -v mariadb 2>/dev/null || command -v mysql 2>/dev/null || true)"
+    [ -n "$MYSQL_CLIENT" ] || fail "mysql/mariadb CLI client is required for --import-sql"
+    log "Normalizing encoding/collations and importing ${IMPORT_SQL_FILE} into ${DB_DATABASE}"
+    NORMALIZED_SQL="$(mktemp)"
+    "$PHP_BIN" -r '
+        [$s, $src, $dst] = $argv;
+        $raw = file_get_contents($src);
+        if (str_starts_with($raw, "\xFF\xFE")) {
+            $raw = mb_convert_encoding(substr($raw, 2), "UTF-8", "UTF-16LE");
+        } elseif (str_starts_with($raw, "\xFE\xFF")) {
+            $raw = mb_convert_encoding(substr($raw, 2), "UTF-8", "UTF-16BE");
+        } elseif (str_starts_with($raw, "\xEF\xBB\xBF")) {
+            $raw = substr($raw, 3);
+        }
+        $raw = str_replace(["utf8mb4_0900_ai_ci", "utf8mb4_0900_as_cs"], "utf8mb4_unicode_ci", $raw);
+        file_put_contents($dst, $raw);
+    ' "$IMPORT_SQL_FILE" "$NORMALIZED_SQL"
+    MYSQL_PWD="$DB_PASSWORD" "$MYSQL_CLIENT" --default-character-set=utf8mb4 -h "$DB_HOST" -P "$DB_PORT" -u "$DB_USERNAME" "$DB_DATABASE" < "$NORMALIZED_SQL"
+    rm -f "$NORMALIZED_SQL"
 fi
 
 cd "${EF_CORE}"
