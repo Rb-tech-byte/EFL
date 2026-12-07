@@ -131,6 +131,17 @@ Route::get('/process/requirements', [PublicController::class, 'requirements'])->
 Route::get('/process/deadlines', [PublicController::class, 'deadlines'])->name('process.deadlines');
 Route::get('/process/visa', [PublicController::class, 'visa'])->name('process.visa');
 Route::get('/process/financing', [PublicController::class, 'financing'])->name('process.financing');
+Route::get('/about/mission', [PublicController::class, 'aboutMission'])->name('about.mission');
+Route::get('/about/leadership', [PublicController::class, 'aboutLeadership'])->name('about.leadership');
+Route::get('/about/careers', [PublicController::class, 'aboutCareers'])->name('about.careers');
+Route::get('/partners', [PublicController::class, 'partners'])->name('partners');
+Route::get('/news', [PublicController::class, 'news'])->name('news');
+Route::get('/stories', [PublicController::class, 'stories'])->name('stories');
+Route::get('/ambassadors', [PublicController::class, 'ambassadors'])->name('ambassadors');
+Route::get('/alumni', [PublicController::class, 'alumni'])->name('alumni');
+Route::get('/housing', [PublicController::class, 'housing'])->name('housing');
+Route::get('/cost-of-living', [PublicController::class, 'costOfLiving'])->name('cost-of-living');
+Route::get('/safety', [PublicController::class, 'safety'])->name('safety');
 Route::get('/contact', [PublicController::class, 'contact'])->name('contact');
 Route::post('/contact', [PublicController::class, 'storeContact'])->name('contact.store');
 

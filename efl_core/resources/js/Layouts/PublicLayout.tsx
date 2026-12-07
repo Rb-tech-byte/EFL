@@ -51,7 +51,7 @@ export default function PublicLayout({ children }: PropsWithChildren) {
     return (
         <div className="min-h-screen flex flex-col font-sans selection:bg-primary-200 selection:text-primary-900 bg-[#f8fafc]">
             {/* Navigation Bar */}
-            <nav className={`fixed top-0 w-full z-50 transition-all duration-300 bg-[#0b1633]/95 backdrop-blur-2xl border-t-[3px] border-t-secondary-500 border-b border-white/10 shadow-[0_20px_50px_rgba(6,14,36,0.35)] ${scrolled ? 'h-20' : 'h-22'}`}>
+            <nav className={`fixed top-0 w-full z-50 transition-all duration-300 bg-[#0b1633] border-t-[3px] border-t-secondary-500 border-b border-white/15 shadow-[0_20px_50px_rgba(6,14,36,0.45)] ${scrolled ? 'h-20' : 'h-22'}`}>
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
                     <div className="flex justify-between items-center h-full gap-4">
                         
@@ -98,48 +98,48 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                                 </button>
 
                                 {academicsOpen && (
-                                    <div className="absolute top-[80%] left-0 w-64 bg-[#0b1633]/98 backdrop-blur-2xl rounded-2xl shadow-2xl border border-white/10 p-3 z-50 animate-fade-in space-y-1">
+                                    <div className="absolute top-[85%] left-0 w-72 bg-[#0b1633] rounded-2xl shadow-[0_25px_70px_rgba(6,14,36,0.9)] border border-white/15 border-t-2 border-t-secondary-400 p-3 z-50 animate-fade-in space-y-1">
                                         <Link
                                             href="/universities"
-                                            className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-white/10 text-gray-300 hover:text-white transition-all text-xs font-bold"
+                                            className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-[#142758] text-slate-100 hover:text-white transition-all text-xs font-bold"
                                         >
                                             <span className="text-lg">🏛️</span>
                                             <div>
                                                 <div className="text-white">Universities</div>
-                                                <div className="text-[10px] text-gray-400 font-normal">Global Partner Institutions</div>
+                                                <div className="text-[11px] text-slate-300 font-normal">Global Partner Institutions</div>
                                             </div>
                                         </Link>
 
                                         <Link
                                             href="/programs"
-                                            className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-white/10 text-gray-300 hover:text-white transition-all text-xs font-bold"
+                                            className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-[#142758] text-slate-100 hover:text-white transition-all text-xs font-bold"
                                         >
                                             <span className="text-lg">🎓</span>
                                             <div>
                                                 <div className="text-white">Degree Programs</div>
-                                                <div className="text-[10px] text-gray-400 font-normal">Bachelor, Masters & PhDs</div>
+                                                <div className="text-[11px] text-slate-300 font-normal">Bachelor, Masters & PhDs</div>
                                             </div>
                                         </Link>
 
                                         <Link
                                             href="/scholarships"
-                                            className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-white/10 text-gray-300 hover:text-white transition-all text-xs font-bold"
+                                            className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-[#142758] text-slate-100 hover:text-white transition-all text-xs font-bold"
                                         >
                                             <span className="text-lg">💰</span>
                                             <div>
                                                 <div className="text-white">Scholarships</div>
-                                                <div className="text-[10px] text-gray-400 font-normal">Tuition Grants & Funding</div>
+                                                <div className="text-[11px] text-slate-300 font-normal">Tuition Grants & Funding</div>
                                             </div>
                                         </Link>
 
                                         <Link
                                             href="/short-courses"
-                                            className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-white/10 text-gray-300 hover:text-white transition-all text-xs font-bold"
+                                            className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-[#142758] text-slate-100 hover:text-white transition-all text-xs font-bold"
                                         >
                                             <span className="text-lg">📜</span>
                                             <div>
                                                 <div className="text-white">Short Courses</div>
-                                                <div className="text-[10px] text-gray-400 font-normal">Fast Certifications</div>
+                                                <div className="text-[11px] text-slate-300 font-normal">Fast Certifications</div>
                                             </div>
                                         </Link>
                                     </div>
@@ -163,28 +163,28 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                                 </button>
 
                                 {resourcesOpen && (
-                                    <div className="absolute top-[80%] left-1/2 -translate-x-1/2 w-[620px] xl:w-[680px] bg-[#0b1633]/98 backdrop-blur-3xl rounded-[2rem] shadow-[0_30px_100px_rgba(6,14,36,0.7)] p-8 border border-white/10 z-50 animate-fade-in">
+                                    <div className="absolute top-[85%] left-1/2 -translate-x-1/2 w-[620px] xl:w-[680px] bg-[#0b1633] rounded-3xl shadow-[0_30px_90px_rgba(6,14,36,0.9)] p-8 border border-white/15 border-t-2 border-t-secondary-400 z-50 animate-fade-in">
                                         <div className="grid grid-cols-3 gap-6">
                                             
                                             {/* Column 1: Community */}
                                             <div>
-                                                <h4 className="text-[10px] font-black text-primary-400 uppercase tracking-[0.2em] mb-4 px-1">Community</h4>
+                                                <h4 className="text-[11px] font-black text-secondary-400 uppercase tracking-[0.2em] mb-4 px-1">Community</h4>
                                                 <ul className="space-y-3.5 text-xs">
                                                     <li>
-                                                        <Link href="/blog" className="text-gray-300 hover:text-white font-bold transition-all flex items-center group gap-2.5">
-                                                            <span className="w-1.5 h-1.5 rounded-full bg-white/10 group-hover:bg-primary-500 group-hover:scale-150 transition-all"></span>
+                                                        <Link href="/blog" className="text-slate-100 hover:text-secondary-300 font-bold transition-all flex items-center group gap-2.5">
+                                                            <span className="w-1.5 h-1.5 rounded-full bg-secondary-400/50 group-hover:bg-secondary-400 group-hover:scale-150 transition-all"></span>
                                                             <span>Student Stories</span>
                                                         </Link>
                                                     </li>
                                                     <li>
-                                                        <Link href="/success-center" className="text-gray-300 hover:text-white font-bold transition-all flex items-center group gap-2.5">
-                                                            <span className="w-1.5 h-1.5 rounded-full bg-white/10 group-hover:bg-primary-500 group-hover:scale-150 transition-all"></span>
+                                                        <Link href="/success-center" className="text-slate-100 hover:text-secondary-300 font-bold transition-all flex items-center group gap-2.5">
+                                                            <span className="w-1.5 h-1.5 rounded-full bg-secondary-400/50 group-hover:bg-secondary-400 group-hover:scale-150 transition-all"></span>
                                                             <span>Ambassadors</span>
                                                         </Link>
                                                     </li>
                                                     <li>
-                                                        <Link href="/universities" className="text-gray-300 hover:text-white font-bold transition-all flex items-center group gap-2.5">
-                                                            <span className="w-1.5 h-1.5 rounded-full bg-white/10 group-hover:bg-primary-500 group-hover:scale-150 transition-all"></span>
+                                                        <Link href="/universities" className="text-slate-100 hover:text-secondary-300 font-bold transition-all flex items-center group gap-2.5">
+                                                            <span className="w-1.5 h-1.5 rounded-full bg-secondary-400/50 group-hover:bg-secondary-400 group-hover:scale-150 transition-all"></span>
                                                             <span>Alumni Network</span>
                                                         </Link>
                                                     </li>
@@ -193,23 +193,23 @@ export default function PublicLayout({ children }: PropsWithChildren) {
 
                                             {/* Column 2: Living */}
                                             <div>
-                                                <h4 className="text-[10px] font-black text-primary-400 uppercase tracking-[0.2em] mb-4 px-1">Living</h4>
+                                                <h4 className="text-[11px] font-black text-secondary-400 uppercase tracking-[0.2em] mb-4 px-1">Living</h4>
                                                 <ul className="space-y-3.5 text-xs">
                                                     <li>
-                                                        <Link href="/success-center" className="text-gray-300 hover:text-white font-bold transition-all flex items-center group gap-2.5">
-                                                            <span className="w-1.5 h-1.5 rounded-full bg-white/10 group-hover:bg-primary-500 group-hover:scale-150 transition-all"></span>
+                                                        <Link href="/success-center" className="text-slate-100 hover:text-secondary-300 font-bold transition-all flex items-center group gap-2.5">
+                                                            <span className="w-1.5 h-1.5 rounded-full bg-secondary-400/50 group-hover:bg-secondary-400 group-hover:scale-150 transition-all"></span>
                                                             <span>Accommodations</span>
                                                         </Link>
                                                     </li>
                                                     <li>
-                                                        <Link href="/scholarships" className="text-gray-300 hover:text-white font-bold transition-all flex items-center group gap-2.5">
-                                                            <span className="w-1.5 h-1.5 rounded-full bg-white/10 group-hover:bg-primary-500 group-hover:scale-150 transition-all"></span>
+                                                        <Link href="/scholarships" className="text-slate-100 hover:text-secondary-300 font-bold transition-all flex items-center group gap-2.5">
+                                                            <span className="w-1.5 h-1.5 rounded-full bg-secondary-400/50 group-hover:bg-secondary-400 group-hover:scale-150 transition-all"></span>
                                                             <span>Cost of Living</span>
                                                         </Link>
                                                     </li>
                                                     <li>
-                                                        <Link href="/faq" className="text-gray-300 hover:text-white font-bold transition-all flex items-center group gap-2.5">
-                                                            <span className="w-1.5 h-1.5 rounded-full bg-white/10 group-hover:bg-primary-500 group-hover:scale-150 transition-all"></span>
+                                                        <Link href="/faq" className="text-slate-100 hover:text-secondary-300 font-bold transition-all flex items-center group gap-2.5">
+                                                            <span className="w-1.5 h-1.5 rounded-full bg-secondary-400/50 group-hover:bg-secondary-400 group-hover:scale-150 transition-all"></span>
                                                             <span>Safety & Wellness</span>
                                                         </Link>
                                                     </li>
@@ -217,15 +217,15 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                                             </div>
 
                                             {/* Column 3: Expert Advice Sidecard */}
-                                            <div className="p-5 rounded-2xl bg-white/5 border border-white/5 flex flex-col justify-between items-start group hover:bg-white/10 transition-all">
+                                            <div className="p-5 rounded-2xl bg-[#11224d] border border-primary-500/40 flex flex-col justify-between items-start group hover:bg-[#162c63] transition-all">
                                                 <div>
-                                                    <span className="text-[10px] font-black text-amber-400 uppercase tracking-widest mb-2 block">Expert Advice</span>
-                                                    <h5 className="font-black text-white text-sm leading-snug mb-1">Academic Excellence awaits.</h5>
-                                                    <p className="text-[11px] text-gray-400 leading-relaxed">Book a free consultation session with our senior counselors.</p>
+                                                    <span className="text-[10px] font-black text-secondary-400 uppercase tracking-widest mb-2 block">Expert Advice</span>
+                                                    <h5 className="font-black text-white text-sm leading-snug mb-1.5">Academic Excellence awaits.</h5>
+                                                    <p className="text-xs text-slate-200 leading-relaxed">Book a free consultation session with our senior counselors.</p>
                                                 </div>
                                                 <Link
                                                     href="/appointments"
-                                                    className="mt-4 px-3.5 py-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl transition-all shadow-md flex items-center gap-1.5"
+                                                    className="mt-4 px-4 py-2 bg-secondary-400 hover:bg-secondary-300 text-navy-950 font-black text-xs uppercase tracking-wider rounded-xl transition-all shadow-md flex items-center gap-1.5"
                                                 >
                                                     <span>Book Now</span>
                                                     <span>→</span>
@@ -347,7 +347,7 @@ export default function PublicLayout({ children }: PropsWithChildren) {
 
                     <div className="space-y-5 text-xs font-bold flex-1">
                         <div>
-                            <div className="text-[10px] uppercase text-indigo-400 tracking-widest font-black px-2 mb-2">Academics & Admissions</div>
+                            <div className="text-[10px] uppercase text-secondary-400 tracking-widest font-black px-2 mb-2">Academics & Admissions</div>
                             <div className="space-y-1">
                                 <Link href="/universities" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
                                     <span className="text-base">🏛️</span> Partner Universities
@@ -365,7 +365,7 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                         </div>
 
                         <div className="pt-2 border-t border-white/10">
-                            <div className="text-[10px] uppercase text-teal-400 tracking-widest font-black px-2 mb-2">Resources & Living</div>
+                            <div className="text-[10px] uppercase text-secondary-400 tracking-widest font-black px-2 mb-2">Resources & Living</div>
                             <div className="space-y-1">
                                 <Link href="/blog" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
                                     <span className="text-base">📰</span> Student Stories
@@ -425,7 +425,7 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                                 <Link
                                     href="/register"
                                     onClick={() => setMobileMenuOpen(false)}
-                                    className="block w-full text-center py-2.5 bg-white text-slate-950 text-xs font-black uppercase tracking-wider rounded-xl shadow-lg hover:bg-slate-100 transition"
+                                    className="block w-full text-center py-2.5 bg-secondary-400 text-navy-950 text-xs font-black uppercase tracking-wider rounded-xl shadow-lg hover:bg-secondary-300 transition"
                                 >
                                     Join Now
                                 </Link>
