@@ -51,7 +51,7 @@ export default function PublicLayout({ children }: PropsWithChildren) {
     return (
         <div className="min-h-screen flex flex-col font-sans selection:bg-primary-200 selection:text-primary-900 bg-[#f8fafc]">
             {/* Navigation Bar */}
-            <nav className={`fixed top-0 w-full z-50 transition-all duration-300 bg-[#0f172a]/90 backdrop-blur-2xl border-b border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.2)] ${scrolled ? 'h-20' : 'h-22'}`}>
+            <nav className={`fixed top-0 w-full z-50 transition-all duration-300 bg-[#0b1633]/95 backdrop-blur-2xl border-t-[3px] border-t-secondary-500 border-b border-white/10 shadow-[0_20px_50px_rgba(6,14,36,0.35)] ${scrolled ? 'h-20' : 'h-22'}`}>
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
                     <div className="flex justify-between items-center h-full gap-4">
                         
@@ -98,7 +98,7 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                                 </button>
 
                                 {academicsOpen && (
-                                    <div className="absolute top-[80%] left-0 w-64 bg-[#0f172a]/95 backdrop-blur-2xl rounded-2xl shadow-2xl border border-white/10 p-3 z-50 animate-fade-in space-y-1">
+                                    <div className="absolute top-[80%] left-0 w-64 bg-[#0b1633]/98 backdrop-blur-2xl rounded-2xl shadow-2xl border border-white/10 p-3 z-50 animate-fade-in space-y-1">
                                         <Link
                                             href="/universities"
                                             className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-white/10 text-gray-300 hover:text-white transition-all text-xs font-bold"
@@ -163,7 +163,7 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                                 </button>
 
                                 {resourcesOpen && (
-                                    <div className="absolute top-[80%] left-1/2 -translate-x-1/2 w-[620px] xl:w-[680px] bg-[#0f172a]/95 backdrop-blur-3xl rounded-[2rem] shadow-[0_30px_100px_rgba(0,0,0,0.6)] p-8 border border-white/10 z-50 animate-fade-in">
+                                    <div className="absolute top-[80%] left-1/2 -translate-x-1/2 w-[620px] xl:w-[680px] bg-[#0b1633]/98 backdrop-blur-3xl rounded-[2rem] shadow-[0_30px_100px_rgba(6,14,36,0.7)] p-8 border border-white/10 z-50 animate-fade-in">
                                         <div className="grid grid-cols-3 gap-6">
                                             
                                             {/* Column 1: Community */}
@@ -292,7 +292,7 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                                     </Link>
                                     <Link
                                         href="/register"
-                                        className="px-4 py-2 bg-white text-slate-950 hover:bg-gray-100 text-xs font-black uppercase tracking-wider rounded-xl shadow-md transition-all active:scale-95"
+                                        className="px-4 py-2 bg-secondary-400 text-navy-950 hover:bg-secondary-300 text-xs font-black uppercase tracking-wider rounded-xl shadow-md shadow-secondary-500/20 transition-all active:scale-95"
                                     >
                                         Join Now
                                     </Link>
@@ -327,7 +327,7 @@ export default function PublicLayout({ children }: PropsWithChildren) {
             ></div>
 
             {/* Mobile Drawer Menu */}
-            <div className={`lg:hidden fixed inset-y-0 right-0 h-[100dvh] w-[320px] max-w-[88vw] bg-[#090d1a] z-[9999] shadow-[-25px_0_60px_rgba(0,0,0,0.9)] transition-transform duration-300 ease-in-out transform border-l border-white/15 ${mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
+            <div className={`lg:hidden fixed inset-y-0 right-0 h-[100dvh] w-[320px] max-w-[88vw] bg-[#0b1633] z-[9999] shadow-[-25px_0_60px_rgba(6,14,36,0.9)] transition-transform duration-300 ease-in-out transform border-l border-white/15 border-t-[3px] border-t-secondary-500 ${mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
                 <div className="flex flex-col h-full p-6 overflow-y-auto overscroll-contain">
                     <div className="flex justify-between items-center mb-6 border-b border-white/10 pb-4">
                         <div className="flex items-center gap-3">
@@ -441,7 +441,7 @@ export default function PublicLayout({ children }: PropsWithChildren) {
             </main>
 
             {/* Footer */}
-            <footer className="bg-slate-900 text-white pt-20 pb-10 border-t border-slate-800">
+            <footer className="bg-[#0b1633] text-white pt-20 pb-10 border-t-[3px] border-secondary-500">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
                         <div className="space-y-6">

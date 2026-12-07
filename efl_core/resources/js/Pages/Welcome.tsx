@@ -47,19 +47,19 @@ export default function Welcome({ auth, universities, scholarships, hero, stats,
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
                         <div className="max-w-3xl">
                             {/* Announcement Badge */}
-                            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary-600/20 border border-primary-500/30 backdrop-blur-md mb-6 animate-fade-in text-white">
-                                <span className="flex h-2 w-2 rounded-full bg-primary-500 animate-ping"></span>
+                            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-700/60 border border-secondary-400/40 backdrop-blur-md mb-6 animate-fade-in text-secondary-300">
+                                <span className="flex h-2 w-2 rounded-full bg-secondary-400 animate-ping"></span>
                                 <span className="text-xs font-bold uppercase tracking-widest">{hero.announcement || 'Announcement'}</span>
                             </div>
 
                             <h1 className="text-4xl md:text-6xl font-display font-bold text-white mb-4 leading-tight animate-slide-up" dangerouslySetInnerHTML={{ __html: sanitizeHtml(hero.title) }}></h1>
-                            <p className="text-lg text-slate-300 mb-8 max-w-2xl leading-relaxed animate-slide-up delay-100" dangerouslySetInnerHTML={{ __html: sanitizeHtml(hero.subtitle) }}></p>
+                            <p className="text-lg text-slate-200 mb-8 max-w-2xl leading-relaxed animate-slide-up delay-100" dangerouslySetInnerHTML={{ __html: sanitizeHtml(hero.subtitle) }}></p>
 
                             <div className="flex flex-col sm:flex-row gap-5 animate-slide-up delay-200">
-                                <Link href={route('register')} className="px-10 py-4 bg-primary-600 text-white font-black text-xs uppercase tracking-[0.2em] rounded-2xl shadow-2xl shadow-primary-500/40 hover:bg-primary-500 hover:scale-105 transition-all text-center">
+                                <Link href={route('register')} className="px-10 py-4 bg-secondary-400 text-navy-950 font-black text-xs uppercase tracking-[0.2em] rounded-2xl shadow-2xl shadow-secondary-500/30 hover:bg-secondary-300 hover:scale-105 transition-all text-center">
                                     Apply Now
                                 </Link>
-                                <Link href={route('universities.index')} className="px-10 py-4 bg-white/5 backdrop-blur-md border border-white/10 text-white font-black text-xs uppercase tracking-[0.2em] rounded-2xl hover:bg-white/10 transition-all text-center">
+                                <Link href={route('universities.index')} className="px-10 py-4 bg-primary-600/80 backdrop-blur-md border border-white/20 text-white font-black text-xs uppercase tracking-[0.2em] rounded-2xl hover:bg-primary-600 transition-all text-center">
                                     Explore Institutes
                                 </Link>
                             </div>
@@ -73,7 +73,7 @@ export default function Welcome({ auth, universities, scholarships, hero, stats,
                         <button
                             key={idx}
                             onClick={() => setCurrentSlide(idx)}
-                            className={`h-1.5 rounded-full transition-all duration-300 ${idx === currentSlide ? 'w-8 bg-primary-500' : 'w-4 bg-white/30 hover:bg-white/50'}`}
+                            className={`h-1.5 rounded-full transition-all duration-300 ${idx === currentSlide ? 'w-8 bg-secondary-400' : 'w-4 bg-white/30 hover:bg-white/50'}`}
                         />
                     ))}
                 </div>

@@ -75,7 +75,7 @@ Route::get('/', function () {
             'background' => $settings['hero_background'] ?? null,
             'announcement' => $settings['hero_announcement'] ?? 'Spring 2026 Intake Now Open',
             'backgrounds' => isset($settings['hero_backgrounds']) ? explode(',', $settings['hero_backgrounds']) : [$settings['hero_background'] ?? null],
-            'cta_title' => $settings['cta_title'] ?? 'Ready to Shape Your <br /><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-indigo-600">Global Future?</span>',
+            'cta_title' => $settings['cta_title'] ?? 'Ready to Shape Your <br /><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-secondary-500">Global Future?</span>',
             'cta_subtitle' => $settings['cta_subtitle'] ?? 'Join thousands of students achieving their dreams with Liberty Study Abroad. Expert guidance is just a click away.',
             'cta_badge' => $settings['cta_badge'] ?? 'Start Your Journey',
             'features_title' => $settings['features_title'] ?? 'Simplified Admissions, <span class="text-primary-600">Global Success.</span>',

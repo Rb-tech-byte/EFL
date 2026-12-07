@@ -4,30 +4,41 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+    --lsa-royal: #003da5;
+    --lsa-navy: #002d7a;
+    --lsa-midnight: #0b1633;
+    --lsa-gold: #f59e0b;
+    --lsa-gold-light: #fbbf24;
+}
+
 @layer base {
   body {
-    @apply font-sans antialiased text-gray-900 bg-white;
+    @apply font-sans antialiased text-slate-900 bg-slate-50 selection:bg-primary-100 selection:text-primary-800;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display text-gray-900;
+    @apply font-display text-slate-900;
   }
 }
 
 @layer utilities {
     .glass {
-        @apply bg-white/70 backdrop-blur-lg border border-white/20 shadow-glass;
+        @apply bg-white/80 backdrop-blur-lg border border-white/30 shadow-glass;
     }
     .glass-dark {
-        @apply bg-gray-900/80 backdrop-blur-lg border border-white/10 shadow-glass;
+        @apply bg-navy-900/85 backdrop-blur-lg border border-white/10 shadow-glass;
     }
     .text-gradient {
-        @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-600 to-secondary-600;
+        @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-600 via-primary-500 to-secondary-500;
     }
     .text-gradient-light {
-        @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-300 to-secondary-300;
+        @apply bg-clip-text text-transparent bg-gradient-to-r from-white via-primary-200 to-secondary-400;
     }
     .btn-primary {
-        @apply px-6 py-2.5 bg-gradient-to-r from-primary-600 to-primary-700 text-white font-semibold rounded-full shadow-lg hover:shadow-primary-500/30 hover:-translate-y-0.5 transition-all duration-300;
+        @apply px-6 py-2.5 bg-gradient-to-r from-primary-600 to-primary-700 text-white font-semibold rounded-full shadow-lg hover:shadow-primary-600/35 hover:-translate-y-0.5 transition-all duration-300;
+    }
+    .btn-gold {
+        @apply px-6 py-2.5 bg-gradient-to-r from-secondary-400 to-secondary-500 text-navy-950 font-bold rounded-full shadow-lg hover:shadow-secondary-500/35 hover:-translate-y-0.5 transition-all duration-300;
     }
     .markdown {
         @apply prose prose-lg prose-blue max-w-none;

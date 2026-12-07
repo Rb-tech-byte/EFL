@@ -37,7 +37,7 @@ export default function TextInput({
             {...props}
             type={type}
             className={
-                'rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 dark:focus:border-indigo-600 dark:focus:ring-indigo-600 ' +
+                'rounded-md border-slate-300 shadow-sm focus:border-primary-600 focus:ring-primary-600 dark:border-slate-700 dark:bg-navy-950 dark:text-slate-200 dark:focus:border-secondary-400 dark:focus:ring-secondary-400 ' +
                 className
             }
             ref={setRefs}

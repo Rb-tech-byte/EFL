@@ -95,8 +95,8 @@ export default function AuthenticatedLayout({ header, children }: any) {
     return (
         <div className="min-h-screen bg-gray-50 flex">
             {/* Sidebar */}
-            <aside className={`fixed inset-y-0 left-0 z-50 w-64 bg-slate-900 text-white transform transition-transform duration-300 ease-in-out md:translate-x-0 md:static md:inset-auto ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
-                <div className="flex items-center justify-center h-20 border-b border-white/5">
+            <aside className={`fixed inset-y-0 left-0 z-50 w-64 bg-[#0b1633] text-white border-t-[3px] border-t-secondary-500 border-r border-white/10 transform transition-transform duration-300 ease-in-out md:translate-x-0 md:static md:inset-auto ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+                <div className="flex items-center justify-center h-20 border-b border-white/10">
                     <Link href="/" className="flex items-center gap-3 group">
                         <div className="w-10 h-10 shadow-lg group-hover:scale-110 transition-transform">
                             <ApplicationLogo className="w-full h-full rounded-xl" />
@@ -116,7 +116,7 @@ export default function AuthenticatedLayout({ header, children }: any) {
                                                 submenuEl.classList.toggle('hidden');
                                             }
                                         }}
-                                        className="flex items-center justify-between w-full space-x-3 px-4 py-3 rounded-xl transition-all duration-200 text-slate-400 hover:bg-slate-800 hover:text-white"
+                                        className="flex items-center justify-between w-full space-x-3 px-4 py-3 rounded-xl transition-all duration-200 text-slate-300 hover:bg-primary-800/60 hover:text-white"
                                     >
                                         <div className="flex items-center space-x-3">
                                             <svg className="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -133,7 +133,7 @@ export default function AuthenticatedLayout({ header, children }: any) {
                                             <Link
                                                 key={subItem.name}
                                                 href={subItem.href}
-                                                className="block px-4 py-2 text-sm text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors"
+                                                className="block px-4 py-2 text-sm text-slate-300 hover:text-secondary-400 hover:bg-primary-800/40 rounded-lg transition-colors"
                                             >
                                                 {subItem.name}
                                             </Link>
@@ -144,8 +144,8 @@ export default function AuthenticatedLayout({ header, children }: any) {
                                 <Link
                                     href={item.href}
                                     className={`flex items-center space-x-3 px-4 py-3 rounded-xl transition-all duration-200 group ${typeof window !== 'undefined' && window.location.pathname === item.href
-                                        ? 'bg-primary-600 text-white shadow-lg shadow-primary-500/30'
-                                        : 'text-slate-400 hover:bg-slate-800 hover:text-white'
+                                        ? 'bg-primary-600 text-white shadow-lg shadow-primary-600/30 border-l-4 border-secondary-400'
+                                        : 'text-slate-300 hover:bg-primary-800/60 hover:text-white'
                                         }`}
                                 >
                                     <svg className="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -157,7 +157,7 @@ export default function AuthenticatedLayout({ header, children }: any) {
                         </div>
                     ))}
                 </div>
-                <div className="absolute bottom-0 w-full p-4 border-t border-slate-800">
+                <div className="absolute bottom-0 w-full p-4 border-t border-white/10">
                     <Link href={route('logout')} method="post" as="button" className="flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-red-500/10 hover:text-red-500 transition-all w-full text-left">
                         <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />

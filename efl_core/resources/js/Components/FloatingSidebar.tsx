@@ -138,7 +138,7 @@ export default function FloatingSidebar() {
                         setApplyOpen(true);
                         setEnquireOpen(false);
                     }}
-                    className="group flex items-center justify-center bg-[#0052cc] hover:bg-[#0040a8] text-white font-black text-xs uppercase tracking-widest px-3 py-5 rounded-l-xl shadow-2xl transition-all duration-300 transform hover:-translate-x-1.5 border-y border-l border-white/20 cursor-pointer"
+                    className="group flex items-center justify-center bg-secondary-400 hover:bg-secondary-300 text-navy-950 font-black text-xs uppercase tracking-widest px-3 py-5 rounded-l-xl shadow-2xl transition-all duration-300 transform hover:-translate-x-1.5 border-y border-l border-secondary-300/40 cursor-pointer"
                     style={{ writingMode: 'vertical-rl', textOrientation: 'mixed', transform: 'rotate(180deg)' }}
                 >
                     <span className="flex items-center gap-2">
@@ -155,7 +155,7 @@ export default function FloatingSidebar() {
                         setEnquireOpen(true);
                         setApplyOpen(false);
                     }}
-                    className="group flex items-center justify-center bg-[#003da5] hover:bg-[#002d7a] text-white font-black text-xs uppercase tracking-widest px-3 py-5 rounded-l-xl shadow-2xl transition-all duration-300 transform hover:-translate-x-1.5 border-y border-l border-white/20 cursor-pointer"
+                    className="group flex items-center justify-center bg-primary-600 hover:bg-primary-700 text-white font-black text-xs uppercase tracking-widest px-3 py-5 rounded-l-xl shadow-2xl transition-all duration-300 transform hover:-translate-x-1.5 border-y border-l border-white/20 cursor-pointer"
                     style={{ writingMode: 'vertical-rl', textOrientation: 'mixed', transform: 'rotate(180deg)' }}
                 >
                     <span className="flex items-center gap-2">
@@ -176,7 +176,7 @@ export default function FloatingSidebar() {
                         {/* Modal Header */}
                         <div className="flex justify-between items-center px-6 py-5 border-b border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/50">
                             <div>
-                                <h3 className="text-xl font-bold text-red-600 dark:text-red-500 tracking-tight">
+                                <h3 className="text-xl font-bold text-primary-600 dark:text-secondary-400 tracking-tight">
                                     Enquiry Form
                                 </h3>
                                 {user && (
@@ -394,7 +394,7 @@ export default function FloatingSidebar() {
                                 <button
                                     type="submit"
                                     disabled={enquireForm.processing}
-                                    className="w-full py-3.5 bg-red-600 hover:bg-red-700 text-white font-bold text-sm uppercase tracking-widest rounded-xl shadow-lg transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
+                                    className="w-full py-3.5 bg-primary-600 hover:bg-primary-700 text-white font-bold text-sm uppercase tracking-widest rounded-xl shadow-lg shadow-primary-600/25 transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
                                 >
                                     {enquireForm.processing ? 'SUBMITTING...' : 'SUBMIT ENQUIRY'}
                                 </button>
@@ -672,7 +672,7 @@ export default function FloatingSidebar() {
                                 <button
                                     type="submit"
                                     disabled={applyForm.processing}
-                                    className="w-full py-3.5 bg-red-600 hover:bg-red-700 text-white font-bold text-sm uppercase tracking-widest rounded-lg shadow-lg shadow-red-600/30 transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
+                                    className="w-full py-3.5 bg-secondary-400 hover:bg-secondary-300 text-navy-950 font-black text-sm uppercase tracking-widest rounded-lg shadow-lg shadow-secondary-500/30 transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
                                 >
                                     {applyForm.processing ? 'SUBMITTING...' : (user ? 'SUBMIT APPLICATION' : 'REGISTER')}
                                 </button>
