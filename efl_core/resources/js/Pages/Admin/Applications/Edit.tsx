@@ -44,9 +44,9 @@ export default function Edit({ application, users, programs }: any) {
 
             statement: appData.statement || '',
 
-            passport_path: appData.passport_path || '',
-            transcript_path: appData.transcript_path || '',
-            english_test_path: appData.english_test_path || '',
+            passport_path: appData.passport_path || appData.passport_file_path || '',
+            transcript_path: appData.transcript_path || appData.transcript_file_path || '',
+            english_test_path: appData.english_test_path || appData.english_test_file_path || '',
 
             passport_file: null as File | null,
             transcript_file: null as File | null,

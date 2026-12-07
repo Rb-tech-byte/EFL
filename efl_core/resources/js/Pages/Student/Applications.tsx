@@ -137,10 +137,10 @@ export default function Applications({ applications }: any) {
                                             <ul className="space-y-2">
                                                 <li className="flex items-center justify-between bg-white border p-3 rounded-lg text-sm">
                                                     <span className="flex items-center gap-2 font-semibold text-gray-800">🛂 Passport Copy</span>
-                                                    {previewApp.data.passport_path ? (
+                                                    {(previewApp.data.passport_path || previewApp.data.passport_file_path) ? (
                                                         <button
                                                             type="button"
-                                                            onClick={() => setDocModal({ show: true, title: 'Passport Document', url: previewApp.data.passport_path })}
+                                                            onClick={() => setDocModal({ show: true, title: 'Passport Document', url: previewApp.data.passport_path || previewApp.data.passport_file_path })}
                                                             className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs rounded-md border border-indigo-200 transition cursor-pointer flex items-center gap-1"
                                                         >
                                                             👁️ Preview Document
@@ -150,10 +150,10 @@ export default function Applications({ applications }: any) {
 
                                                 <li className="flex items-center justify-between bg-white border p-3 rounded-lg text-sm">
                                                     <span className="flex items-center gap-2 font-semibold text-gray-800">📜 Academic Transcripts</span>
-                                                    {previewApp.data.transcript_path ? (
+                                                    {(previewApp.data.transcript_path || previewApp.data.transcript_file_path) ? (
                                                         <button
                                                             type="button"
-                                                            onClick={() => setDocModal({ show: true, title: 'Academic Transcripts', url: previewApp.data.transcript_path })}
+                                                            onClick={() => setDocModal({ show: true, title: 'Academic Transcripts', url: previewApp.data.transcript_path || previewApp.data.transcript_file_path })}
                                                             className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs rounded-md border border-indigo-200 transition cursor-pointer flex items-center gap-1"
                                                         >
                                                             👁️ Preview Document
@@ -163,10 +163,10 @@ export default function Applications({ applications }: any) {
 
                                                 <li className="flex items-center justify-between bg-white border p-3 rounded-lg text-sm">
                                                     <span className="flex items-center gap-2 font-semibold text-gray-800">🗣️ English Test Result</span>
-                                                    {previewApp.data.english_test_path ? (
+                                                    {(previewApp.data.english_test_path || previewApp.data.english_test_file_path) ? (
                                                         <button
                                                             type="button"
-                                                            onClick={() => setDocModal({ show: true, title: 'English Test Result', url: previewApp.data.english_test_path })}
+                                                            onClick={() => setDocModal({ show: true, title: 'English Test Result', url: previewApp.data.english_test_path || previewApp.data.english_test_file_path })}
                                                             className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs rounded-md border border-indigo-200 transition cursor-pointer flex items-center gap-1"
                                                         >
                                                             👁️ Preview Document

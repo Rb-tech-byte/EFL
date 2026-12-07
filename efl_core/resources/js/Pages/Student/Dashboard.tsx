@@ -184,15 +184,15 @@ export default function Dashboard({ stats, recentApplications, messages, univers
                                             <ul className="space-y-2">
                                                 <li className="flex items-center justify-between bg-white border p-2 rounded text-sm">
                                                     <span className="flex items-center gap-2">🛂 Passport</span>
-                                                    {previewApp.data.passport_path ? <a href={previewApp.data.passport_path} target="_blank" className="text-primary-600 hover:underline">View</a> : <span className="text-gray-400">Missing</span>}
+                                                    {(previewApp.data.passport_path || previewApp.data.passport_file_path) ? <a href={previewApp.data.passport_path || previewApp.data.passport_file_path} target="_blank" className="text-primary-600 hover:underline">View</a> : <span className="text-gray-400">Missing</span>}
                                                 </li>
                                                 <li className="flex items-center justify-between bg-white border p-2 rounded text-sm">
                                                     <span className="flex items-center gap-2">📜 Transcripts</span>
-                                                    {previewApp.data.transcript_path ? <a href={previewApp.data.transcript_path} target="_blank" className="text-primary-600 hover:underline">View</a> : <span className="text-gray-400">Missing</span>}
+                                                    {(previewApp.data.transcript_path || previewApp.data.transcript_file_path) ? <a href={previewApp.data.transcript_path || previewApp.data.transcript_file_path} target="_blank" className="text-primary-600 hover:underline">View</a> : <span className="text-gray-400">Missing</span>}
                                                 </li>
                                                 <li className="flex items-center justify-between bg-white border p-2 rounded text-sm">
                                                     <span className="flex items-center gap-2">🗣️ English Test</span>
-                                                    {previewApp.data.english_test_path ? <a href={previewApp.data.english_test_path} target="_blank" className="text-primary-600 hover:underline">View</a> : <span className="text-gray-400">Missing</span>}
+                                                    {(previewApp.data.english_test_path || previewApp.data.english_test_file_path) ? <a href={previewApp.data.english_test_path || previewApp.data.english_test_file_path} target="_blank" className="text-primary-600 hover:underline">View</a> : <span className="text-gray-400">Missing</span>}
                                                 </li>
                                             </ul>
                                         </div>

@@ -233,9 +233,9 @@ export default function Show({ application }: any) {
                             <div className="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
                                 <h4 className="font-bold text-sm uppercase tracking-wider text-gray-800 border-b pb-2 mb-4">Attached Documents</h4>
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                                    {renderAttachment('Passport Copy', appData.passport_path, '🛂')}
-                                    {renderAttachment('Academic Transcripts', appData.transcript_path, '📜')}
-                                    {renderAttachment('English Test Result', appData.english_test_path, '🗣️')}
+                                    {renderAttachment('Passport Copy', appData.passport_path || appData.passport_file_path, '🛂')}
+                                    {renderAttachment('Academic Transcripts', appData.transcript_path || appData.transcript_file_path, '📜')}
+                                    {renderAttachment('English Test Result', appData.english_test_path || appData.english_test_file_path, '🗣️')}
                                 </div>
                             </div>
 

@@ -48,9 +48,9 @@ export default function Apply({ program, application, auth }: any) {
             english_test_file: null as File | null,
 
             // Saved paths
-            passport_path: application.data?.passport_path || '',
-            transcript_path: application.data?.transcript_path || '',
-            english_test_path: application.data?.english_test_path || '',
+            passport_path: application.data?.passport_path || application.data?.passport_file_path || '',
+            transcript_path: application.data?.transcript_path || application.data?.transcript_file_path || '',
+            english_test_path: application.data?.english_test_path || application.data?.english_test_file_path || '',
         }
     });
 
