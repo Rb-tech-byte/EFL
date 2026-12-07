@@ -37,8 +37,8 @@ export default function Contact() {
             <div className="bg-gradient-to-br from-[#002d7a] via-[#003da5] to-indigo-950 text-white pt-36 pb-20 relative overflow-hidden">
                 <div className="absolute inset-0 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px] opacity-10"></div>
                 <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
-                    <span className="px-3.5 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-bold uppercase tracking-wider mb-4 inline-block">
-                        📞 Get in Touch
+                    <span className="px-3.5 py-1 rounded-full bg-white/10 text-secondary-300 text-xs font-bold uppercase tracking-wider mb-4 inline-block">
+                        Get in Touch
                     </span>
                     <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
                         Contact <span className="text-amber-400">Liberty Study Abroad</span>
@@ -67,28 +67,28 @@ export default function Contact() {
                                 
                                 <div className="space-y-4 text-xs text-slate-600">
                                     <div className="flex items-start gap-3">
-                                        <span className="text-xl">📍</span>
+                                        <span className="mt-1 w-2 h-2 rounded-full bg-primary-600 flex-shrink-0"></span>
                                         <div>
                                             <div className="font-bold text-slate-900">Main Office</div>
-                                            <p>Knowledge City & Global Admissions Hub</p>
+                                            <p>Knowledge City &amp; Global Admissions Hub</p>
                                         </div>
                                     </div>
 
                                     <div className="flex items-start gap-3">
-                                        <span className="text-xl">✉️</span>
+                                        <span className="mt-1 w-2 h-2 rounded-full bg-primary-600 flex-shrink-0"></span>
                                         <div>
                                             <div className="font-bold text-slate-900">Email Admissions</div>
-                                            <a href="mailto:hello@libertystudyabroad.com" className="text-indigo-600 font-bold hover:underline">
+                                            <a href="mailto:hello@libertystudyabroad.com" className="text-primary-600 font-bold hover:underline">
                                                 hello@libertystudyabroad.com
                                             </a>
                                         </div>
                                     </div>
 
                                     <div className="flex items-start gap-3">
-                                        <span className="text-xl">💬</span>
+                                        <span className="mt-1 w-2 h-2 rounded-full bg-emerald-600 flex-shrink-0"></span>
                                         <div>
                                             <div className="font-bold text-slate-900">WhatsApp Hotline</div>
-                                            <a href="https://wa.me/255747003357" target="_blank" rel="noopener noreferrer" className="text-green-600 font-bold hover:underline">
+                                            <a href="https://wa.me/255747003357" target="_blank" rel="noopener noreferrer" className="text-emerald-600 font-bold hover:underline">
                                                 +255 747 003 357
                                             </a>
                                         </div>
@@ -172,8 +172,8 @@ export default function Contact() {
                                     <InputError message={errors.message} className="mt-1" />
                                 </div>
 
-                                <PrimaryButton disabled={processing} className="px-8 py-3.5 bg-[#003da5] hover:bg-indigo-900 rounded-xl font-bold text-xs">
-                                    {processing ? 'Sending...' : '✉️ Send Message'}
+                                <PrimaryButton disabled={processing} className="px-8 py-3.5 bg-[#003da5] hover:bg-primary-800 rounded-xl font-bold text-xs">
+                                    {processing ? 'Sending...' : 'Send Message'}
                                 </PrimaryButton>
                             </form>
                         </div>

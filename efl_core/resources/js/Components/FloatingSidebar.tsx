@@ -355,7 +355,7 @@ export default function FloatingSidebar() {
                                         className="p-2 text-gray-500 hover:text-red-600 transition-colors"
                                         title="Refresh Captcha"
                                     >
-                                        🔄
+                                        Refresh
                                     </button>
                                 </div>
                                 <input
@@ -633,7 +633,7 @@ export default function FloatingSidebar() {
                                         className="p-2 text-gray-400 hover:text-white transition-colors"
                                         title="Refresh Captcha"
                                     >
-                                        🔄
+                                        Refresh
                                     </button>
                                 </div>
                                 <input

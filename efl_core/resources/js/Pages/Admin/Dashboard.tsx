@@ -3,13 +3,14 @@ import { Head, Link } from '@inertiajs/react'; // Link import added here
 import Card, { CardContent, CardHeader, CardTitle } from '@/Components/Card';
 import Badge from '@/Components/Badge';
 import Table from '@/Components/Table';
+import { AcademicCapIcon, DocumentTextIcon, CalendarDaysIcon, BanknotesIcon } from '@heroicons/react/24/outline';
 
 // KPI Card Component
-const KPICard = ({ title, value, icon, color, trend }: any) => (
+const KPICard = ({ title, value, Icon, color, trend }: any) => (
     <Card className="hover:shadow-md transition-shadow">
         <CardContent className="flex items-center p-4">
-            <div className={`p-3 rounded-lg ${color} bg-opacity-20 mr-4`}>
-                <span className="text-2xl">{icon}</span>
+            <div className={`p-3 rounded-lg ${color} bg-opacity-15 mr-4`}>
+                {Icon && <Icon className="w-6 h-6" />}
             </div>
             <div>
                 <p className="text-sm text-gray-500 font-medium">{title}</p>
@@ -62,16 +63,16 @@ export default function Dashboard({ stats, recent_activity }: { stats: any, rece
                 {/* KPI Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                     <Link href={route('admin.users.index')}>
-                        <KPICard title="Total Students" value={stats.total_students} icon="🎓" color="bg-blue-500 text-blue-600" trend={12} />
+                        <KPICard title="Total Students" value={stats.total_students} Icon={AcademicCapIcon} color="bg-primary-500 text-primary-600" trend={12} />
                     </Link>
                     <Link href={route('admin.applications.index')}>
-                        <KPICard title="Active Applications" value={stats.active_applications} icon="📝" color="bg-green-500 text-green-600" trend={5} />
+                        <KPICard title="Active Applications" value={stats.active_applications} Icon={DocumentTextIcon} color="bg-emerald-500 text-emerald-600" trend={5} />
                     </Link>
                     <Link href={route('admin.applications.index')}> {/* Linking to Applications as proxy for Appointments/Tasks */}
-                        <KPICard title="Pending Actions" value={stats.pending_appointments} icon="📅" color="bg-purple-500 text-purple-600" />
+                        <KPICard title="Pending Actions" value={stats.pending_appointments} Icon={CalendarDaysIcon} color="bg-amber-500 text-amber-600" />
                     </Link>
                     <Link href={route('admin.settings.payment')}> {/* Linking to Payment settings or future transactions page */}
-                        <KPICard title="Total Revenue" value={formatCurrency(stats.revenue)} icon="💰" color="bg-orange-500 text-orange-600" trend={0} />
+                        <KPICard title="Total Revenue" value={formatCurrency(stats.revenue)} Icon={BanknotesIcon} color="bg-primary-500 text-primary-700" trend={0} />
                     </Link>
                 </div>
 
@@ -119,15 +120,15 @@ export default function Dashboard({ stats, recent_activity }: { stats: any, rece
                             <CardHeader><CardTitle>Quick Actions</CardTitle></CardHeader>
                             <CardContent className="space-y-2">
                                 <button className="w-full text-left px-4 py-3 rounded-lg border hover:bg-gray-50 flex items-center gap-3 transition">
-                                    <span className="p-1 bg-blue-100 text-blue-600 rounded">👥</span>
+                                    
                                     <span className="text-sm font-medium">Add New Student</span>
                                 </button>
                                 <button className="w-full text-left px-4 py-3 rounded-lg border hover:bg-gray-50 flex items-center gap-3 transition">
-                                    <span className="p-1 bg-green-100 text-green-600 rounded">🎓</span>
+                                    
                                     <span className="text-sm font-medium">Add University</span>
                                 </button>
                                 <button className="w-full text-left px-4 py-3 rounded-lg border hover:bg-gray-50 flex items-center gap-3 transition">
-                                    <span className="p-1 bg-purple-100 text-purple-600 rounded">📢</span>
+                                    
                                     <span className="text-sm font-medium">Create Announcement</span>
                                 </button>
                             </CardContent>

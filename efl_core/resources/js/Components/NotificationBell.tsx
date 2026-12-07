@@ -146,11 +146,11 @@ export default function NotificationBell() {
 
     const getIcon = (type: string) => {
         switch (type) {
-            case 'application': return '🎓';
-            case 'appointment': return '🗓️';
-            case 'event': return '🎙️';
-            case 'message': return '✉️';
-            default: return '🔔';
+            case 'application': return 'APP';
+            case 'appointment': return 'MTG';
+            case 'event': return 'EVT';
+            case 'message': return 'MSG';
+            default: return 'NEW';
         }
     };
 
@@ -198,12 +198,11 @@ export default function NotificationBell() {
                 <div className="absolute right-0 mt-3 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200/90 z-50 overflow-hidden animate-fade-in">
                     
                     {/* Header */}
-                    <div className="p-4 bg-slate-900 text-white flex justify-between items-center">
+                    <div className="p-4 bg-[#0b1633] text-white flex justify-between items-center">
                         <div className="flex items-center gap-2">
-                            <span className="text-lg">🔔</span>
                             <h4 className="font-bold text-sm">Notifications</h4>
                             {unreadCount > 0 && (
-                                <span className="px-2 py-0.5 rounded-full bg-indigo-500 text-white text-[10px] font-extrabold">
+                                <span className="px-2 py-0.5 rounded-full bg-primary-600 text-white text-[10px] font-extrabold">
                                     {unreadCount} New
                                 </span>
                             )}
@@ -212,9 +211,9 @@ export default function NotificationBell() {
                         {unreadCount > 0 && (
                             <button
                                 onClick={markAllAsRead}
-                                className="text-[11px] font-bold text-amber-300 hover:text-amber-200 transition"
+                                className="text-[11px] font-bold text-secondary-400 hover:text-secondary-300 transition"
                             >
-                                ✓ Mark all read
+                                Mark all read
                             </button>
                         )}
                     </div>
@@ -223,19 +222,18 @@ export default function NotificationBell() {
                     <div className="max-h-96 overflow-y-auto divide-y divide-slate-100">
                         {notifications.length === 0 ? (
                             <div className="text-center py-10 px-4 space-y-2">
-                                <div className="text-3xl">✨</div>
-                                <p className="text-xs font-bold text-slate-800">All caught up!</p>
-                                <p className="text-[11px] text-slate-400">You will receive notifications here when updates or session reminders arrive.</p>
+                                <p className="text-xs font-bold text-slate-800">All caught up</p>
+                                <p className="text-[11px] text-slate-500">You will receive notifications here when updates or session reminders arrive.</p>
                             </div>
                         ) : (
                             notifications.map((n) => (
                                 <div
                                     key={n.id}
                                     onClick={() => markAsRead(n.id, n.action_url)}
-                                    className={`p-4 flex items-start gap-3 hover:bg-slate-50 transition-colors cursor-pointer relative group ${!n.is_read ? 'bg-indigo-50/40' : ''
+                                    className={`p-4 flex items-start gap-3 hover:bg-slate-50 transition-colors cursor-pointer relative group ${!n.is_read ? 'bg-primary-50/40' : ''
                                         }`}
                                 >
-                                    <div className="text-2xl mt-0.5 flex-shrink-0">
+                                    <div className="w-9 h-9 rounded-lg bg-primary-50 text-primary-700 text-[10px] font-black tracking-wider flex items-center justify-center mt-0.5 flex-shrink-0 border border-primary-100">
                                         {getIcon(n.type)}
                                     </div>
 

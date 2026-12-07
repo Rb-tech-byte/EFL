@@ -3,13 +3,14 @@ import { Head, Link } from '@inertiajs/react'; // Link import added here
 import Card, { CardContent, CardHeader, CardTitle } from '@/Components/Card';
 import Badge from '@/Components/Badge';
 import Table from '@/Components/Table';
+import { DocumentTextIcon, CheckCircleIcon } from '@heroicons/react/24/outline';
 
 // KPI Card Component
-const KPICard = ({ title, value, icon, color }: any) => (
+const KPICard = ({ title, value, Icon, color }: any) => (
     <Card className="hover:shadow-md transition-shadow">
         <CardContent className="flex items-center p-4">
-            <div className={`p-3 rounded-lg ${color} bg-opacity-20 mr-4`}>
-                <span className="text-2xl">{icon}</span>
+            <div className={`p-3 rounded-lg ${color} bg-opacity-15 mr-4`}>
+                {Icon && <Icon className="w-6 h-6" />}
             </div>
             <div>
                 <p className="text-sm text-gray-500 font-medium">{title}</p>
@@ -37,8 +38,8 @@ export default function Dashboard({ stats }: { stats: any }) {
 
                 {/* KPI Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <KPICard title="Applications to Review" value={stats.pending_applications || 0} icon="📝" color="bg-blue-500 text-blue-600" />
-                    <KPICard title="My Pending Tasks" value={stats.my_tasks || 0} icon="✅" color="bg-green-500 text-green-600" />
+                    <KPICard title="Applications to Review" value={stats.pending_applications || 0} Icon={DocumentTextIcon} color="bg-primary-500 text-primary-600" />
+                    <KPICard title="My Pending Tasks" value={stats.my_tasks || 0} Icon={CheckCircleIcon} color="bg-emerald-500 text-emerald-600" />
                 </div>
 
                 {/* Main Content Area */}

@@ -152,7 +152,7 @@ export default function Apply({ program, application, auth }: any) {
                     <div className="space-y-6">
                         <div className="border-b border-gray-200 pb-3">
                             <h3 className="font-extrabold text-lg text-slate-900 flex items-center gap-2">
-                                <span>🎓</span> Previous Education & Academic Records
+                                Previous Education & Academic Records
                             </h3>
                             <p className="text-xs text-gray-500 mt-1">
                                 Enter your academic qualifications, grading system, and scores. You can enter letters (e.g. A*, Distinction), numbers (e.g. 3.85, 85%), or marks.
@@ -330,7 +330,7 @@ export default function Apply({ program, application, auth }: any) {
                                             onClick={() => setDocModal({ show: true, title: 'Passport Document', url: data.data.passport_path })}
                                             className="px-3 py-1.5 bg-indigo-50 border border-indigo-200 text-indigo-700 font-bold text-xs rounded hover:bg-indigo-100 transition cursor-pointer"
                                         >
-                                            👁️ Preview Document
+                                            Preview Document
                                         </button>
                                     )}
                                 </div>
@@ -346,7 +346,7 @@ export default function Apply({ program, application, auth }: any) {
                                             onClick={() => setDocModal({ show: true, title: 'Academic Transcripts', url: data.data.transcript_path })}
                                             className="px-3 py-1.5 bg-indigo-50 border border-indigo-200 text-indigo-700 font-bold text-xs rounded hover:bg-indigo-100 transition cursor-pointer"
                                         >
-                                            👁️ Preview Document
+                                            Preview Document
                                         </button>
                                     )}
                                 </div>
@@ -362,7 +362,7 @@ export default function Apply({ program, application, auth }: any) {
                                             onClick={() => setDocModal({ show: true, title: 'English Test Result', url: data.data.english_test_path })}
                                             className="px-3 py-1.5 bg-indigo-50 border border-indigo-200 text-indigo-700 font-bold text-xs rounded hover:bg-indigo-100 transition cursor-pointer"
                                         >
-                                            👁️ Preview Document
+                                            Preview Document
                                         </button>
                                     )}
                                 </div>
@@ -415,7 +415,7 @@ export default function Apply({ program, application, auth }: any) {
                                                 onClick={() => setDocModal({ show: true, title: 'Passport Document', url: data.data.passport_path })}
                                                 className="px-3 py-1 bg-indigo-50 border border-indigo-200 text-indigo-700 font-bold text-xs rounded cursor-pointer"
                                             >
-                                                👁️ Preview
+                                                Preview
                                             </button>
                                         ) : <span className="text-xs text-amber-600 font-semibold bg-amber-50 px-2 py-0.5 rounded">Pending</span>}
                                     </li>
@@ -427,7 +427,7 @@ export default function Apply({ program, application, auth }: any) {
                                                 onClick={() => setDocModal({ show: true, title: 'Academic Transcripts', url: data.data.transcript_path })}
                                                 className="px-3 py-1 bg-indigo-50 border border-indigo-200 text-indigo-700 font-bold text-xs rounded cursor-pointer"
                                             >
-                                                👁️ Preview
+                                                Preview
                                             </button>
                                         ) : <span className="text-xs text-amber-600 font-semibold bg-amber-50 px-2 py-0.5 rounded">Pending</span>}
                                     </li>
@@ -439,7 +439,7 @@ export default function Apply({ program, application, auth }: any) {
                                                 onClick={() => setDocModal({ show: true, title: 'English Test Result', url: data.data.english_test_path })}
                                                 className="px-3 py-1 bg-indigo-50 border border-indigo-200 text-indigo-700 font-bold text-xs rounded cursor-pointer"
                                             >
-                                                👁️ Preview
+                                                Preview
                                             </button>
                                         ) : <span className="text-xs text-amber-600 font-semibold bg-amber-50 px-2 py-0.5 rounded">Pending</span>}
                                     </li>

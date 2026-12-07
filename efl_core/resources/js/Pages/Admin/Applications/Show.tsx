@@ -33,7 +33,7 @@ export default function Show({ application }: any) {
         if (!path) {
             return (
                 <div className="p-4 border border-dashed rounded-xl text-center bg-amber-50/50">
-                    <div className="text-2xl mb-1">⚠️</div>
+
                     <div className="text-xs font-semibold text-amber-700">{title} Missing</div>
                 </div>
             );
@@ -60,7 +60,7 @@ export default function Show({ application }: any) {
                         onClick={() => setDocModal({ show: true, title, url: path })}
                         className="no-print px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs rounded-lg border border-indigo-200 transition cursor-pointer flex items-center gap-1"
                     >
-                        👁️ Preview Document
+                        Preview Document
                     </button>
                 </div>
 
@@ -89,10 +89,10 @@ export default function Show({ application }: any) {
                 <h2 className="font-semibold text-xl text-gray-800 leading-tight">Application Details</h2>
                 <div className="flex items-center gap-3">
                     <Link href={route('admin.applications.edit', application.id)} className="no-print bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-indigo-700 transition">
-                        ✏️ Edit / Feed Missing Details
+                        Edit / Feed Missing Details
                     </Link>
                     <button onClick={handlePrint} className="no-print bg-gray-800 text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-gray-700">
-                        🖨️ Print Application
+                        Print Application
                     </button>
                 </div>
             </div>
@@ -233,9 +233,9 @@ export default function Show({ application }: any) {
                             <div className="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
                                 <h4 className="font-bold text-sm uppercase tracking-wider text-gray-800 border-b pb-2 mb-4">Attached Documents</h4>
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                                    {renderAttachment('Passport Copy', appData.passport_path || appData.passport_file_path, '🛂')}
-                                    {renderAttachment('Academic Transcripts', appData.transcript_path || appData.transcript_file_path, '📜')}
-                                    {renderAttachment('English Test Result', appData.english_test_path || appData.english_test_file_path, '🗣️')}
+                                    {renderAttachment('Passport Copy', appData.passport_path || appData.passport_file_path, 'ID')}
+                                    {renderAttachment('Academic Transcripts', appData.transcript_path || appData.transcript_file_path, 'TR')}
+                                    {renderAttachment('English Test Result', appData.english_test_path || appData.english_test_file_path, 'EN')}
                                 </div>
                             </div>
 

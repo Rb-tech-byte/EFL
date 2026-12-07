@@ -31,17 +31,17 @@ export default function BecomeAuthor() {
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
                     <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 text-center">
-                        <div className="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center mx-auto mb-4 text-2xl">📚</div>
+
                         <h3 className="font-bold text-gray-900 mb-2">Publish Easily</h3>
                         <p className="text-sm text-gray-500 text-balance">Our intuitive platform makes uploading and managing your books a breeze.</p>
                     </div>
                     <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 text-center">
-                        <div className="w-12 h-12 bg-green-100 text-green-600 rounded-xl flex items-center justify-center mx-auto mb-4 text-2xl">💰</div>
+
                         <h3 className="font-bold text-gray-900 mb-2">Earn Revenue</h3>
                         <p className="text-sm text-gray-500 text-balance">Receive 70% of every sale. We handle the payments and distribution for you.</p>
                     </div>
                     <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 text-center">
-                        <div className="w-12 h-12 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center mx-auto mb-4 text-2xl">🌍</div>
+
                         <h3 className="font-bold text-gray-900 mb-2">Global Reach</h3>
                         <p className="text-sm text-gray-500 text-balance">Your work will be visible to thousands of students and lifelong learners globally.</p>
                     </div>

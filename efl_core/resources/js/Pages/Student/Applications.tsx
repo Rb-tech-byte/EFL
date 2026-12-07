@@ -37,7 +37,7 @@ export default function Applications({ applications }: any) {
 
                         {applications.length === 0 ? (
                             <div className="text-center py-12 text-gray-500">
-                                <div className="text-4xl mb-4">📂</div>
+
                                 <p className="text-lg">You haven't applied to any programs yet.</p>
                                 <p className="text-sm mb-6">Start your journey today!</p>
                                 <Link href={route('programs.index')} className="text-primary-600 hover:underline">Browse Programs</Link>
@@ -61,7 +61,7 @@ export default function Applications({ applications }: any) {
                                                         {app.university_logo ? (
                                                             <img className="h-10 w-10 rounded-full border mr-4 object-contain bg-white" src={app.university_logo} alt="" />
                                                         ) : (
-                                                            <div className="h-10 w-10 rounded-full bg-gray-100 flex items-center justify-center mr-4 text-lg">🏛️</div>
+                                                            <div className="h-10 w-10 rounded-full bg-primary-50 text-primary-700 flex items-center justify-center mr-4 text-[10px] font-black">UNIV</div>
                                                         )}
                                                         <div>
                                                             <div className="text-sm font-medium text-gray-900">{app.program}</div>
@@ -87,13 +87,13 @@ export default function Applications({ applications }: any) {
                                                         href={app.program_id ? route('application.create', { program_id: app.program_id }) : route('application.edit', app.id)}
                                                         className="inline-flex items-center px-3 py-1.5 bg-indigo-50 border border-indigo-200 text-indigo-700 hover:bg-indigo-100 rounded-md text-xs font-bold transition shadow-sm"
                                                     >
-                                                        ✏️ Edit / Continue
+                                                        Edit / Continue
                                                     </Link>
                                                     <button
                                                         onClick={() => openPreview(app)}
                                                         className="inline-flex items-center px-3 py-1.5 bg-gray-100 border border-gray-200 text-gray-700 hover:bg-gray-200 rounded-md text-xs font-bold transition shadow-sm cursor-pointer"
                                                     >
-                                                        👁️ View Details
+                                                        View Details
                                                     </button>
                                                 </td>
                                             </tr>
@@ -136,40 +136,40 @@ export default function Applications({ applications }: any) {
                                             <h3 className="font-bold text-sm mb-2 text-gray-800">Attached Documents</h3>
                                             <ul className="space-y-2">
                                                 <li className="flex items-center justify-between bg-white border p-3 rounded-lg text-sm">
-                                                    <span className="flex items-center gap-2 font-semibold text-gray-800">🛂 Passport Copy</span>
+                                                   <span className="flex items-center gap-2 font-semibold text-gray-800">Passport Copy</span>
                                                     {(previewApp.data.passport_path || previewApp.data.passport_file_path) ? (
                                                         <button
                                                             type="button"
                                                             onClick={() => setDocModal({ show: true, title: 'Passport Document', url: previewApp.data.passport_path || previewApp.data.passport_file_path })}
                                                             className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs rounded-md border border-indigo-200 transition cursor-pointer flex items-center gap-1"
                                                         >
-                                                            👁️ Preview Document
+                                                            Preview Document
                                                         </button>
                                                     ) : <span className="text-xs text-amber-600 font-semibold bg-amber-50 px-2 py-1 rounded">Missing</span>}
                                                 </li>
 
                                                 <li className="flex items-center justify-between bg-white border p-3 rounded-lg text-sm">
-                                                    <span className="flex items-center gap-2 font-semibold text-gray-800">📜 Academic Transcripts</span>
+                                                   <span className="flex items-center gap-2 font-semibold text-gray-800">Academic Transcripts</span>
                                                     {(previewApp.data.transcript_path || previewApp.data.transcript_file_path) ? (
                                                         <button
                                                             type="button"
                                                             onClick={() => setDocModal({ show: true, title: 'Academic Transcripts', url: previewApp.data.transcript_path || previewApp.data.transcript_file_path })}
                                                             className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs rounded-md border border-indigo-200 transition cursor-pointer flex items-center gap-1"
                                                         >
-                                                            👁️ Preview Document
+                                                            Preview Document
                                                         </button>
                                                     ) : <span className="text-xs text-amber-600 font-semibold bg-amber-50 px-2 py-1 rounded">Missing</span>}
                                                 </li>
 
                                                 <li className="flex items-center justify-between bg-white border p-3 rounded-lg text-sm">
-                                                    <span className="flex items-center gap-2 font-semibold text-gray-800">🗣️ English Test Result</span>
+                                                   <span className="flex items-center gap-2 font-semibold text-gray-800">English Test Result</span>
                                                     {(previewApp.data.english_test_path || previewApp.data.english_test_file_path) ? (
                                                         <button
                                                             type="button"
                                                             onClick={() => setDocModal({ show: true, title: 'English Test Result', url: previewApp.data.english_test_path || previewApp.data.english_test_file_path })}
                                                             className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs rounded-md border border-indigo-200 transition cursor-pointer flex items-center gap-1"
                                                         >
-                                                            👁️ Preview Document
+                                                            Preview Document
                                                         </button>
                                                     ) : <span className="text-xs text-amber-600 font-semibold bg-amber-50 px-2 py-1 rounded">Missing</span>}
                                                 </li>

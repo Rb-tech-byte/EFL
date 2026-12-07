@@ -151,7 +151,7 @@ class StudentController extends Controller
         // Notify the Student
         \App\Models\SystemNotification::notifyUser(
             $userId,
-            'Event RSVP Confirmed 🎟️',
+           'Event RSVP Confirmed',
             'You are registered for ' . $event->title . ' (' . $event->type . '). Join with the session link at start time.',
             'event',
             route('student.events')
@@ -159,7 +159,7 @@ class StudentController extends Controller
 
         // Notify Staff and Admins
         \App\Models\SystemNotification::notifyStaffAndAdmins(
-            'New Event Registration 🎙️',
+           'New Event Registration',
             'Student ' . (Auth::user()?->name ?? 'Student') . ' registered for event: ' . $event->title . '.',
             'event',
             route('student.events'),

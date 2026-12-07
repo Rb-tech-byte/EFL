@@ -153,7 +153,7 @@ export default function Messages({ messages, advisors, auth }: any) {
                                         <p className="text-xs text-gray-500 truncate mt-1">{msg.preview}</p>
                                         {msg.attachments && msg.attachments.length > 0 && (
                                             <div className="mt-2 flex items-center gap-1 text-xs text-gray-400">
-                                                <span>📎 {msg.attachments.length} attachment(s)</span>
+                                               <span>{msg.attachments.length} attachment(s)</span>
                                             </div>
                                         )}
                                     </button>
@@ -229,7 +229,7 @@ export default function Messages({ messages, advisors, auth }: any) {
                                                                             rel="noopener noreferrer"
                                                                             className="flex items-center gap-2 bg-black/5 p-2 rounded mb-1 last:mb-0 hover:bg-black/10 transition"
                                                                         >
-                                                                            <span className="text-lg">📄</span>
+                                                                            
                                                                             <span className="text-xs truncate max-w-[150px] underline">{att.name}</span>
                                                                         </a>
                                                                     ))}
@@ -252,7 +252,7 @@ export default function Messages({ messages, advisors, auth }: any) {
                                         <div className="px-4 pt-2 -mb-2 flex gap-2 overflow-x-auto bg-[#f0f2f5]">
                                             {data.attachments.map((file, idx) => (
                                                 <div key={idx} className="relative bg-white rounded-lg p-2 border shadow-sm flex items-center gap-2 min-w-[150px]">
-                                                    <div className="w-8 h-8 bg-gray-100 rounded flex items-center justify-center text-xs">📎</div>
+
                                                     <div className="flex-1 min-w-0">
                                                         <div className="text-xs font-semibold truncate">{file.name}</div>
                                                         <div className="text-[10px] text-gray-500">{(file.size / 1024).toFixed(1)} KB</div>
@@ -333,7 +333,7 @@ export default function Messages({ messages, advisors, auth }: any) {
                                     </div>
                                     <h3 className="text-2xl font-light text-gray-700 mb-2">Liberty Study Abroad Web</h3>
                                     <p className="text-sm">Send and receive messages with {auth.user.role === 'student' ? 'your advisors' : 'students'}.</p>
-                                    <p className="text-sm mt-4 text-gray-400 flex items-center gap-1"><span className="text-xs">🔒</span> End-to-end encrypted</p>
+                                   <p className="text-sm mt-4 text-gray-400 flex items-center gap-1">End-to-end encrypted</p>
 
                                     <button
                                         onClick={openCompose}

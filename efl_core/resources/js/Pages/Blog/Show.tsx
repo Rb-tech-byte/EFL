@@ -25,7 +25,7 @@ export default function PostShow({ post }: { post: any }) {
                         />
                     ) : (
                         <div className="w-full h-full bg-slate-900 flex items-center justify-center text-8xl">
-                            ✍️
+                            
                         </div>
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent" />

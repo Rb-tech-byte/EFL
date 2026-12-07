@@ -97,10 +97,10 @@ class DashboardController extends Controller
         $user = Auth::user();
 
         $stats = [
-            ['label' => 'Active Applications', 'value' => $user->applications()->whereIn('status', ['submitted', 'under_review'])->count(), 'icon' => '📝', 'color' => 'bg-blue-100 text-blue-600'],
-            ['label' => 'Total Applications', 'value' => $user->applications()->count(), 'icon' => '📂', 'color' => 'bg-green-100 text-green-600'],
-            ['label' => 'Pending Tasks', 'value' => $user->tasks()->where('status', 'pending')->count(), 'icon' => '📅', 'color' => 'bg-purple-100 text-purple-600'],
-            ['label' => 'Profile Completion', 'value' => '85%', 'icon' => '👤', 'color' => 'bg-orange-100 text-orange-600'], // hardcoded for now
+            ['label' => 'Active Applications', 'value' => $user->applications()->whereIn('status', ['submitted', 'under_review'])->count(), 'icon' => '01', 'color' => 'bg-primary-50 text-primary-700'],
+            ['label' => 'Total Applications', 'value' => $user->applications()->count(), 'icon' => '02', 'color' => 'bg-primary-50 text-primary-700'],
+            ['label' => 'Pending Tasks', 'value' => $user->tasks()->where('status', 'pending')->count(), 'icon' => '03', 'color' => 'bg-primary-50 text-primary-700'],
+            ['label' => 'Profile Completion', 'value' => '85%', 'icon' => '04', 'color' => 'bg-primary-50 text-primary-700'], // hardcoded for now
         ];
 
         $recentApplications = $user->applications()

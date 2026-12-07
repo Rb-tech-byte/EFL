@@ -35,8 +35,8 @@ export default function DocumentPreviewModal({ show, onClose, title, fileUrl }: 
                 {/* Modal Header */}
                 <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/80">
                     <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-xl bg-indigo-100 dark:bg-indigo-900/50 flex items-center justify-center text-indigo-600 dark:text-indigo-400 font-bold text-base">
-                            {isImage ? '🖼️' : isPdf ? '📄' : isOfficeDoc ? '📝' : '📎'}
+                        <div className="w-9 h-9 rounded-xl bg-primary-50 dark:bg-primary-900/50 flex items-center justify-center text-primary-700 dark:text-primary-300 font-black text-[11px] uppercase tracking-wider">
+                            {isImage ? 'IMG' : isPdf ? 'PDF' : isOfficeDoc ? 'DOC' : 'FILE'}
                         </div>
                         <div>
                             <h3 className="text-base font-bold text-gray-900 dark:text-white flex items-center gap-2">
@@ -57,7 +57,7 @@ export default function DocumentPreviewModal({ show, onClose, title, fileUrl }: 
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-bold transition shadow-sm"
                         >
-                            <span>📥 Download</span>
+                            <span>Download</span>
                         </a>
                         <a
                             href={fileUrl}
@@ -65,7 +65,7 @@ export default function DocumentPreviewModal({ show, onClose, title, fileUrl }: 
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200 rounded-lg text-xs font-bold transition"
                         >
-                            <span>↗️ Open New Tab</span>
+                            <span>Open New Tab</span>
                         </a>
                         <button
                             onClick={onClose}
@@ -101,7 +101,7 @@ export default function DocumentPreviewModal({ show, onClose, title, fileUrl }: 
                     ) : (
                         /* Fallback for other file types */
                         <div className="text-center p-12 bg-white dark:bg-gray-900 rounded-2xl border border-dashed border-gray-300 dark:border-gray-700 max-w-md shadow-lg">
-                            <div className="text-5xl mb-4">📂</div>
+                            <div className="w-12 h-12 mx-auto mb-4 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 font-black text-xs uppercase tracking-wider">FILE</div>
                             <h4 className="text-lg font-bold text-gray-800 dark:text-white mb-2">{title}</h4>
                             <p className="text-xs text-gray-500 mb-6">Preview is not available directly in browser for this file type.</p>
                             <a

@@ -7,7 +7,6 @@ export default function HowToApply() {
             number: '01',
             title: 'Choose Your Degree & University',
             desc: 'Explore accredited partner universities, degree levels (Undergraduate, Postgraduate, PhD), and specialized faculties across global destinations.',
-            icon: '🏛️',
             link: '/universities',
             linkText: 'Explore Universities →'
         },
@@ -15,7 +14,6 @@ export default function HowToApply() {
             number: '02',
             title: 'Submit Online Application',
             desc: 'Complete the standardized online application form, upload your academic transcripts, identification (passport), and statement of purpose.',
-            icon: '📝',
             link: '/programs',
             linkText: 'Browse Degree Programs →'
         },
@@ -23,7 +21,6 @@ export default function HowToApply() {
             number: '03',
             title: 'Receive Official Offer Letter',
             desc: 'Admissions committees review your dossier. Successful candidates receive conditional and unconditional admission offer letters within 48–72 hours.',
-            icon: '📜',
             link: '/appointments',
             linkText: 'Talk to an Admissions Advisor →'
         },
@@ -31,7 +28,6 @@ export default function HowToApply() {
             number: '04',
             title: 'Visa & Enrollment Confirmation',
             desc: 'Get full visa guidance (CAS / I-20 documentation, proof of funds, embassy interview prep) and complete your course registration.',
-            icon: '✈️',
             link: '/success-center',
             linkText: 'Visa & Success Center →'
         }
@@ -62,10 +58,10 @@ export default function HowToApply() {
                         <div key={step.number} className="bg-white rounded-3xl p-8 shadow-xl border border-slate-100 flex flex-col justify-between hover:-translate-y-2 transition-all duration-300 group">
                             <div>
                                 <div className="flex justify-between items-center mb-6">
-                                    <span className="text-4xl p-3 bg-slate-50 rounded-2xl border border-slate-100 group-hover:scale-110 transition-transform">
-                                        {step.icon}
+                                    <span className="text-xs font-black uppercase tracking-widest px-3 py-1.5 bg-primary-50 text-primary-700 rounded-xl border border-primary-100">
+                                        Step {step.number}
                                     </span>
-                                    <span className="text-3xl font-black text-slate-200 group-hover:text-indigo-600 transition-colors">
+                                    <span className="text-3xl font-black text-slate-200 group-hover:text-primary-600 transition-colors">
                                         {step.number}
                                     </span>
                                 </div>

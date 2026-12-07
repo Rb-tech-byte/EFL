@@ -41,7 +41,7 @@ export default function AuthorEarnings({ stats, transactions, monthlyData }: any
                         </div>
                         <div className="bg-white rounded-[2rem] p-6 border border-gray-100 shadow-sm flex flex-col justify-between group hover:border-green-200 transition-colors">
                             <div>
-                                <div className="w-10 h-10 bg-green-50 text-green-600 rounded-xl flex items-center justify-center mb-4 text-xl group-hover:scale-110 transition-transform">🏧</div>
+
                                 <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Available to Withdraw</p>
                                 <h4 className="text-2xl font-black text-gray-900">${(stats.total_earnings - stats.pending_earnings).toFixed(2)}</h4>
                             </div>
@@ -160,7 +160,7 @@ export default function AuthorEarnings({ stats, transactions, monthlyData }: any
                                 )) : (
                                     <tr>
                                         <td colSpan={5} className="px-8 py-20 text-center">
-                                            <div className="text-4xl mb-4">💳</div>
+
                                             <p className="text-gray-400 font-bold">No transactions found.</p>
                                         </td>
                                     </tr>

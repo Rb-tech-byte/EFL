@@ -6,22 +6,22 @@ export default function Visa() {
         {
             title: '1. Receive CAS or I-20 Confirmation',
             desc: 'Upon accepting your university offer, your institution issues the official Confirmation of Acceptance for Studies (CAS - UK) or Form I-20 (US/Canada).',
-            icon: '📄'
+            code: 'Step 01'
         },
         {
             title: '2. Financial Proof & Bank Statements',
             desc: 'Prepare authenticated bank statements showing tuition plus 9–12 months of living expenses held for the mandatory 28-day holding period.',
-            icon: '🏦'
+            code: 'Step 02'
         },
         {
             title: '3. Online Visa Application & Biometrics',
             desc: 'Complete the government student visa portal (e.g. UKVI, Canada IRCC, US DS-160), pay the Immigration Health Surcharge (IHS), and schedule biometrics.',
-            icon: '🛂'
+            code: 'Step 03'
         },
         {
             title: '4. Embassy Interview Preparation',
             desc: 'Our visa advisors conduct mock interviews covering academic intent, post-graduation plans, and credibility questions.',
-            icon: '🎯'
+            code: 'Step 04'
         }
     ];
 
@@ -49,8 +49,8 @@ export default function Visa() {
                     {steps.map((s, idx) => (
                         <div key={idx} className="bg-white rounded-3xl p-8 shadow-xl border border-slate-100 flex flex-col justify-between hover:-translate-y-2 transition-all">
                             <div>
-                                <div className="text-4xl p-3 bg-slate-50 rounded-2xl w-fit mb-6 border border-slate-100">
-                                    {s.icon}
+                                <div className="text-xs font-black uppercase tracking-wider px-3 py-1.5 bg-primary-50 text-primary-700 rounded-xl w-fit mb-6 border border-primary-100">
+                                    {s.code}
                                 </div>
                                 <h3 className="text-lg font-bold text-slate-900 mb-3">
                                     {s.title}

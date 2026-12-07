@@ -3,6 +3,17 @@ import { Head, Link } from '@inertiajs/react';
 import { PageProps } from '@/types';
 import { useState, useEffect } from 'react';
 import { sanitizeHtml } from '@/utils/sanitize';
+import {
+    AcademicCapIcon,
+    BanknotesIcon,
+    BookOpenIcon,
+    BuildingLibraryIcon,
+    ChatBubbleLeftRightIcon,
+    CheckBadgeIcon,
+    DocumentTextIcon,
+    MapPinIcon,
+    VideoCameraIcon,
+} from '@heroicons/react/24/outline';
 
 export default function Welcome({ auth, universities, scholarships, hero, stats, features, options, counts }: PageProps & { universities: any[], scholarships: any[], hero: any, stats: any[], features: any[], options: any, counts: any }) {
     const [currentSlide, setCurrentSlide] = useState(0);
@@ -20,10 +31,10 @@ export default function Welcome({ auth, universities, scholarships, hero, stats,
     }, [sliderImages.length]);
 
     const quickLinks = [
-        { name: 'Universities', href: route('universities.index'), icon: '🏛️', count: (counts?.universities > 0 ? counts.universities : universities?.length) + '+' },
-        { name: 'Programs', href: route('programs.index'), icon: '🎓', count: (counts?.programs > 0 ? counts.programs : '500') + '+' },
-        { name: 'Scholarships', href: route('scholarships'), icon: '💰', count: (counts?.scholarships > 0 ? counts.scholarships : scholarships?.length || '10') + '+' },
-        { name: 'Expert Advice', href: route('student.appointments'), icon: '🤝', count: 'Free' },
+        { name: 'Universities', href: route('universities.index'), Icon: BuildingLibraryIcon, count: (counts?.universities > 0 ? counts.universities : universities?.length) + '+' },
+        { name: 'Programs', href: route('programs.index'), Icon: AcademicCapIcon, count: (counts?.programs > 0 ? counts.programs : '500') + '+' },
+        { name: 'Scholarships', href: route('scholarships'), Icon: BanknotesIcon, count: (counts?.scholarships > 0 ? counts.scholarships : scholarships?.length || '10') + '+' },
+        { name: 'Expert Advice', href: route('appointments.index'), Icon: ChatBubbleLeftRightIcon, count: 'Free' },
     ];
 
     return (
@@ -83,19 +94,22 @@ export default function Welcome({ auth, universities, scholarships, hero, stats,
             <section className="relative -mt-20 z-20 px-4">
                 <div className="max-w-7xl mx-auto">
                     <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
-                        {quickLinks.map((link: any, idx: number) => (
-                            <Link
-                                key={idx}
-                                href={link.href}
-                                className="bg-white/80 backdrop-blur-xl p-4 md:p-8 rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.05)] border border-white hover:scale-[1.03] transition-all group flex flex-col items-center text-center md:items-start md:text-left"
-                            >
-                                <div className="text-3xl md:text-5xl mb-3 md:mb-6 group-hover:scale-110 transition-transform inline-block grayscale group-hover:grayscale-0">
-                                    {link.icon}
-                                </div>
-                                <h3 className="text-sm md:text-xl font-black text-slate-900 uppercase tracking-widest">{link.name}</h3>
-                                <p className="text-[10px] md:text-xs font-bold text-primary-500 mt-2 uppercase tracking-widest">{link.count} Open</p>
-                            </Link>
-                        ))}
+                        {quickLinks.map((link: any, idx: number) => {
+                            const IconComponent = link.Icon;
+                            return (
+                                <Link
+                                    key={idx}
+                                    href={link.href}
+                                    className="bg-white/95 backdrop-blur-xl p-5 md:p-8 rounded-[2rem] shadow-[0_20px_50px_rgba(6,14,36,0.08)] border border-slate-100 hover:border-primary-200 hover:scale-[1.02] transition-all group flex flex-col items-center text-center md:items-start md:text-left"
+                                >
+                                    <div className="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-primary-50 border border-primary-100 text-primary-700 flex items-center justify-center mb-4 md:mb-6 group-hover:bg-primary-600 group-hover:text-white transition-colors">
+                                        <IconComponent className="w-6 h-6 md:w-7 md:h-7" />
+                                    </div>
+                                    <h3 className="text-sm md:text-xl font-black text-slate-900 uppercase tracking-widest">{link.name}</h3>
+                                    <p className="text-[10px] md:text-xs font-bold text-primary-600 mt-2 uppercase tracking-widest">{link.count} Open</p>
+                                </Link>
+                            );
+                        })}
                     </div>
                 </div>
             </section>
@@ -143,8 +157,8 @@ export default function Welcome({ auth, universities, scholarships, hero, stats,
                                 <div className="px-2 pb-2">
                                     <h3 className="text-base md:text-xl font-black text-slate-900 mb-2 group-hover:text-primary-600 transition-colors line-clamp-1">{uni.name}</h3>
                                     <div className="flex items-center justify-between">
-                                        <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-1">
-                                            <span className="text-primary-500">📍</span> {uni.country}
+                                        <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest flex items-center gap-1.5">
+                                            <MapPinIcon className="w-3.5 h-3.5 text-primary-600 flex-shrink-0" /> {uni.country}
                                         </p>
                                         <span className="text-[10px] font-black text-primary-600 uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-all">View Institute</span>
                                     </div>
@@ -181,52 +195,55 @@ export default function Welcome({ auth, universities, scholarships, hero, stats,
                         {[
                             {
                                 name: 'E-Book Marketplace',
-                                icon: '📚',
-                                gradient: 'from-blue-500/20 to-indigo-500/20',
-                                iconBg: 'bg-blue-500/10',
-                                iconColor: 'text-blue-400',
+                                Icon: BookOpenIcon,
+                                gradient: 'from-primary-500/20 to-primary-700/20',
+                                iconBg: 'bg-primary-500/15',
+                                iconColor: 'text-secondary-400',
                                 href: route('shop.index'),
                                 desc: 'Exclusive access to study guides, IELTS journals, and success checklists.'
                             },
                             {
                                 name: 'Student Stories',
-                                icon: '✍️',
-                                gradient: 'from-orange-500/20 to-rose-500/20',
-                                iconBg: 'bg-orange-500/10',
-                                iconColor: 'text-orange-400',
+                                Icon: DocumentTextIcon,
+                                gradient: 'from-primary-500/20 to-secondary-500/15',
+                                iconBg: 'bg-primary-500/15',
+                                iconColor: 'text-secondary-400',
                                 href: route('blog.index'),
                                 desc: 'Inspiring journeys from students who transitioned to dream universities.'
                             },
                             {
                                 name: 'Live Webinars',
-                                icon: '📅',
-                                gradient: 'from-purple-500/20 to-fuchsia-500/20',
-                                iconBg: 'bg-purple-500/10',
-                                iconColor: 'text-purple-400',
+                                Icon: VideoCameraIcon,
+                                gradient: 'from-primary-500/20 to-primary-700/20',
+                                iconBg: 'bg-primary-500/15',
+                                iconColor: 'text-secondary-400',
                                 href: route('events.index'),
                                 desc: 'Interactive sessions with university representatives and admission experts.'
                             },
-                        ].map((item: any, idx: number) => (
-                            <Link
-                                key={idx}
-                                href={item.href}
-                                className="group relative p-8 md:p-10 rounded-[2.5rem] bg-white/[0.03] border border-white/5 backdrop-blur-xl hover:bg-white/5 transition-all overflow-hidden"
-                            >
-                                {/* Hover Glow */}
-                                <div className={`absolute inset-0 bg-gradient-to-br ${item.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}></div>
+                        ].map((item: any, idx: number) => {
+                            const IconComponent = item.Icon;
+                            return (
+                                <Link
+                                    key={idx}
+                                    href={item.href}
+                                    className="group relative p-8 md:p-10 rounded-[2.5rem] bg-white/[0.03] border border-white/10 backdrop-blur-xl hover:bg-white/[0.06] transition-all overflow-hidden"
+                                >
+                                    {/* Hover Glow */}
+                                    <div className={`absolute inset-0 bg-gradient-to-br ${item.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}></div>
 
-                                <div className="relative z-10">
-                                    <div className={`w-14 h-14 md:w-20 md:h-20 ${item.iconBg} rounded-[1.5rem] md:rounded-[2rem] flex items-center justify-center text-2xl md:text-4xl mb-6 border border-white/5 group-hover:scale-110 transition-transform`}>
-                                        {item.icon}
+                                    <div className="relative z-10">
+                                        <div className={`w-14 h-14 md:w-16 md:h-16 ${item.iconBg} ${item.iconColor} rounded-2xl flex items-center justify-center mb-6 border border-white/10 group-hover:scale-105 transition-transform`}>
+                                            <IconComponent className="w-7 h-7" />
+                                        </div>
+                                        <h3 className="text-xl md:text-2xl font-black text-white mb-3 group-hover:text-secondary-300 transition-colors uppercase tracking-tight">{item.name}</h3>
+                                        <p className="text-slate-300 text-xs md:text-sm leading-relaxed mb-6 group-hover:text-slate-200 transition-colors font-medium line-clamp-2">{item.desc}</p>
+                                        <div className="flex items-center gap-3 text-secondary-400 text-xs font-black uppercase tracking-widest group-hover:gap-5 transition-all">
+                                            Explore <span>→</span>
+                                        </div>
                                     </div>
-                                    <h3 className="text-xl md:text-2xl font-black text-white mb-3 group-hover:text-primary-400 transition-colors uppercase tracking-tight">{item.name}</h3>
-                                    <p className="text-slate-400 text-xs md:text-sm leading-relaxed mb-6 group-hover:text-slate-300 transition-colors font-medium line-clamp-2">{item.desc}</p>
-                                    <div className="flex items-center gap-3 text-primary-400 text-xs font-black uppercase tracking-widest group-hover:gap-5 transition-all">
-                                        Explore <span>→</span>
-                                    </div>
-                                </div>
-                            </Link>
-                        ))}
+                                </Link>
+                            );
+                        })}
                     </div>
                 </div>
             </section>
@@ -284,15 +301,15 @@ export default function Welcome({ auth, universities, scholarships, hero, stats,
                                 </>
                             )}
 
-                            <div className="mt-12 pt-12 border-t border-slate-100 flex flex-wrap justify-center gap-8 items-center text-slate-400 font-medium font-sans">
+                            <div className="mt-12 pt-12 border-t border-slate-100 flex flex-wrap justify-center gap-8 items-center text-slate-500 font-semibold font-sans text-sm">
                                 <div className="flex items-center gap-2">
-                                    <span className="text-primary-500 font-bold">✓</span> Free Assessment
+                                    <span className="w-2 h-2 rounded-full bg-primary-600"></span> Free Assessment
                                 </div>
                                 <div className="flex items-center gap-2">
-                                    <span className="text-primary-500 font-bold">✓</span> Global Reach
+                                    <span className="w-2 h-2 rounded-full bg-primary-600"></span> Global Reach
                                 </div>
                                 <div className="flex items-center gap-2">
-                                    <span className="text-primary-500 font-bold">✓</span> Expert Support
+                                    <span className="w-2 h-2 rounded-full bg-primary-600"></span> Expert Support
                                 </div>
                             </div>
                         </div>
@@ -315,8 +332,8 @@ export default function Welcome({ auth, universities, scholarships, hero, stats,
                             <div className="grid gap-8">
                                 {features.slice(0, 3).map((f: any, i: number) => (
                                     <div key={i} className="group flex gap-6 p-6 bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl hover:scale-[1.02] transition-all">
-                                        <div className={`flex-shrink-0 w-16 h-16 rounded-2xl ${f.color || 'bg-primary-50 text-primary-600'} flex items-center justify-center text-3xl shadow-inner group-hover:scale-110 transition-transform`}>
-                                            {f.icon}
+                                        <div className="flex-shrink-0 w-14 h-14 rounded-2xl bg-primary-50 border border-primary-100 text-primary-700 flex items-center justify-center text-lg font-black tracking-wider group-hover:bg-primary-600 group-hover:text-white transition-colors">
+                                            {String(i + 1).padStart(2, '0')}
                                         </div>
                                         <div>
                                             <h4 className="text-xl font-bold text-slate-900 mb-2">{f.title}</h4>
@@ -353,7 +370,9 @@ export default function Welcome({ auth, universities, scholarships, hero, stats,
                             {/* Floating Success Badge */}
                             <div className="absolute -bottom-8 -right-8 bg-white p-6 rounded-3xl shadow-2xl border border-slate-100 animate-bounce-slow hidden md:block">
                                 <div className="flex items-center gap-4">
-                                    <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-2xl">🏆</div>
+                                    <div className="w-12 h-12 bg-primary-50 text-primary-600 rounded-full flex items-center justify-center border border-primary-100">
+                                        <CheckBadgeIcon className="w-6 h-6" />
+                                    </div>
                                     <div>
                                         <div className="text-sm font-bold text-slate-900">Success Rate</div>
                                         <div className="text-primary-600 font-display font-bold text-xl">98% Success</div>

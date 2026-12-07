@@ -55,8 +55,8 @@ export default function UniversitiesIndex({ universities }: { universities: Univ
             <div className="bg-gradient-to-br from-[#002d7a] via-[#003da5] to-indigo-950 text-white pt-36 pb-20 relative overflow-hidden">
                 <div className="absolute inset-0 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px] opacity-10"></div>
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-                    <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-amber-300 text-xs font-bold uppercase tracking-wider mb-6 border border-white/10">
-                        <span>🏛️</span> Accredited World-Class Higher Education
+                    <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-secondary-300 text-xs font-bold uppercase tracking-wider mb-6 border border-white/10">
+                        Accredited World-Class Higher Education
                     </div>
                     <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4">
                         Explore Global <span className="text-amber-400">Partner Universities</span>
@@ -75,15 +75,17 @@ export default function UniversitiesIndex({ universities }: { universities: Univ
                                 placeholder="Search university name, country, or location..."
                                 className="w-full pl-10 pr-4 py-3.5 bg-white text-slate-900 rounded-xl placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 border-0"
                             />
-                            <span className="absolute left-3.5 top-3.5 text-slate-400 text-base">🔍</span>
+                            <svg className="w-4 h-4 absolute left-3.5 top-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z" />
+                            </svg>
                         </div>
 
                         <select
                             value={selectedCountry}
                             onChange={(e) => setSelectedCountry(e.target.value)}
-                            className="bg-white text-slate-800 text-sm font-semibold rounded-xl px-4 py-3.5 border-0 focus:ring-2 focus:ring-amber-400"
+                            className="bg-white text-slate-800 text-sm font-semibold rounded-xl px-4 py-3.5 border-0 focus:ring-2 focus:ring-secondary-400"
                         >
-                            <option value="all">🌍 All Destinations</option>
+                            <option value="all">All Destinations</option>
                             {countries.map(c => (
                                 <option key={c} value={c}>{c}</option>
                             ))}
@@ -92,9 +94,9 @@ export default function UniversitiesIndex({ universities }: { universities: Univ
                         <select
                             value={selectedType}
                             onChange={(e) => setSelectedType(e.target.value)}
-                            className="bg-white text-slate-800 text-sm font-semibold rounded-xl px-4 py-3.5 border-0 focus:ring-2 focus:ring-amber-400"
+                            className="bg-white text-slate-800 text-sm font-semibold rounded-xl px-4 py-3.5 border-0 focus:ring-2 focus:ring-secondary-400"
                         >
-                            <option value="all">🏛️ All Types</option>
+                            <option value="all">All Types</option>
                             <option value="Public">Public Universities</option>
                             <option value="Private">Private Universities</option>
                         </select>
@@ -116,15 +118,15 @@ export default function UniversitiesIndex({ universities }: { universities: Univ
                         <div className="flex items-center gap-3">
                             <Link
                                 href="/appointments"
-                                className="inline-flex items-center gap-1.5 px-4 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold rounded-xl transition shadow-sm"
+                                className="inline-flex items-center gap-1.5 px-4 py-2 bg-secondary-400 hover:bg-secondary-300 text-navy-950 text-xs font-bold rounded-xl transition shadow-sm"
                             >
-                                <span>💬</span> Ask an Advisor
+                                Ask an Advisor
                             </Link>
                             <Link
                                 href="/programs"
-                                className="inline-flex items-center gap-1.5 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl transition shadow-sm"
+                                className="inline-flex items-center gap-1.5 px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold rounded-xl transition shadow-sm"
                             >
-                                <span>🎓</span> Browse Programs
+                                Browse Programs
                             </Link>
                         </div>
                     </div>
@@ -132,7 +134,6 @@ export default function UniversitiesIndex({ universities }: { universities: Univ
                     {/* University Cards Grid */}
                     {filteredUniversities.length === 0 ? (
                         <div className="text-center py-20 bg-white rounded-3xl border border-slate-200 p-8 shadow-sm">
-                            <div className="text-5xl mb-4">🏛️</div>
                             <h3 className="text-lg font-bold text-slate-800 mb-1">No Universities Found</h3>
                             <p className="text-xs text-slate-500 mb-6">Try adjusting your search query or destination filter.</p>
                             <button
@@ -159,8 +160,9 @@ export default function UniversitiesIndex({ universities }: { universities: Univ
                                         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-black/20"></div>
 
                                         {/* Country Badge */}
-                                        <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-slate-900 text-xs font-bold flex items-center gap-1.5 shadow-sm">
-                                            <span>📍</span> {uni.country}
+                                        <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-md px-3 py-1 rounded-full text-slate-900 text-xs font-bold flex items-center gap-1.5 shadow-sm">
+                                            <span className="w-1.5 h-1.5 rounded-full bg-primary-600"></span>
+                                            {uni.country}
                                         </div>
 
                                         {/* Video badge if video exists */}
@@ -184,8 +186,8 @@ export default function UniversitiesIndex({ universities }: { universities: Univ
                                                 {uni.logo ? (
                                                     <img src={uni.logo} alt={uni.name} className="w-10 h-10 rounded-xl object-contain border border-slate-100 p-0.5 bg-white shadow-xs" />
                                                 ) : (
-                                                    <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 font-bold flex items-center justify-center text-base">
-                                                        🏛️
+                                                    <div className="w-10 h-10 rounded-xl bg-primary-50 text-primary-700 font-black flex items-center justify-center text-xs uppercase">
+                                                        {uni.name?.slice(0, 2) || 'UN'}
                                                     </div>
                                                 )}
                                                 <div>
@@ -207,7 +209,7 @@ export default function UniversitiesIndex({ universities }: { universities: Univ
                                         {/* Metadata Row */}
                                         <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-medium">
                                             <span className="flex items-center gap-1">
-                                                <span>👥</span> {uni.student_count?.toLocaleString() || '16,000'}+ Students
+                                                {uni.student_count?.toLocaleString() || '16,000'}+ Students
                                             </span>
                                             <span className="text-indigo-600 font-bold">
                                                 Active Admissions ✓

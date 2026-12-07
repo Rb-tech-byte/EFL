@@ -6,22 +6,22 @@ export default function Financing() {
         {
             title: 'Flexible Tuition Installments',
             desc: 'Pay your tuition in 2 to 4 manageable semester installments rather than lump sums, easing financial planning for international students.',
-            icon: '💳'
+            code: '01'
         },
         {
             title: 'Scholarships & Merit Grants',
             desc: 'Up to 50% tuition reduction awards available based on academic excellence, leadership, and regional eligibility.',
-            icon: '💰'
+            code: '02'
         },
         {
             title: 'International Student Loans',
             desc: 'Access collateral-free education loans through partner global lenders with deferred repayment until after graduation.',
-            icon: '🏦'
+            code: '03'
         },
         {
             title: 'Part-Time Work & Study',
             desc: 'Work up to 20 hours per week during term time and full-time during vacations under standard international student visa permissions.',
-            icon: '💼'
+            code: '04'
         }
     ];
 
@@ -49,8 +49,8 @@ export default function Financing() {
                     {plans.map((p, idx) => (
                         <div key={idx} className="bg-white rounded-3xl p-8 shadow-xl border border-slate-100 flex flex-col justify-between hover:-translate-y-2 transition-all">
                             <div>
-                                <div className="text-4xl p-3 bg-slate-50 rounded-2xl w-fit mb-6 border border-slate-100">
-                                    {p.icon}
+                                <div className="text-xs font-black tracking-wider px-3 py-1.5 bg-primary-50 text-primary-700 rounded-xl w-fit mb-6 border border-primary-100">
+                                    {p.code}
                                 </div>
                                 <h3 className="text-lg font-bold text-slate-900 mb-3">
                                     {p.title}

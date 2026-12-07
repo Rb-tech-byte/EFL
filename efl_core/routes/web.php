@@ -38,20 +38,20 @@ Route::get('/', function () {
             [
                 'title' => 'Direct Admissions',
                 'desc' => 'Apply directly to top universities without multiple intermediaries.',
-                'icon' => '🎯',
-                'color' => 'bg-blue-50 text-blue-600'
+                'icon' => '01',
+                'color' => 'bg-primary-50 text-primary-700'
             ],
             [
                 'title' => 'Visa Assistance',
                 'desc' => 'Expert guidance through complex student visa procedures.',
-                'icon' => '✈️',
-                'color' => 'bg-teal-50 text-teal-600'
+                'icon' => '02',
+                'color' => 'bg-primary-50 text-primary-700'
             ],
             [
                 'title' => 'Ongoing Support',
                 'desc' => 'We are with you from application to graduation.',
-                'icon' => '🤝',
-                'color' => 'bg-indigo-50 text-indigo-600'
+                'icon' => '03',
+                'color' => 'bg-primary-50 text-primary-700'
             ]
         ];
 

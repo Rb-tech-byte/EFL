@@ -8,11 +8,11 @@ export default function Faq() {
     const [openItem, setOpenItem] = useState<number | null>(0);
 
     const categories = [
-        { id: 'all', name: 'All Questions', icon: '❓' },
-        { id: 'admissions', name: 'Admissions & Apply', icon: '🎓' },
-        { id: 'visas', name: 'Visas & Immigration', icon: '🛂' },
-        { id: 'scholarships', name: 'Scholarships & Fees', icon: '💰' },
-        { id: 'housing', name: 'Campus Life & Housing', icon: '🏠' },
+        { id: 'all', name: 'All Questions' },
+        { id: 'admissions', name: 'Admissions & Apply' },
+        { id: 'visas', name: 'Visas & Immigration' },
+        { id: 'scholarships', name: 'Scholarships & Fees' },
+        { id: 'housing', name: 'Campus Life & Housing' },
     ];
 
     const faqs = [
@@ -72,8 +72,8 @@ export default function Faq() {
             <div className="bg-gradient-to-br from-[#002d7a] via-[#003da5] to-indigo-950 text-white pt-36 pb-20 relative overflow-hidden">
                 <div className="absolute inset-0 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px] opacity-10"></div>
                 <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
-                    <span className="px-3.5 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-bold uppercase tracking-wider mb-4 inline-block">
-                        💡 Student Help & Knowledge Base
+                    <span className="px-3.5 py-1 rounded-full bg-white/10 text-secondary-300 text-xs font-bold uppercase tracking-wider mb-4 inline-block">
+                        Student Help &amp; Knowledge Base
                     </span>
                     <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
                         Frequently Asked <span className="text-amber-400">Questions</span>
@@ -91,7 +91,9 @@ export default function Faq() {
                             placeholder="Type a question (e.g. visa, scholarship, fees)..."
                             className="w-full pl-11 pr-4 py-3.5 bg-white text-slate-900 rounded-2xl text-sm shadow-xl focus:outline-none focus:ring-2 focus:ring-amber-400 border-0"
                         />
-                        <span className="absolute left-4 top-3.5 text-slate-400">🔍</span>
+                        <svg className="w-4 h-4 absolute left-4 top-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z" />
+                        </svg>
                     </div>
                 </div>
             </div>
@@ -111,7 +113,6 @@ export default function Faq() {
                                     : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
                                     }`}
                             >
-                                <span>{c.icon}</span>
                                 <span>{c.name}</span>
                             </button>
                         ))}
@@ -162,11 +163,11 @@ export default function Faq() {
                             Our team of certified education counselors is available for 1-on-1 consultations to answer your specific case.
                         </p>
                         <div className="flex justify-center gap-3 pt-2">
-                            <Link href="/appointments" className="px-6 py-3 bg-[#003da5] text-white text-xs font-bold rounded-xl shadow-md hover:bg-indigo-900 transition">
-                                🗓️ Book Free Consultation
+                            <Link href="/appointments" className="px-6 py-3 bg-[#003da5] text-white text-xs font-bold rounded-xl shadow-md hover:bg-primary-800 transition">
+                                Book Free Consultation
                             </Link>
                             <Link href="/contact" className="px-6 py-3 bg-slate-100 text-slate-800 text-xs font-bold rounded-xl hover:bg-slate-200 transition">
-                                ✉️ Contact Support
+                                Contact Support
                             </Link>
                         </div>
                     </div>

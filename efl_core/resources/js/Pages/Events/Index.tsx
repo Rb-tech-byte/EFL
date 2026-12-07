@@ -22,7 +22,7 @@ export default function EventsIndex({ events }: any) {
                                     {event.image ? (
                                         <img src={event.image} alt={event.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
                                     ) : (
-                                        <div className="absolute inset-0 bg-gradient-to-br from-purple-600/10 to-indigo-600/10 flex items-center justify-center text-6xl">📅</div>
+                                        <div className="w-full h-full bg-gradient-to-br from-[#0b1633] to-[#003da5] flex items-center justify-center text-white/80 text-xs font-black uppercase tracking-widest">Event</div>
                                     )}
                                     <div className="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-gray-900 shadow-sm">
                                         {event.date}
@@ -45,7 +45,7 @@ export default function EventsIndex({ events }: any) {
                     </div>
                 ) : (
                     <div className="text-center py-24 bg-white rounded-3xl border border-dashed border-gray-200">
-                        <div className="text-6xl mb-6 text-gray-300">📅</div>
+
                         <h2 className="text-2xl font-bold text-gray-400">No upcoming events found</h2>
                         <p className="text-gray-500 mt-2">New webinars and workshops are coming soon. Stay tuned!</p>
                     </div>

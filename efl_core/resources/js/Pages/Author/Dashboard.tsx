@@ -4,10 +4,10 @@ import Card from '@/Components/Card';
 
 export default function AuthorDashboard({ stats, recentBooks, recentSales, recentReviews, authorStatus, auth }: any) {
     const statCards = [
-        { name: 'My Total Earnings', value: `$${stats.total_earnings}`, icon: '💰', color: 'from-green-500 to-emerald-600', description: 'Total lifetime earnings' },
-        { name: 'Active Inventory', value: stats.total_books, icon: '📚', color: 'from-blue-500 to-indigo-600', description: 'Books in your catalog' },
-        { name: 'Market Sales', value: stats.total_sales, icon: '📈', color: 'from-purple-500 to-violet-600', description: 'Total copies sold' },
-        { name: 'Reader Balance', value: stats.average_rating ? stats.average_rating : 'N/A', icon: '⭐', color: 'from-amber-500 to-orange-600', description: 'Average reader rating' },
+        { name: 'My Total Earnings', value: `$${stats.total_earnings}`, icon: 'USD', color: 'from-green-500 to-emerald-600', description: 'Total lifetime earnings' },
+        { name: 'Active Inventory', value: stats.total_books, icon: 'CAT', color: 'from-blue-500 to-indigo-600', description: 'Books in your catalog' },
+        { name: 'Market Sales', value: stats.total_sales, icon: 'QTY', color: 'from-purple-500 to-violet-600', description: 'Total copies sold' },
+        { name: 'Reader Balance', value: stats.average_rating ? stats.average_rating : 'N/A', icon: 'AVG', color: 'from-amber-500 to-orange-600', description: 'Average reader rating' },
     ];
 
     return (
@@ -19,7 +19,7 @@ export default function AuthorDashboard({ stats, recentBooks, recentSales, recen
                 <div className="relative overflow-hidden bg-indigo-900 rounded-3xl p-8 text-white shadow-2xl">
                     <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
                         <div>
-                            <h1 className="text-3xl font-extrabold mb-2">Welcome back, {auth.user.name.split(' ')[0]}! 👋</h1>
+                            <h1 className="text-3xl font-extrabold mb-2">Welcome back, {auth.user.name.split(' ')[0]}!</h1>
                             <p className="text-indigo-100 opacity-90 max-w-xl">
                                 Your writing is making an impact! Here's how your shop is performing today.
                             </p>
@@ -70,8 +70,8 @@ export default function AuthorDashboard({ stats, recentBooks, recentSales, recen
                                 {recentSales.length > 0 ? recentSales.map((sale: any) => (
                                     <div key={sale.id} className="p-6 flex items-center justify-between hover:bg-gray-50/50 transition-colors">
                                         <div className="flex items-center gap-4">
-                                            <div className="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center text-xl shadow-inner border border-indigo-100">
-                                                📚
+                                            <div className="w-12 h-12 bg-primary-50 text-primary-700 rounded-2xl flex items-center justify-center text-xs font-black border border-primary-100">
+                                                SALE
                                             </div>
                                             <div>
                                                 <p className="text-sm font-black text-gray-900">{sale.book_title}</p>
@@ -89,7 +89,7 @@ export default function AuthorDashboard({ stats, recentBooks, recentSales, recen
                                     </div>
                                 )) : (
                                     <div className="p-20 text-center text-gray-500">
-                                        <div className="text-4xl mb-4">🛒</div>
+
                                         <p className="font-bold">No sales recorded yet.</p>
                                         <p className="text-sm text-gray-400 mt-1">Keep writing, the world is waiting!</p>
                                     </div>
@@ -111,7 +111,7 @@ export default function AuthorDashboard({ stats, recentBooks, recentSales, recen
                                             {book.cover_image ? (
                                                 <img src={book.cover_image} alt={book.title} className="w-full h-full object-cover" />
                                             ) : (
-                                                <div className="w-full h-full flex items-center justify-center bg-gray-100 text-gray-400">📙</div>
+                                                <div className="w-full h-full flex items-center justify-center bg-gray-100 text-gray-400 text-[10px] font-black">BOOK</div>
                                             )}
                                         </div>
                                         <div className="min-w-0">

@@ -84,10 +84,10 @@ export default function StudentEvents({
 
     const getTypeIcon = (type: string) => {
         switch (type) {
-            case 'webinar': return '💻';
-            case 'workshop': return '✍️';
-            case 'campus_tour': return '🏛️';
-            default: return '📅';
+            case 'webinar': return 'WEB';
+            case 'workshop': return 'WKS';
+            case 'campus_tour': return 'TOUR';
+            default: return 'EVT';
         }
     };
 
@@ -112,7 +112,7 @@ export default function StudentEvents({
                     <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
                         <div>
                             <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-bold uppercase tracking-wider mb-3 border border-white/10">
-                                <span>🎙️</span> Live Admissions & Visa Briefings
+                                Live Admissions & Visa Briefings
                             </span>
                             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
                                 Student Workshops & Virtual Fairs
@@ -139,7 +139,7 @@ export default function StudentEvents({
                 {/* Flash Success Notification */}
                 {flash.success && (
                     <div className="p-4 rounded-2xl bg-green-50 border border-green-200 text-green-800 text-xs sm:text-sm font-bold flex items-center gap-3 shadow-xs animate-fade-in">
-                        <span className="text-lg">🎉</span> {flash.success}
+                        {flash.success}
                     </div>
                 )}
 
@@ -173,7 +173,7 @@ export default function StudentEvents({
                                 : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200'
                                 }`}
                         >
-                            <span>💻</span> Webinars
+                            Webinars
                         </button>
                         <button
                             onClick={() => setActiveTab('workshop')}
@@ -182,7 +182,7 @@ export default function StudentEvents({
                                 : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200'
                                 }`}
                         >
-                            <span>✍️</span> Workshops
+                            Workshops
                         </button>
                         <button
                             onClick={() => setActiveTab('campus_tour')}
@@ -191,7 +191,7 @@ export default function StudentEvents({
                                 : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200'
                                 }`}
                         >
-                            <span>🏛️</span> Tours
+                            Tours
                         </button>
                     </div>
 
@@ -204,14 +204,14 @@ export default function StudentEvents({
                             placeholder="Search masterclasses..."
                             className="w-full pl-9 pr-3 py-2 rounded-xl border-slate-200 text-xs focus:ring-indigo-500 focus:border-indigo-500"
                         />
-                        <span className="absolute left-3 top-2.5 text-slate-400 text-xs">🔍</span>
+                        
                     </div>
                 </div>
 
                 {/* Events Cards Grid */}
                 {filteredEvents.length === 0 ? (
                     <div className="text-center py-20 bg-white rounded-3xl border border-slate-200 p-8 shadow-xs">
-                        <div className="text-4xl mb-3">🎙️</div>
+
                         <h3 className="text-lg font-bold text-slate-900 mb-1">No Events Found</h3>
                         <p className="text-xs text-slate-500 mb-6">There are currently no events matching your filter criteria.</p>
                         <button
@@ -265,7 +265,7 @@ export default function StudentEvents({
                                         {/* Date, Time & Venue */}
                                         <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-2 text-xs text-slate-700">
                                             <div className="flex items-center gap-2.5">
-                                                <span className="text-base">📅</span>
+                                                
                                                 <span className="font-bold text-slate-900">
                                                     {formatDateTime(event.start_time)}
                                                 </span>
@@ -278,7 +278,7 @@ export default function StudentEvents({
                                                 </span>
                                             </div>
                                             <div className="flex items-center gap-2.5">
-                                                <span className="text-base">📍</span>
+                                                
                                                 <span className="truncate font-medium text-slate-600">
                                                     {event.location || 'Virtual Auditorium'}
                                                 </span>
@@ -295,7 +295,7 @@ export default function StudentEvents({
                                                 rel="noopener noreferrer"
                                                 className="w-full py-2.5 px-4 bg-green-600 hover:bg-green-700 text-white font-bold text-xs rounded-xl text-center flex items-center justify-center gap-2 shadow-xs transition"
                                             >
-                                                <span>🎥</span> Join Live Session ↗
+                                                Join Live Session ↗
                                             </a>
                                         )}
 
@@ -314,7 +314,7 @@ export default function StudentEvents({
                                                     disabled={loadingId === event.id}
                                                     className="w-full py-2.5 px-4 bg-[#003da5] hover:bg-indigo-900 text-white font-bold text-xs rounded-xl text-center shadow-xs transition disabled:opacity-50"
                                                 >
-                                                    {loadingId === event.id ? 'Registering...' : '🎟️ RSVP / Register Now'}
+                                                    {loadingId === event.id ?'Registering...' :'RSVP / Register Now'}
                                                 </button>
                                             )}
                                         </div>

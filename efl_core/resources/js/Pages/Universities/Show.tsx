@@ -126,17 +126,17 @@ export default function UniversityShow({ university, programs, relatedUniversiti
 
     const services = [
         {
-            icon: '🔬',
+            icon: '01',
             title: 'Research',
             description: 'Comprehensive research support and facilities to help you excel in your academic pursuits.',
         },
         {
-            icon: '📝',
+            icon: '02',
             title: 'Admissions',
             description: 'Personalized admissions guidance to navigate the application process successfully.',
         },
         {
-            icon: '🎓',
+            icon: '03',
             title: 'Enrollment',
             description: 'Streamlined enrollment services to ensure a smooth transition to university life.',
         },
@@ -192,34 +192,32 @@ export default function UniversityShow({ university, programs, relatedUniversiti
 
                             {/* Ranking Badges */}
                             <div className="flex flex-wrap gap-4 mb-6">
-                                <div className="flex items-center gap-2 bg-blue-50 px-4 py-2 rounded-lg">
-                                    <span className="text-2xl">🏆</span>
+                                <div className="flex items-center gap-3 bg-primary-50 border border-primary-100 px-4 py-2.5 rounded-xl">
                                     <div>
-                                        <div className="text-xs text-gray-600">Top Public Schools</div>
-                                        <div className="font-bold text-gray-900">#{university.ranking || 'N/A'}</div>
+                                        <div className="text-[11px] uppercase tracking-wider font-bold text-primary-700">Top Public Schools</div>
+                                        <div className="font-black text-slate-900 text-lg">#{university.ranking || 'N/A'}</div>
                                     </div>
                                 </div>
-                                <div className="flex items-center gap-2 bg-purple-50 px-4 py-2 rounded-lg">
-                                    <span className="text-2xl">📊</span>
+                                <div className="flex items-center gap-3 bg-slate-50 border border-slate-200 px-4 py-2.5 rounded-xl">
                                     <div>
-                                        <div className="text-xs text-gray-600">National Ranking</div>
-                                        <div className="font-bold text-gray-900">#{university.ranking || 'N/A'}</div>
+                                        <div className="text-[11px] uppercase tracking-wider font-bold text-slate-600">National Ranking</div>
+                                        <div className="font-black text-slate-900 text-lg">#{university.ranking || 'N/A'}</div>
                                     </div>
                                 </div>
                             </div>
 
                             {/* Statistics */}
-                            <div className="flex flex-wrap gap-6 text-sm text-gray-600">
+                            <div className="flex flex-wrap gap-6 text-sm text-gray-600 font-medium">
                                 <div className="flex items-center gap-2">
-                                    <span className="text-blue-600">📍</span>
+                                    <span className="w-2 h-2 rounded-full bg-primary-600"></span>
                                     <span>{university.country}</span>
                                 </div>
                                 <div className="flex items-center gap-2">
-                                    <span className="text-blue-600">🏛️</span>
+                                    <span className="w-2 h-2 rounded-full bg-primary-600"></span>
                                     <span>{university.university_type || 'Public'} University</span>
                                 </div>
                                 <div className="flex items-center gap-2">
-                                    <span className="text-blue-600">👥</span>
+                                    <span className="w-2 h-2 rounded-full bg-primary-600"></span>
                                     <span>{university.student_count?.toLocaleString() || '16,000'}+ Students</span>
                                 </div>
                             </div>
@@ -252,12 +250,12 @@ export default function UniversityShow({ university, programs, relatedUniversiti
                                             </button>
                                         </div>
                                         <span className="bg-black/70 backdrop-blur-sm text-white text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider shadow-lg flex items-center gap-2">
-                                            <span>🎥</span> Watch Campus Tour
+                                            Watch Campus Tour
                                         </span>
                                     </div>
                                 ) : (
                                     <div className="absolute bottom-4 left-4 bg-black/60 backdrop-blur-sm px-4 py-2 rounded-lg text-white text-xs font-semibold">
-                                        🏛️ {university.name} Campus
+                                        {university.name} Campus
                                     </div>
                                 )}
                             </div>
@@ -375,7 +373,7 @@ export default function UniversityShow({ university, programs, relatedUniversiti
                                     <div className="mt-8 border border-gray-200 rounded-2xl overflow-hidden shadow-lg bg-gray-900">
                                         <div className="p-4 bg-gray-800 text-white flex justify-between items-center">
                                             <div className="flex items-center gap-2 font-bold text-sm">
-                                                <span>🎥</span> Campus Tour Video
+                                                Campus Tour Video
                                             </div>
                                             <button
                                                 type="button"

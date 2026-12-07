@@ -100,7 +100,7 @@ export default function StudentAppointments({ appointments, consultants }: { app
                                 />
                                 {appointments.data.length === 0 && (
                                     <div className="p-12 text-center">
-                                        <div className="text-4xl mb-4">🗓️</div>
+
                                         <h3 className="text-lg font-bold text-gray-900">No appointments yet</h3>
                                         <p className="text-gray-500 mb-6">Need help with your application? Schedule a session today.</p>
                                         <SecondaryButton onClick={() => setShowBookingModal(true)}>
@@ -121,7 +121,7 @@ export default function StudentAppointments({ appointments, consultants }: { app
                             <div className="bg-white/10 rounded-2xl p-4 backdrop-blur-sm border border-white/20">
                                 <div className="text-sm font-medium text-indigo-100 opacity-80 uppercase tracking-wider mb-2">Support Available</div>
                                 <div className="flex items-center gap-3">
-                                    <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">🤝</div>
+
                                     <div>
                                         <div className="font-bold">24/7 Academic Support</div>
                                         <div className="text-xs text-indigo-200">Via messaging portal</div>
@@ -208,14 +208,14 @@ export default function StudentAppointments({ appointments, consultants }: { app
                                     onClick={() => setData('type', 'virtual')}
                                     className={`py-3 rounded-xl border-2 transition-all ${data.type === 'virtual' ? 'border-indigo-600 bg-indigo-50 text-indigo-700 font-bold' : 'border-gray-100 hover:border-gray-200 text-gray-500'}`}
                                 >
-                                    💻 Virtual Zoom
+                                    Virtual Zoom
                                 </button>
                                 <button
                                     type="button"
                                     onClick={() => setData('type', 'in-person')}
                                     className={`py-3 rounded-xl border-2 transition-all ${data.type === 'in-person' ? 'border-indigo-600 bg-indigo-50 text-indigo-700 font-bold' : 'border-gray-100 hover:border-gray-200 text-gray-500'}`}
                                 >
-                                    🤝 In-Person
+                                    In-Person
                                 </button>
                             </div>
                         </div>

@@ -111,7 +111,7 @@ export default function ProgramsIndex({ programs, destinations, universitiesList
                                         <div className="absolute inset-0 flex flex-col justify-between p-6">
                                             <div className="flex justify-between items-start">
                                                 <div className="bg-white/20 backdrop-blur-md w-12 h-12 rounded-xl flex items-center justify-center border border-white/30 text-white text-2xl shadow-inner">
-                                                    🎓
+                                                    
                                                 </div>
                                                 <span className="px-3 py-1 bg-black/40 backdrop-blur-md text-white text-[11px] font-black uppercase tracking-wider rounded-full border border-white/20">
                                                     {program.level || 'Degree'}
@@ -120,7 +120,7 @@ export default function ProgramsIndex({ programs, destinations, universitiesList
 
                                             {program.university?.name && (
                                                 <div className="text-white/90 text-xs font-semibold truncate flex items-center gap-1.5">
-                                                    <span>🏛️</span>
+                                                    
                                                     <span className="truncate">{program.university.name}</span>
                                                 </div>
                                             )}
@@ -139,17 +139,17 @@ export default function ProgramsIndex({ programs, destinations, universitiesList
 
                                             <div className="space-y-2.5 text-xs text-slate-600 border-t border-slate-100 pt-4">
                                                 <div className="flex items-center">
-                                                    <span className="mr-2.5 text-sm">🎓</span>
+                                                    
                                                     <span className="font-semibold text-slate-800 mr-1.5">Degree Level:</span>
                                                     <span>{program.level}</span>
                                                 </div>
                                                 <div className="flex items-center">
-                                                    <span className="mr-2.5 text-sm">📍</span>
+                                                    
                                                     <span className="font-semibold text-slate-800 mr-1.5">Location:</span>
                                                     <span className="truncate">{program.university?.country || 'International'}</span>
                                                 </div>
                                                 <div className="flex items-center">
-                                                    <span className="mr-2.5 text-sm">📅</span>
+                                                    
                                                     <span className="font-semibold text-slate-800 mr-1.5">Intake:</span>
                                                     <span>{program.intake_date || 'Rolling Admissions'}</span>
                                                 </div>

@@ -122,7 +122,7 @@ export default function AppointmentIndex({ appointments, students, consultants }
             header: 'Consultant / Advisor',
             accessor: 'consultant.name',
             render: (row: any) => row.consultant?.name ? (
-                <div className="text-xs font-semibold text-gray-800">👤 {row.consultant.name}</div>
+               <div className="text-xs font-semibold text-gray-800">{row.consultant.name}</div>
             ) : (
                 <span className="text-xs text-amber-600 bg-amber-50 px-2 py-0.5 rounded font-medium">Unassigned</span>
             )
@@ -191,7 +191,7 @@ export default function AppointmentIndex({ appointments, students, consultants }
                 <form onSubmit={submit} className="p-6 sm:p-8 space-y-6">
                     <div className="flex justify-between items-center border-b pb-4">
                         <h3 className="text-xl font-bold text-gray-900">
-                            {editingAppointment ? '✏️ Edit / Assign Counselor Session' : '➕ New Advisor Appointment'}
+                            {editingAppointment ?'Edit / Assign Counselor Session' :'New Advisor Appointment'}
                         </h3>
                         <button type="button" onClick={() => setShowModal(false)} className="text-gray-400 hover:text-gray-600 font-bold">
                             ✕
@@ -226,7 +226,7 @@ export default function AppointmentIndex({ appointments, students, consultants }
                             >
                                 <option value="">-- Unassigned (Auto Pool) --</option>
                                 {consultants.map((c) => (
-                                    <option key={c.id} value={c.id}>👤 {c.name}</option>
+                                   <option key={c.id} value={c.id}>{c.name}</option>
                                 ))}
                             </select>
                             <InputError message={errors.consultant_id} className="mt-2" />
@@ -240,11 +240,11 @@ export default function AppointmentIndex({ appointments, students, consultants }
                                 value={data.topic}
                                 onChange={(e) => setData('topic', e.target.value)}
                             >
-                                <option value="University & Program Selection">🎓 University & Program Selection</option>
-                                <option value="Visa & Immigration Guidance">🛂 Visa & Immigration Guidance</option>
-                                <option value="Scholarship & Financial Aid">💰 Scholarship & Financial Aid</option>
-                                <option value="Application & Document Review">📑 Application & Document Review</option>
-                                <option value="General Career Counseling">🧭 General Career Counseling</option>
+                               <option value="University & Program Selection">University & Program Selection</option>
+                               <option value="Visa & Immigration Guidance">Visa & Immigration Guidance</option>
+                               <option value="Scholarship & Financial Aid">Scholarship & Financial Aid</option>
+                               <option value="Application & Document Review">Application & Document Review</option>
+                               <option value="General Career Counseling">General Career Counseling</option>
                             </select>
                             <InputError message={errors.topic} className="mt-2" />
                         </div>
@@ -295,11 +295,11 @@ export default function AppointmentIndex({ appointments, students, consultants }
                                 value={data.communication_channel}
                                 onChange={(e) => setData('communication_channel', e.target.value)}
                             >
-                                <option value="Zoom">💻 Zoom Video Call</option>
-                                <option value="Google Meet">🎥 Google Meet</option>
-                                <option value="WhatsApp">💬 WhatsApp Call / Chat</option>
-                                <option value="Phone Call">📞 Phone Call</option>
-                                <option value="In-Person">🏛️ In-Person Office Session</option>
+                               <option value="Zoom">Zoom Video Call</option>
+                               <option value="Google Meet">Google Meet</option>
+                               <option value="WhatsApp">WhatsApp Call / Chat</option>
+                               <option value="Phone Call">Phone Call</option>
+                               <option value="In-Person">In-Person Office Session</option>
                             </select>
                         </div>
 

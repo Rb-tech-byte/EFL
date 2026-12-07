@@ -90,7 +90,7 @@ export default function AdminBookCategories({ categories }: any) {
                                         <td className="px-6 py-4">
                                             <div className="flex items-center gap-3">
                                                 <div className="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600 text-xl">
-                                                    {category.icon || '📁'}
+                                                    {category.icon || 'CAT'}
                                                 </div>
                                                 <div>
                                                     <p className="text-sm font-bold text-gray-900">{category.name}</p>
@@ -136,7 +136,7 @@ export default function AdminBookCategories({ categories }: any) {
             <Modal show={showModal} onClose={() => setShowModal(false)} maxWidth="lg">
                 <form onSubmit={submit} className="p-8">
                     <h3 className="text-2xl font-bold text-gray-900 mb-8 border-b pb-4">
-                        {editingCategory ? '✏️ Edit Category' : '📁 Create Category'}
+                        {editingCategory ?'Edit Category' :'Create Category'}
                     </h3>
 
                     <div className="space-y-6">
@@ -172,7 +172,7 @@ export default function AdminBookCategories({ categories }: any) {
                                     className="mt-1 block w-full"
                                     value={data.icon}
                                     onChange={(e) => setData('icon', e.target.value)}
-                                    placeholder="e.g. 📙, 🎧, 🎓"
+                                    placeholder="e.g. BK, AU, ED"
                                 />
                                 <InputError message={errors.icon} className="mt-2" />
                             </div>

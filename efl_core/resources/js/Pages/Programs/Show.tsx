@@ -46,15 +46,15 @@ export default function ProgramShow({ program, relatedPrograms }: { program: Pro
                             </h1>
                             <div className="flex flex-wrap gap-6 text-sm text-gray-300">
                                 <div className="flex items-center gap-2">
-                                    <span className="text-blue-400">🕒</span>
+                                    
                                     <span>Duration: {program.duration || 'N/A'}</span>
                                 </div>
                                 <div className="flex items-center gap-2">
-                                    <span className="text-blue-400">💰</span>
+                                    
                                     <span>Tuition: {program.tuition_fee || 'N/A'}</span>
                                 </div>
                                 <div className="flex items-center gap-2">
-                                    <span className="text-blue-400">📅</span>
+                                    
                                     <span>Next Intake: {program.intake_date ? new Date(program.intake_date).toLocaleDateString() : 'Rolling'}</span>
                                 </div>
                             </div>

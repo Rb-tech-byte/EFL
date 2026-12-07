@@ -22,7 +22,7 @@ export default function Cookies() {
             <div className="bg-gradient-to-br from-[#002d7a] via-[#003da5] to-indigo-950 text-white pt-36 pb-16">
                 <div className="max-w-4xl mx-auto px-4 text-center">
                     <span className="px-3.5 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-bold uppercase tracking-wider mb-4 inline-block">
-                        🍪 Preference Center
+                        Preference Center
                     </span>
                     <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
                         Cookie <span className="text-amber-400">Settings & Policy</span>

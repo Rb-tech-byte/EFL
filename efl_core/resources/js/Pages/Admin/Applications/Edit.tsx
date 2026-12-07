@@ -246,11 +246,11 @@ export default function Edit({ application, users, programs }: any) {
                                                 onClick={() => setDocModal({ show: true, title: 'Passport Document', url: data.data.passport_path })}
                                                 className="text-xs font-bold text-indigo-600 hover:underline cursor-pointer"
                                             >
-                                                👁️ Preview
+                                                Preview
                                             </button>
                                         </div>
                                     ) : (
-                                        <p className="text-xs text-amber-600 font-semibold">⚠️ Document missing</p>
+                                       <p className="text-xs text-amber-600 font-semibold">Document missing</p>
                                     )}
                                 </div>
 
@@ -266,11 +266,11 @@ export default function Edit({ application, users, programs }: any) {
                                                 onClick={() => setDocModal({ show: true, title: 'Academic Transcripts', url: data.data.transcript_path })}
                                                 className="text-xs font-bold text-indigo-600 hover:underline cursor-pointer"
                                             >
-                                                👁️ Preview
+                                                Preview
                                             </button>
                                         </div>
                                     ) : (
-                                        <p className="text-xs text-amber-600 font-semibold">⚠️ Document missing</p>
+                                       <p className="text-xs text-amber-600 font-semibold">Document missing</p>
                                     )}
                                 </div>
 
@@ -286,11 +286,11 @@ export default function Edit({ application, users, programs }: any) {
                                                 onClick={() => setDocModal({ show: true, title: 'English Test Result', url: data.data.english_test_path })}
                                                 className="text-xs font-bold text-indigo-600 hover:underline cursor-pointer"
                                             >
-                                                👁️ Preview
+                                                Preview
                                             </button>
                                         </div>
                                     ) : (
-                                        <p className="text-xs text-amber-600 font-semibold">⚠️ Document missing</p>
+                                       <p className="text-xs text-amber-600 font-semibold">Document missing</p>
                                     )}
                                 </div>
                             </div>

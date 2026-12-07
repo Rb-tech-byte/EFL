@@ -41,7 +41,7 @@ export default function AuthorBooksIndex({ books }: any) {
                                         {book.cover_image ? (
                                             <img src={book.cover_image} alt={book.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
                                         ) : (
-                                            <div className="w-full h-full flex items-center justify-center text-gray-300 text-6xl">📖</div>
+                                            <div className="w-full h-full flex items-center justify-center bg-slate-100 text-slate-400 text-xs font-black uppercase tracking-widest">Book Cover</div>
                                         )}
                                         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
 
@@ -130,7 +130,7 @@ export default function AuthorBooksIndex({ books }: any) {
                 ) : (
                     <div className="text-center py-24 bg-white rounded-[3rem] border border-gray-100 shadow-xl overflow-hidden relative">
                         <div className="relative z-10">
-                            <div className="w-32 h-32 bg-indigo-50 rounded-[2.5rem] flex items-center justify-center mx-auto mb-8 text-6xl shadow-inner">📚</div>
+
                             <h2 className="text-3xl font-black text-gray-900 mb-4">Your story starts here.</h2>
                             <p className="text-gray-500 mb-10 max-w-md mx-auto font-medium">Create your first publication and share your knowledge with thousands of students worldwide.</p>
                             <Link

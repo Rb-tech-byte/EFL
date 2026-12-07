@@ -61,7 +61,7 @@ export default function Dashboard({ stats, recentApplications, messages, univers
                                                     {app.university_logo ? (
                                                         <img src={app.university_logo} alt="Logo" className="w-12 h-12 object-contain rounded bg-white p-1 border" />
                                                     ) : (
-                                                        <div className="w-12 h-12 bg-gray-200 rounded flex items-center justify-center text-xl">🏛️</div>
+                                                        <div className="w-12 h-12 bg-primary-50 text-primary-700 rounded flex items-center justify-center text-xs font-black">UNIV</div>
                                                     )}
                                                     <div>
                                                         <h4 className="font-bold text-gray-900">{app.program}</h4>
@@ -131,7 +131,7 @@ export default function Dashboard({ stats, recentApplications, messages, univers
                                             {uni.logo ? (
                                                 <img src={uni.logo} alt={uni.name} className="w-10 h-10 object-contain rounded border" />
                                             ) : (
-                                                <div className="w-10 h-10 bg-gray-100 rounded flex items-center justify-center text-lg">🎓</div>
+                                                <div className="w-10 h-10 bg-primary-50 text-primary-700 rounded flex items-center justify-center text-[10px] font-black">UNIV</div>
                                             )}
                                             <div className="flex-1 min-w-0">
                                                 <h4 className="text-sm font-bold text-gray-900 truncate">{uni.name}</h4>
@@ -183,15 +183,15 @@ export default function Dashboard({ stats, recentApplications, messages, univers
                                             <h3 className="font-bold text-sm mb-2 text-gray-800">Attached Documents</h3>
                                             <ul className="space-y-2">
                                                 <li className="flex items-center justify-between bg-white border p-2 rounded text-sm">
-                                                    <span className="flex items-center gap-2">🛂 Passport</span>
+                                                   <span className="flex items-center gap-2">Passport</span>
                                                     {(previewApp.data.passport_path || previewApp.data.passport_file_path) ? <a href={previewApp.data.passport_path || previewApp.data.passport_file_path} target="_blank" className="text-primary-600 hover:underline">View</a> : <span className="text-gray-400">Missing</span>}
                                                 </li>
                                                 <li className="flex items-center justify-between bg-white border p-2 rounded text-sm">
-                                                    <span className="flex items-center gap-2">📜 Transcripts</span>
+                                                   <span className="flex items-center gap-2">Transcripts</span>
                                                     {(previewApp.data.transcript_path || previewApp.data.transcript_file_path) ? <a href={previewApp.data.transcript_path || previewApp.data.transcript_file_path} target="_blank" className="text-primary-600 hover:underline">View</a> : <span className="text-gray-400">Missing</span>}
                                                 </li>
                                                 <li className="flex items-center justify-between bg-white border p-2 rounded text-sm">
-                                                    <span className="flex items-center gap-2">🗣️ English Test</span>
+                                                   <span className="flex items-center gap-2">English Test</span>
                                                     {(previewApp.data.english_test_path || previewApp.data.english_test_file_path) ? <a href={previewApp.data.english_test_path || previewApp.data.english_test_file_path} target="_blank" className="text-primary-600 hover:underline">View</a> : <span className="text-gray-400">Missing</span>}
                                                 </li>
                                             </ul>

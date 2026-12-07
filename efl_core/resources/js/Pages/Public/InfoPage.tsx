@@ -122,8 +122,8 @@ export default function InfoPage({
                                     key={idx}
                                     className="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm hover:shadow-md hover:border-primary-300 transition space-y-3"
                                 >
-                                    <div className="w-12 h-12 rounded-2xl bg-primary-50 border border-primary-100 flex items-center justify-center text-2xl">
-                                        {card.icon}
+                                    <div className="inline-flex items-center px-2.5 py-1 rounded-lg bg-primary-50 border border-primary-100 text-primary-700 font-black text-xs tracking-wider">
+                                        {String(idx + 1).padStart(2, '0')}
                                     </div>
                                     <h3 className="font-display font-bold text-slate-900 text-lg">
                                         {card.title}

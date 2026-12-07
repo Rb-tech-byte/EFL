@@ -32,7 +32,7 @@ export default function AdminOrderShow({ order }: any) {
                                     <div key={item.id} className="p-6 flex justify-between items-center">
                                         <div className="flex items-center gap-4">
                                             <div className="w-12 h-16 bg-gray-50 rounded flex items-center justify-center text-xl shadow-sm border border-gray-100">
-                                                📖
+                                                
                                             </div>
                                             <div>
                                                 <p className="font-bold text-gray-900">{item.book_title}</p>

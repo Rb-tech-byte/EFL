@@ -115,7 +115,7 @@ export default function AdminBooksIndex({ books, authors, categories }: any) {
                                                     {book.cover_image ? (
                                                         <img src={book.cover_image} alt={book.title} className="w-full h-full object-cover" />
                                                     ) : (
-                                                        <div className="w-full h-full flex items-center justify-center text-xs text-gray-400">📖</div>
+                                                        <div className="w-full h-full flex items-center justify-center text-[10px] font-bold text-gray-400">BOOK</div>
                                                     )}
                                                 </div>
                                                 <div className="min-w-0">
@@ -178,7 +178,7 @@ export default function AdminBooksIndex({ books, authors, categories }: any) {
             <Modal show={showModal} onClose={() => setShowModal(false)} maxWidth="2xl">
                 <form onSubmit={submit} className="p-8">
                     <h3 className="text-2xl font-bold text-gray-900 mb-8 border-b pb-4">
-                        {editingBook ? '✏️ Edit Book' : '📚 Add New Book'}
+                        {editingBook ?'Edit Book' :'Add New Book'}
                     </h3>
 
                     <div className="space-y-6">

@@ -93,7 +93,7 @@ export default function ScholarshipsIndex({ scholarships, destinations, filters 
                                         {scholarship.university?.logo ? (
                                             <img src={scholarship.university.logo} alt={scholarship.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
                                         ) : (
-                                            <div className="absolute inset-0 flex items-center justify-center text-white/50 text-6xl font-bold">🎓</div>
+                                            <div className="absolute inset-0 flex items-center justify-center text-white/80 text-sm font-black uppercase tracking-widest">Scholarship</div>
                                         )}
                                     </div>
 
@@ -107,16 +107,16 @@ export default function ScholarshipsIndex({ scholarships, destinations, filters 
 
                                         <div className="space-y-2 mb-6 mt-auto">
                                             <div className="flex items-center text-sm text-gray-600">
-                                                <span className="w-5 text-center mr-2">🌍</span>
+                                                <span className="w-1.5 h-1.5 rounded-full bg-primary-600 mr-2.5 flex-shrink-0"></span>
                                                 {scholarship.university?.country || 'International'}
                                             </div>
                                             <div className="flex items-center text-sm text-gray-600">
-                                                <span className="w-5 text-center mr-2">🎓</span>
+                                                <span className="w-1.5 h-1.5 rounded-full bg-primary-600 mr-2.5 flex-shrink-0"></span>
                                                 {scholarship.study_level || 'All Levels'}
                                             </div>
                                             <div className="flex items-center text-sm text-gray-600">
-                                                <span className="w-5 text-center mr-2">💵</span>
-                                                Funding Type : {scholarship.funding_type || 'Full Funded'}
+                                                <span className="w-1.5 h-1.5 rounded-full bg-secondary-500 mr-2.5 flex-shrink-0"></span>
+                                                Funding Type: {scholarship.funding_type || 'Full Funded'}
                                             </div>
                                         </div>
 
@@ -129,7 +129,6 @@ export default function ScholarshipsIndex({ scholarships, destinations, filters 
                             ))
                         ) : (
                             <div className="col-span-full text-center py-20">
-                                <div className="text-6xl mb-4">🔍</div>
                                 <h3 className="text-2xl font-bold text-gray-900">No scholarships found</h3>
                                 <p className="text-gray-500 mt-2">Try adjusting your search criteria</p>
                             </div>

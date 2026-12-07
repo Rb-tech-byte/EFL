@@ -203,13 +203,13 @@ export default function Universities({ universities }: { universities: Universit
     };
 
     const tabs = [
-        { id: 'basic', label: '📋 Basic Info', description: 'Name, country, and general details' },
-        { id: 'about', label: '📖 About', description: 'About section content' },
-        { id: 'academics', label: '🎓 Academics', description: 'Academic programs and offerings' },
-        { id: 'admissions', label: '✅ Admissions', description: 'Admission requirements and process' },
-        { id: 'costs', label: '💰 Costs', description: 'Tuition and financial information' },
-        { id: 'campus', label: '🏫 Campus Life', description: 'Student life and facilities' },
-        { id: 'media', label: '🖼️ Media', description: 'Images and videos' },
+        { id:'basic', label:'Basic Info', description:'Name, country, and general details' },
+        { id:'about', label:'About', description:'About section content' },
+        { id:'academics', label:'Academics', description:'Academic programs and offerings' },
+        { id:'admissions', label:'Admissions', description:'Admission requirements and process' },
+        { id:'costs', label:'Costs', description:'Tuition and financial information' },
+        { id:'campus', label:'Campus Life', description:'Student life and facilities' },
+        { id:'media', label:'Media', description:'Images and videos' },
     ];
 
     return (
@@ -296,7 +296,7 @@ export default function Universities({ universities }: { universities: Universit
                                 <div className="bg-indigo-600 px-6 py-6">
                                     <div className="flex items-center justify-between">
                                         <h2 className="text-2xl font-bold text-white">
-                                            {editingUni ? '✏️ Edit University' : '➕ Add New University'}
+                                            {editingUni ?'Edit University' :'Add New University'}
                                         </h2>
                                         <button
                                             type="button"
@@ -344,7 +344,7 @@ export default function Universities({ universities }: { universities: Universit
                                         {/* Tab Description */}
                                         <div className="mb-6 rounded-lg bg-blue-50 border border-blue-200 p-4">
                                             <p className="text-sm text-blue-800">
-                                                <span className="font-semibold">📌 </span>
+                                                
                                                 {tabs.find(t => t.id === activeTab)?.description}
                                             </p>
                                         </div>
@@ -695,7 +695,7 @@ export default function Universities({ universities }: { universities: Universit
                                                 </SecondaryButton>
                                             ) : null}
                                             <PrimaryButton disabled={processing}>
-                                                {processing ? 'Saving...' : (editingUni ? '💾 Update University' : '✨ Create University')}
+                                                {processing ?'Saving...' : (editingUni ?'Update University' :'Create University')}
                                             </PrimaryButton>
                                         </div>
                                     </div>

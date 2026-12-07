@@ -132,7 +132,7 @@ class ApplicationController extends Controller
             // 1. Notify the Student
             \App\Models\SystemNotification::notifyUser(
                 $application->user_id,
-                'Application Submitted 🎓',
+               'Application Submitted',
                 'Your admission application #' . $application->id . ' has been submitted and is under verification.',
                 'application',
                 route('dashboard')
@@ -140,7 +140,7 @@ class ApplicationController extends Controller
 
             // 2. Notify Staff and Admin
             \App\Models\SystemNotification::notifyStaffAndAdmins(
-                'New Application Dossier 📑',
+               'New Application Dossier',
                 'Student ' . (Auth::user()?->name ?? 'Applicant') . ' submitted application #' . $application->id . ' for admissions review.',
                 'application',
                 route('admin.applications.show', $application->id),

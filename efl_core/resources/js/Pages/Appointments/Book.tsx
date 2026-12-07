@@ -75,18 +75,18 @@ export default function BookAppointment({
     });
 
     const topics = [
-        { id: 'University & Program Selection', icon: '🎓', title: 'University & Programs', desc: 'Choose the right university, ranking, and major for your career.' },
-        { id: 'Visa & Immigration Guidance', icon: '🛂', title: 'Visa & Immigration', desc: 'Student visa paperwork, embassy interview prep, and requirements.' },
-        { id: 'Scholarship & Financial Aid', icon: '💰', title: 'Scholarships & Grants', desc: 'Find partial & full tuition fee funding opportunities.' },
-        { id: 'Application & Document Review', icon: '📑', title: 'Application Assistance', desc: 'Personal statement review, transcripts, and deadline tracking.' },
-        { id: 'General Career Counseling', icon: '🧭', title: 'Career & Path Counseling', desc: 'Explore career trajectories, job markets, and post-study work.' },
+        { id: 'University & Program Selection', title: 'University & Programs', desc: 'Choose the right university, ranking, and major for your career.' },
+        { id: 'Visa & Immigration Guidance', title: 'Visa & Immigration', desc: 'Student visa paperwork, embassy interview prep, and requirements.' },
+        { id: 'Scholarship & Financial Aid', title: 'Scholarships & Grants', desc: 'Find partial & full tuition fee funding opportunities.' },
+        { id: 'Application & Document Review', title: 'Application Assistance', desc: 'Personal statement review, transcripts, and deadline tracking.' },
+        { id: 'General Career Counseling', title: 'Career & Path Counseling', desc: 'Explore career trajectories, job markets, and post-study work.' },
     ];
 
     const channels = [
-        { id: 'Zoom', icon: '💻', name: 'Zoom Video Call', tag: 'Recommended' },
-        { id: 'Google Meet', icon: '🎥', name: 'Google Meet', tag: 'Fast & Easy' },
-        { id: 'WhatsApp', icon: '💬', name: 'WhatsApp Call / Chat', tag: 'Mobile' },
-        { id: 'Phone Call', icon: '📞', name: 'Direct Phone Call', tag: 'Voice' },
+        { id: 'Zoom', name: 'Zoom Video Call', tag: 'Recommended' },
+        { id: 'Google Meet', name: 'Google Meet', tag: 'Fast & Easy' },
+        { id: 'WhatsApp', name: 'WhatsApp Call / Chat', tag: 'Mobile' },
+        { id: 'Phone Call', name: 'Direct Phone Call', tag: 'Voice' },
     ];
 
     const timeSlots = [
@@ -128,8 +128,8 @@ export default function BookAppointment({
             <div className="bg-gradient-to-br from-[#002d7a] via-[#003da5] to-indigo-950 text-white pt-36 pb-20 relative overflow-hidden">
                 <div className="absolute inset-0 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px] opacity-10"></div>
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-                    <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-amber-300 text-xs font-bold uppercase tracking-wider mb-6 border border-white/10">
-                        <span>✨</span> 1-on-1 Personalized Education Counseling
+                    <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-secondary-300 text-xs font-bold uppercase tracking-wider mb-6 border border-white/10">
+                        1-on-1 Personalized Education Counseling
                     </div>
                     <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
                         Talk to an Expert <span className="text-amber-400">Education Advisor</span>
@@ -146,9 +146,8 @@ export default function BookAppointment({
                     {/* Flash Success Message */}
                     {flash.success && (
                         <div className="mb-8 p-5 rounded-2xl bg-green-50 border border-green-200 text-green-800 flex items-center gap-4 shadow-sm animate-fade-in">
-                            <span className="text-3xl">🎉</span>
                             <div>
-                                <h4 className="font-bold text-base">Booking Confirmed!</h4>
+                                <h4 className="font-bold text-base">Booking Confirmed</h4>
                                 <p className="text-sm">{flash.success}</p>
                             </div>
                         </div>
@@ -176,8 +175,7 @@ export default function BookAppointment({
                                                     : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50/60'
                                                     }`}
                                             >
-                                                <div className="flex items-center gap-3 mb-2">
-                                                    <span className="text-2xl">{t.icon}</span>
+                                                <div className="flex items-center gap-2 mb-1.5">
                                                     <h4 className="font-bold text-sm text-slate-900">{t.title}</h4>
                                                 </div>
                                                 <p className="text-xs text-slate-500 leading-normal">{t.desc}</p>
@@ -203,9 +201,8 @@ export default function BookAppointment({
                                                     : 'border-slate-200 hover:border-slate-300 text-slate-700'
                                                     }`}
                                             >
-                                                <div className="text-2xl mb-1.5">{ch.icon}</div>
                                                 <div className="text-xs font-bold truncate">{ch.name}</div>
-                                                <span className="text-[10px] text-slate-400 font-medium block mt-0.5">{ch.tag}</span>
+                                                <span className="text-[10px] text-slate-400 font-medium block mt-1">{ch.tag}</span>
                                             </div>
                                         ))}
                                     </div>
@@ -364,13 +361,13 @@ export default function BookAppointment({
                                 {/* Submit Action */}
                                 <div className="border-t border-slate-100 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
                                     <div className="flex items-center gap-2 text-xs text-slate-500">
-                                        <span>🔒</span> Free 30-min consultation • Instant booking confirmation
+                                        Free 30-min consultation • Instant booking confirmation
                                     </div>
                                     <PrimaryButton
                                         disabled={processing}
-                                        className="w-full sm:w-auto px-8 py-3.5 text-sm font-bold bg-[#003da5] hover:bg-indigo-800 rounded-xl shadow-lg shadow-indigo-900/10"
+                                        className="w-full sm:w-auto px-8 py-3.5 text-sm font-bold bg-[#003da5] hover:bg-primary-800 rounded-xl shadow-lg shadow-primary-900/10"
                                     >
-                                        {processing ? 'Booking Consultation...' : '🗓️ Confirm & Book Session'}
+                                        {processing ? 'Booking Consultation...' : 'Confirm & Book Session'}
                                     </PrimaryButton>
                                 </div>
                             </form>
@@ -381,14 +378,9 @@ export default function BookAppointment({
 
                             {/* Why Talk to Us Card */}
                             <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-6">
-                                <div className="flex items-center gap-3 pb-4 border-b border-slate-100">
-                                    <div className="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-2xl">
-                                        💡
-                                    </div>
-                                    <div>
-                                        <h4 className="font-bold text-slate-900 text-base">Expert Education Guidance</h4>
-                                        <p className="text-xs text-slate-500">Certified International Counselors</p>
-                                    </div>
+                                <div className="pb-4 border-b border-slate-100">
+                                    <h4 className="font-bold text-slate-900 text-base">Expert Education Guidance</h4>
+                                    <p className="text-xs text-slate-500 mt-0.5">Certified International Counselors</p>
                                 </div>
 
                                 <ul className="space-y-3.5 text-xs text-slate-600">
@@ -419,7 +411,7 @@ export default function BookAppointment({
                                         rel="noopener noreferrer"
                                         className="inline-flex items-center gap-1.5 font-bold text-indigo-700 hover:text-indigo-900"
                                     >
-                                        <span>💬 Chat on WhatsApp ↗</span>
+                                        <span>Chat on WhatsApp ↗</span>
                                     </a>
                                 </div>
                             </div>
@@ -448,8 +440,9 @@ export default function BookAppointment({
                                                 </div>
 
                                                 <div className="text-slate-500 flex items-center gap-3">
-                                                    <span>📅 {app.date}</span>
-                                                    <span>⏰ {app.time}</span>
+                                                    <span>{app.date}</span>
+                                                    <span>•</span>
+                                                    <span>{app.time}</span>
                                                 </div>
 
                                                 {app.meeting_link ? (

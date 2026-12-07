@@ -101,46 +101,34 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                                     <div className="absolute top-[85%] left-0 w-72 bg-[#0b1633] rounded-2xl shadow-[0_25px_70px_rgba(6,14,36,0.9)] border border-white/15 border-t-2 border-t-secondary-400 p-3 z-50 animate-fade-in space-y-1">
                                         <Link
                                             href="/universities"
-                                            className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-[#142758] text-slate-100 hover:text-white transition-all text-xs font-bold"
+                                            className="flex flex-col p-3 rounded-xl hover:bg-[#142758] text-slate-100 hover:text-white transition-all text-xs font-bold"
                                         >
-                                            <span className="text-lg">🏛️</span>
-                                            <div>
-                                                <div className="text-white">Universities</div>
-                                                <div className="text-[11px] text-slate-300 font-normal">Global Partner Institutions</div>
-                                            </div>
+                                            <div className="text-white">Universities</div>
+                                            <div className="text-[11px] text-slate-300 font-normal mt-0.5">Global Partner Institutions</div>
                                         </Link>
 
                                         <Link
                                             href="/programs"
-                                            className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-[#142758] text-slate-100 hover:text-white transition-all text-xs font-bold"
+                                            className="flex flex-col p-3 rounded-xl hover:bg-[#142758] text-slate-100 hover:text-white transition-all text-xs font-bold"
                                         >
-                                            <span className="text-lg">🎓</span>
-                                            <div>
-                                                <div className="text-white">Degree Programs</div>
-                                                <div className="text-[11px] text-slate-300 font-normal">Bachelor, Masters & PhDs</div>
-                                            </div>
+                                            <div className="text-white">Degree Programs</div>
+                                            <div className="text-[11px] text-slate-300 font-normal mt-0.5">Bachelor, Masters &amp; PhDs</div>
                                         </Link>
 
                                         <Link
                                             href="/scholarships"
-                                            className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-[#142758] text-slate-100 hover:text-white transition-all text-xs font-bold"
+                                            className="flex flex-col p-3 rounded-xl hover:bg-[#142758] text-slate-100 hover:text-white transition-all text-xs font-bold"
                                         >
-                                            <span className="text-lg">💰</span>
-                                            <div>
-                                                <div className="text-white">Scholarships</div>
-                                                <div className="text-[11px] text-slate-300 font-normal">Tuition Grants & Funding</div>
-                                            </div>
+                                            <div className="text-white">Scholarships</div>
+                                            <div className="text-[11px] text-slate-300 font-normal mt-0.5">Tuition Grants &amp; Funding</div>
                                         </Link>
 
                                         <Link
                                             href="/short-courses"
-                                            className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-[#142758] text-slate-100 hover:text-white transition-all text-xs font-bold"
+                                            className="flex flex-col p-3 rounded-xl hover:bg-[#142758] text-slate-100 hover:text-white transition-all text-xs font-bold"
                                         >
-                                            <span className="text-lg">📜</span>
-                                            <div>
-                                                <div className="text-white">Short Courses</div>
-                                                <div className="text-[11px] text-slate-300 font-normal">Fast Certifications</div>
-                                            </div>
+                                            <div className="text-white">Short Courses</div>
+                                            <div className="text-[11px] text-slate-300 font-normal mt-0.5">Fast Certifications</div>
                                         </Link>
                                     </div>
                                 )}
@@ -248,9 +236,8 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                             {/* Ask an Advisor Highlight Button */}
                             <Link
                                 href="/appointments"
-                                className="px-3.5 py-1.5 text-xs font-bold text-amber-400 hover:text-amber-300 bg-amber-400/10 hover:bg-amber-400/20 border border-amber-400/30 rounded-xl transition-all flex items-center gap-1.5 shadow-xs"
+                                className="px-3.5 py-1.5 text-xs font-bold text-secondary-400 hover:text-secondary-300 bg-secondary-400/10 hover:bg-secondary-400/20 border border-secondary-400/30 rounded-xl transition-all flex items-center gap-1.5 shadow-xs"
                             >
-                                <span>💬</span>
                                 <span>Ask Advisor</span>
                             </Link>
                         </div>
@@ -347,58 +334,58 @@ export default function PublicLayout({ children }: PropsWithChildren) {
 
                     <div className="space-y-5 text-xs font-bold flex-1">
                         <div>
-                            <div className="text-[10px] uppercase text-secondary-400 tracking-widest font-black px-2 mb-2">Academics & Admissions</div>
+                            <div className="text-[10px] uppercase text-secondary-400 tracking-widest font-black px-2 mb-2">Academics &amp; Admissions</div>
                             <div className="space-y-1">
-                                <Link href="/universities" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
-                                    <span className="text-base">🏛️</span> Partner Universities
+                                <Link href="/universities" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
+                                    Partner Universities
                                 </Link>
-                                <Link href="/programs" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
-                                    <span className="text-base">🎓</span> Degree Programs
+                                <Link href="/programs" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
+                                    Degree Programs
                                 </Link>
-                                <Link href="/scholarships" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
-                                    <span className="text-base">💰</span> Scholarships & Grants
+                                <Link href="/scholarships" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
+                                    Scholarships &amp; Grants
                                 </Link>
-                                <Link href="/short-courses" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
-                                    <span className="text-base">📜</span> Short Courses
+                                <Link href="/short-courses" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
+                                    Short Courses
                                 </Link>
                             </div>
                         </div>
 
                         <div className="pt-2 border-t border-white/10">
-                            <div className="text-[10px] uppercase text-secondary-400 tracking-widest font-black px-2 mb-2">Resources & Living</div>
+                            <div className="text-[10px] uppercase text-secondary-400 tracking-widest font-black px-2 mb-2">Resources &amp; Living</div>
                             <div className="space-y-1">
-                                <Link href="/blog" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
-                                    <span className="text-base">📰</span> Student Stories
+                                <Link href="/blog" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
+                                    Student Stories
                                 </Link>
-                                <Link href="/success-center" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
-                                    <span className="text-base">🌟</span> Ambassadors & Success
+                                <Link href="/success-center" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
+                                    Ambassadors &amp; Success
                                 </Link>
-                                <Link href="/universities" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
-                                    <span className="text-base">🎓</span> Alumni Network
+                                <Link href="/universities" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
+                                    Alumni Network
                                 </Link>
-                                <Link href="/success-center" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
-                                    <span className="text-base">🏠</span> Accommodations
+                                <Link href="/housing" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
+                                    Accommodations
                                 </Link>
-                                <Link href="/scholarships" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
-                                    <span className="text-base">💰</span> Cost of Living
+                                <Link href="/cost-of-living" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
+                                    Cost of Living
                                 </Link>
-                                <Link href="/faq" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
-                                    <span className="text-base">🛡️</span> Safety & Wellness
+                                <Link href="/safety" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
+                                    Safety &amp; Wellness
                                 </Link>
                             </div>
                         </div>
 
                         <div className="pt-2 border-t border-white/10">
-                            <div className="text-[10px] uppercase text-amber-400 tracking-widest font-black px-2 mb-2">Store & Advisory</div>
+                            <div className="text-[10px] uppercase text-secondary-400 tracking-widest font-black px-2 mb-2">Store &amp; Advisory</div>
                             <div className="space-y-1.5">
-                                <Link href="/shop" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
-                                    <span className="text-base">📚</span> Book Shop
+                                <Link href="/shop" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
+                                    Book Shop
                                 </Link>
-                                <Link href="/appointments" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-amber-400/15 border border-amber-400/30 text-amber-300 hover:bg-amber-400/25 transition font-black">
-                                    <span className="text-base">💬</span> Ask Advisor (Book Now)
+                                <Link href="/appointments" onClick={() => setMobileMenuOpen(false)} className="block px-3.5 py-2.5 rounded-xl bg-secondary-400/15 border border-secondary-400/30 text-secondary-300 hover:bg-secondary-400/25 transition font-black">
+                                    Ask Advisor (Book Now)
                                 </Link>
-                                <Link href="/contact" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
-                                    <span className="text-base">📞</span> Contact Admissions
+                                <Link href="/contact" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
+                                    Contact Admissions
                                 </Link>
                             </div>
                         </div>
@@ -459,47 +446,56 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                                     href="https://wa.me/255747003357"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-green-600 transition-colors text-slate-300 hover:text-white text-base"
+                                    className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-emerald-600 transition-colors text-slate-200 hover:text-white"
                                     title="WhatsApp Support"
+                                    aria-label="WhatsApp Support"
                                 >
-                                    💬
+                                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                                    </svg>
                                 </a>
                                 <Link
                                     href="/appointments"
-                                    className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-indigo-600 transition-colors text-slate-300 hover:text-white text-base"
+                                    className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary-600 transition-colors text-slate-200 hover:text-white"
                                     title="Book Advisor"
+                                    aria-label="Book Advisor"
                                 >
-                                    🗓️
+                                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                    </svg>
                                 </Link>
                                 <Link
                                     href="/contact"
-                                    className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-amber-600 transition-colors text-slate-300 hover:text-white text-base"
+                                    className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary-500 transition-colors text-slate-200 hover:text-navy-950"
                                     title="Contact Admissions"
+                                    aria-label="Contact Admissions"
                                 >
-                                    ✉️
+                                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                    </svg>
                                 </Link>
                             </div>
                         </div>
 
                         <div>
                             <h4 className="font-display font-bold text-lg mb-6 text-white">Platform</h4>
-                            <ul className="space-y-3.5 text-slate-400 text-sm">
-                                <li><Link href="/universities" className="hover:text-primary-400 transition-colors flex items-center gap-2"><span>🏛️</span> Universities</Link></li>
-                                <li><Link href="/programs" className="hover:text-primary-400 transition-colors flex items-center gap-2"><span>🎓</span> Degree Programs</Link></li>
-                                <li><Link href="/scholarships" className="hover:text-primary-400 transition-colors flex items-center gap-2"><span>💰</span> Scholarships & Grants</Link></li>
-                                <li><Link href="/short-courses" className="hover:text-primary-400 transition-colors flex items-center gap-2"><span>📜</span> Short Courses</Link></li>
-                                <li><Link href="/online-degrees" className="hover:text-primary-400 transition-colors flex items-center gap-2"><span>💻</span> Online Degrees</Link></li>
+                            <ul className="space-y-3.5 text-slate-300 text-sm">
+                                <li><Link href="/universities" className="hover:text-secondary-300 transition-colors">Universities</Link></li>
+                                <li><Link href="/programs" className="hover:text-secondary-300 transition-colors">Degree Programs</Link></li>
+                                <li><Link href="/scholarships" className="hover:text-secondary-300 transition-colors">Scholarships &amp; Grants</Link></li>
+                                <li><Link href="/short-courses" className="hover:text-secondary-300 transition-colors">Short Courses</Link></li>
+                                <li><Link href="/online-degrees" className="hover:text-secondary-300 transition-colors">Online Degrees</Link></li>
                             </ul>
                         </div>
 
                         <div>
                             <h4 className="font-display font-bold text-lg mb-6 text-white">Resources</h4>
-                            <ul className="space-y-3.5 text-slate-400 text-sm">
-                                <li><Link href="/appointments" className="hover:text-amber-400 transition-colors flex items-center gap-2 text-amber-300 font-bold"><span>✨</span> Ask an Advisor</Link></li>
-                                <li><Link href="/student-portal" className="hover:text-primary-400 transition-colors flex items-center gap-2"><span>👤</span> Student Portal</Link></li>
-                                <li><Link href="/success-center" className="hover:text-primary-400 transition-colors flex items-center gap-2"><span>🌟</span> Success Center</Link></li>
-                                <li><Link href="/blog" className="hover:text-primary-400 transition-colors flex items-center gap-2"><span>📰</span> Blog & Stories</Link></li>
-                                <li><Link href="/faq" className="hover:text-primary-400 transition-colors flex items-center gap-2"><span>❓</span> Help Center & FAQs</Link></li>
+                            <ul className="space-y-3.5 text-slate-300 text-sm">
+                                <li><Link href="/appointments" className="hover:text-secondary-300 transition-colors text-secondary-400 font-semibold">Ask an Advisor</Link></li>
+                                <li><Link href="/student-portal" className="hover:text-secondary-300 transition-colors">Student Portal</Link></li>
+                                <li><Link href="/success-center" className="hover:text-secondary-300 transition-colors">Success Center</Link></li>
+                                <li><Link href="/blog" className="hover:text-secondary-300 transition-colors">Blog &amp; Stories</Link></li>
+                                <li><Link href="/faq" className="hover:text-secondary-300 transition-colors">Help Center &amp; FAQs</Link></li>
                             </ul>
                         </div>
 

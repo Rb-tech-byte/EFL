@@ -263,7 +263,7 @@ class PublicController extends Controller
 
         // Send System Notification to Admin & Staff
         \App\Models\SystemNotification::notifyStaffAndAdmins(
-            'New Advisor Booking 🗓️',
+           'New Advisor Booking',
             'Applicant ' . $validated['full_name'] . ' booked a ' . $validated['topic'] . ' session for ' . $validated['date'] . ' at ' . $validated['time'] . ' (' . ($validated['communication_channel'] ?? 'Zoom') . ').',
             'appointment',
             route('admin.appointments.index'),
@@ -273,7 +273,7 @@ class PublicController extends Controller
         // Send Confirmation Notification to the Student
         \App\Models\SystemNotification::notifyUser(
             $user->id,
-            'Consultation Scheduled 🗓️',
+           'Consultation Scheduled',
             'Your advising session on ' . $validated['topic'] . ' is booked for ' . $validated['date'] . ' at ' . $validated['time'] . '. We will share meeting access shortly.',
             'appointment',
             route('student.appointments')
@@ -371,17 +371,17 @@ class PublicController extends Controller
             ],
             'highlights' => [
                 [
-                    'icon' => '🎯',
+                   'icon' =>'',
                     'title' => 'Direct & Transparent Admissions',
                     'description' => 'We streamline international university applications with clear eligibility checks, verified documentation, and direct institutional channels.',
                 ],
                 [
-                    'icon' => '🌍',
+                   'icon' =>'',
                     'title' => 'Global Opportunity Without Borders',
                     'description' => 'Students across Africa, Asia, Europe, and the Americas rely on our advisors to unlock accredited programs and merit-based funding.',
                 ],
                 [
-                    'icon' => '🤝',
+                   'icon' =>'',
                     'title' => 'Student-First Counseling',
                     'description' => 'Every recommendation is tailored to academic goals, career trajectory, and family budget—never one-size-fits-all placements.',
                 ],
@@ -423,17 +423,17 @@ class PublicController extends Controller
             'subtitle' => 'Our leadership team brings together international educators, enrollment specialists, and visa compliance advisors dedicated to student success.',
             'highlights' => [
                 [
-                    'icon' => '🎓',
+                   'icon' =>'',
                     'title' => 'Academic Advisory Office',
                     'description' => 'Guides curriculum matching, credit transfer assessments, and degree pathway selection for undergraduate, master’s, and PhD applicants.',
                 ],
                 [
-                    'icon' => '🛂',
+                   'icon' =>'',
                     'title' => 'Visa & Compliance Directorate',
                     'description' => 'Maintains up-to-date embassy requirements, financial proof standards, and pre-interview coaching across major study destinations.',
                 ],
                 [
-                    'icon' => '🌐',
+                   'icon' =>'',
                     'title' => 'University Partnerships Team',
                     'description' => 'Builds direct institutional relationships, secures exclusive tuition scholarships, and oversees fast-track offer turnarounds.',
                 ],
@@ -475,17 +475,17 @@ class PublicController extends Controller
             'subtitle' => 'Help students transform their futures. We are always excited to meet passionate admissions advisors, visa specialists, and regional partnership managers.',
             'highlights' => [
                 [
-                    'icon' => '💬',
+                   'icon' =>'',
                     'title' => 'Admissions Counselors',
                     'description' => 'Guide applicants from initial university shortlisting through offer acceptance and scholarship applications.',
                 ],
                 [
-                    'icon' => '🌟',
+                   'icon' =>'',
                     'title' => 'Student Success Coaches',
                     'description' => 'Support accepted students with pre-departure briefings, housing coordination, and first-semester transition.',
                 ],
                 [
-                    'icon' => '🤝',
+                   'icon' =>'',
                     'title' => 'University Relations Specialists',
                     'description' => 'Expand our global partner network and coordinate joint recruitment fairs, webinars, and institutional events.',
                 ],
@@ -535,17 +535,17 @@ class PublicController extends Controller
             ],
             'highlights' => [
                 [
-                    'icon' => '✅',
+                   'icon' =>'',
                     'title' => 'Pre-Verified Applications',
                     'description' => 'Every student file is checked for passport validity, academic transcripts, and English proficiency before submission.',
                 ],
                 [
-                    'icon' => '📣',
+                   'icon' =>'',
                     'title' => 'Targeted Program Visibility',
                     'description' => 'Showcase your institution, flagship degrees, tuition scholarships, and upcoming webinars directly to high-intent students.',
                 ],
                 [
-                    'icon' => '📊',
+                   'icon' =>'',
                     'title' => 'High Visa & Enrollment Conversion',
                     'description' => 'Our dedicated visa prep and pre-departure orientation help maximize offer-to-enrollment yields each intake.',
                 ],
@@ -577,17 +577,17 @@ class PublicController extends Controller
             'subtitle' => 'Hear firsthand from international students already studying at our partner universities about campus life, academics, housing, and adapting abroad.',
             'highlights' => [
                 [
-                    'icon' => '🗣️',
+                   'icon' =>'',
                     'title' => 'Peer-to-Peer Insights',
                     'description' => 'Get honest advice about courses, professors, student clubs, and settling into a new city from students who made the move.',
                 ],
                 [
-                    'icon' => '🧭',
+                   'icon' =>'',
                     'title' => 'Arrival & Orientation Buddies',
                     'description' => 'New arrivals connect with experienced ambassadors for airport tips, local transport, banking, and campus tours.',
                 ],
                 [
-                    'icon' => '🏆',
+                   'icon' =>'',
                     'title' => 'Become an LSA Ambassador',
                     'description' => 'Current students can represent Liberty Study Abroad on campus, mentor incoming applicants, and earn leadership recognition.',
                 ],
@@ -609,17 +609,17 @@ class PublicController extends Controller
             'subtitle' => 'Our support continues beyond graduation. Join a growing international community of graduates working across engineering, healthcare, business, and technology.',
             'highlights' => [
                 [
-                    'icon' => '💼',
+                   'icon' =>'',
                     'title' => 'Career & Mentorship',
                     'description' => 'Connect with graduates across global hubs for industry advice, portfolio reviews, and post-study work visa experiences.',
                 ],
                 [
-                    'icon' => '🎉',
+                   'icon' =>'',
                     'title' => 'Global Meetups & Webinars',
                     'description' => 'Participate in virtual career panels, regional alumni gatherings, and university networking events throughout the year.',
                 ],
                 [
-                    'icon' => '🚀',
+                   'icon' =>'',
                     'title' => 'Graduate School Pathways',
                     'description' => 'Returning alumni receive priority advising for Master’s, MBA, PhD, and research fellowship applications.',
                 ],
@@ -641,17 +641,17 @@ class PublicController extends Controller
             'subtitle' => 'Securing reliable housing before you board your flight gives you and your family complete peace of mind from day one.',
             'highlights' => [
                 [
-                    'icon' => '🏫',
+                   'icon' =>'',
                     'title' => 'On-Campus University Dorms',
                     'description' => 'Direct assistance reserving official university residence halls with meal plans, high-speed internet, and 24/7 campus security.',
                 ],
                 [
-                    'icon' => '🏢',
+                   'icon' =>'',
                     'title' => 'Verified Student Residences',
                     'description' => 'Private studios and shared apartments vetted for proximity to campus, transparent lease terms, and student-friendly amenities.',
                 ],
                 [
-                    'icon' => '✈️',
+                   'icon' =>'',
                     'title' => 'Airport Pickup & Check-In',
                     'description' => 'Pre-departure checklists and arrival coordination so your move-in is smooth even if you land late at night.',
                 ],
@@ -673,17 +673,17 @@ class PublicController extends Controller
             'subtitle' => 'Plan your study abroad budget with confidence. Understand typical monthly housing, food, transport, and health insurance expenses across top destinations.',
             'highlights' => [
                 [
-                    'icon' => '🏠',
+                   'icon' =>'',
                     'title' => 'Accommodation (40–50%)',
                     'description' => 'On-campus dormitories and shared student apartments generally offer the most predictable monthly utility-inclusive rates.',
                 ],
                 [
-                    'icon' => '🍽️',
+                   'icon' =>'',
                     'title' => 'Food, Transit & Books (30–40%)',
                     'description' => 'Student transit passes, campus cafeterias, and digital textbooks help keep day-to-day living costs highly manageable.',
                 ],
                 [
-                    'icon' => '💰',
+                   'icon' =>'',
                     'title' => 'Scholarships & Part-Time Work',
                     'description' => 'Combine merit tuition grants with permitted student part-time work hours to offset living expenses responsibly.',
                 ],
@@ -705,17 +705,17 @@ class PublicController extends Controller
             'subtitle' => 'Studying in a new country should feel exciting and secure. We prepare students and families with health coverage, emergency contacts, and campus support resources.',
             'highlights' => [
                 [
-                    'icon' => '🛡️',
+                   'icon' =>'',
                     'title' => '24/7 Campus Security & Orientation',
                     'description' => 'Every partner university provides emergency hotlines, safe-walk services, and mandatory international safety briefings.',
                 ],
                 [
-                    'icon' => '🏥',
+                   'icon' =>'',
                     'title' => 'Student Health Insurance',
                     'description' => 'Guidance on mandatory student health plans, campus clinics, and registration with local medical providers upon arrival.',
                 ],
                 [
-                    'icon' => '💚',
+                   'icon' =>'',
                     'title' => 'Mental Health & Cultural Adaptation',
                     'description' => 'Access confidential university counseling, peer support groups, and advisor check-ins throughout your adjustment period.',
                 ],

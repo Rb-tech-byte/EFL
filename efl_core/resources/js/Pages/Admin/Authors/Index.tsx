@@ -162,7 +162,7 @@ export default function AdminAuthorsIndex({ authors, users }: any) {
             <Modal show={showModal} onClose={() => setShowModal(false)} maxWidth="xl">
                 <form onSubmit={submit} className="p-8">
                     <h3 className="text-2xl font-bold text-gray-900 mb-8 border-b pb-4">
-                        {editingAuthor ? '✏️ Edit Author' : '✍️ Register Author'}
+                        {editingAuthor ?'Edit Author' :'Register Author'}
                     </h3>
 
                     <div className="space-y-6">

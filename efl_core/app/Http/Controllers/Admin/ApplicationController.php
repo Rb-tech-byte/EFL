@@ -123,7 +123,7 @@ class ApplicationController extends Controller
         // Notify student of the updated status
         \App\Models\SystemNotification::notifyUser(
             $application->user_id,
-            'Application Status Updated 🔔',
+           'Application Status Updated',
             'Your university admission application #' . $application->id . ' has been updated to ' . strtoupper(str_replace('_', ' ', $request->status)) . '.',
             'application',
             route('dashboard')

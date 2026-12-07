@@ -6,7 +6,7 @@ export default function Requirements() {
         {
             title: 'Undergraduate Degrees (Bachelors)',
             badge: 'BSc / BA / BEng',
-            icon: '🎓',
+            code: '01',
             requirements: [
                 'High School Diploma, A-Levels, IB Diploma, WAEC, KCSE, NECTA, or equivalent high school certification.',
                 'Minimum Grade / GPA equivalent to 2.5–3.0 / 4.0 or Division II / Grade B.',
@@ -18,7 +18,7 @@ export default function Requirements() {
         {
             title: 'Postgraduate Programs (Masters)',
             badge: 'MSc / MBA / MA / MEng',
-            icon: '📚',
+            code: '02',
             requirements: [
                 "Recognized Bachelor's Degree (Honours or equivalent) in a relevant discipline.",
                 'Minimum GPA of 2.75 / 4.0 or Second Class Honours (Upper/Lower Division).',
@@ -30,7 +30,7 @@ export default function Requirements() {
         {
             title: 'Doctoral Degrees (PhDs & Research)',
             badge: 'PhD / DPhil / Doctorate',
-            icon: '🔬',
+            code: '03',
             requirements: [
                 "Master's Degree with Merit or Distinction from an accredited institution.",
                 'Comprehensive Research Proposal (3,000–5,000 words outlining methodology & scope).',
@@ -42,7 +42,7 @@ export default function Requirements() {
         {
             title: 'English Language Proficiency Tests',
             badge: 'IELTS / TOEFL / Duolingo / MOI',
-            icon: '🗣️',
+            code: '04',
             requirements: [
                 'IELTS Academic: Overall 6.0–6.5 (No sub-band below 5.5).',
                 'TOEFL iBT: 80–90 minimum score.',
@@ -77,8 +77,8 @@ export default function Requirements() {
                         <div key={idx} className="bg-white rounded-3xl p-8 shadow-xl border border-slate-100 flex flex-col justify-between hover:shadow-2xl transition-all">
                             <div>
                                 <div className="flex justify-between items-center mb-6">
-                                    <span className="text-3xl p-3 bg-slate-50 rounded-2xl border border-slate-100">
-                                        {cat.icon}
+                                    <span className="text-xs font-black tracking-wider px-3 py-1.5 bg-primary-50 text-primary-700 rounded-xl border border-primary-100">
+                                        {cat.code}
                                     </span>
                                     <span className="px-3.5 py-1 bg-indigo-50 text-indigo-700 font-black text-xs uppercase tracking-wider rounded-full border border-indigo-100">
                                         {cat.badge}

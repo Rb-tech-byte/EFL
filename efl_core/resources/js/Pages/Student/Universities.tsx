@@ -52,14 +52,14 @@ export default function Universities({ universities, filters }: any) {
                                                     {uni.logo ? (
                                                         <img src={uni.logo} alt={uni.name} className="w-full h-full object-contain" />
                                                     ) : (
-                                                        <div className="w-full h-full flex items-center justify-center text-2xl">🎓</div>
+                                                        <div className="w-full h-full flex items-center justify-center bg-primary-50 text-primary-700 text-xs font-black">UNIV</div>
                                                     )}
                                                 </div>
                                             </div>
                                         </div>
                                         <div className="p-4 pt-6">
                                             <h3 className="font-bold text-lg text-gray-900 group-hover:text-primary-600 transition">{uni.name}</h3>
-                                            <p className="text-sm text-gray-600 mb-2">📍 {uni.location}</p>
+                                           <p className="text-sm text-gray-600 mb-2">{uni.location}</p>
                                             <div className="flex justify-between items-center mt-4">
                                                 <span className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full">{uni.programs_count} Programs</span>
                                                 <span className="text-sm font-medium text-primary-600">View Details →</span>

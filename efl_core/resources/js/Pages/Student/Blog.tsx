@@ -25,7 +25,7 @@ export default function StudentBlog({ posts }: { posts: any }) {
                                         />
                                     ) : (
                                         <div className="absolute inset-0 bg-gradient-to-br from-primary-600/10 to-secondary-600/10 flex items-center justify-center text-5xl">
-                                            ✍️
+                                            
                                         </div>
                                     )}
                                 </div>
@@ -56,7 +56,7 @@ export default function StudentBlog({ posts }: { posts: any }) {
                     </div>
                 ) : (
                     <div className="text-center py-16 bg-white rounded-2xl border border-dashed border-gray-200">
-                        <div className="text-5xl mb-4">✍️</div>
+
                         <h3 className="text-lg font-bold text-gray-600">No published articles yet</h3>
                         <p className="text-sm text-gray-500 mt-1">
                             Check back soon for new study abroad guides and student stories.
