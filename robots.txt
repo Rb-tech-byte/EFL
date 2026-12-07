@@ -1,2 +1,11 @@
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /admin/
+Disallow: /staff/
+Disallow: /student/
+Disallow: /author/
+Disallow: /api/
+Disallow: /efl_core/
+Disallow: /profile
+Disallow: /dashboard
+Disallow: /messages
