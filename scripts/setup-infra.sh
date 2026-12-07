@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # ==============================================================================
-# Liberty Study Abroad (LSA) Ã¢â‚¬â€ Complete Infrastructure, Storage, Email & DNS Tool
+# Liberty Study Abroad (LSA) ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Complete Infrastructure, Storage, Email & DNS Tool
 # ==============================================================================
 # Automates production setup and verification for:
 #   1) Cloudflare R2 (S3-compatible) Storage Configuration + Live Read/Write Test
@@ -33,6 +33,20 @@ PROJECT_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 EF_CORE="${PROJECT_ROOT}/efl_core"
 ENV_FILE="${EF_CORE}/.env"
 
+# Preserve caller-provided environment overrides BEFORE loading .deploy.env
+_ENV_DOMAIN="${DOMAIN-}"
+_ENV_SERVER_IP="${SERVER_IP-}"
+_ENV_CF_API_TOKEN="${CF_API_TOKEN-}"
+_ENV_CF_ACCOUNT_ID="${CF_ACCOUNT_ID-}"
+_ENV_CF_ZONE_ID="${CF_ZONE_ID-}"
+_ENV_MAIL_HOST="${MAIL_HOST-}"
+_ENV_MAIL_PORT="${MAIL_PORT-}"
+_ENV_MAIL_ENCRYPTION="${MAIL_ENCRYPTION-}"
+_ENV_MAIL_USERNAME="${MAIL_USERNAME-}"
+_ENV_MAIL_PASSWORD="${MAIL_PASSWORD-}"
+_ENV_MAIL_FROM_ADDRESS="${MAIL_FROM_ADDRESS-}"
+_ENV_TEST_EMAIL="${TEST_EMAIL-}"
+
 # Load server-local .deploy.env if present (gitignored, chmod 600)
 if [ -f "${PROJECT_ROOT}/.deploy.env" ]; then
     set -a
@@ -40,6 +54,20 @@ if [ -f "${PROJECT_ROOT}/.deploy.env" ]; then
     source "${PROJECT_ROOT}/.deploy.env"
     set +a
 fi
+
+# Restore any non-empty caller environment variables so priority is: CLI flags > env vars > .deploy.env > defaults
+[ -n "$_ENV_DOMAIN" ]            && DOMAIN="$_ENV_DOMAIN"
+[ -n "$_ENV_SERVER_IP" ]         && SERVER_IP="$_ENV_SERVER_IP"
+[ -n "$_ENV_CF_API_TOKEN" ]      && CF_API_TOKEN="$_ENV_CF_API_TOKEN"
+[ -n "$_ENV_CF_ACCOUNT_ID" ]     && CF_ACCOUNT_ID="$_ENV_CF_ACCOUNT_ID"
+[ -n "$_ENV_CF_ZONE_ID" ]        && CF_ZONE_ID="$_ENV_CF_ZONE_ID"
+[ -n "$_ENV_MAIL_HOST" ]         && MAIL_HOST="$_ENV_MAIL_HOST"
+[ -n "$_ENV_MAIL_PORT" ]         && MAIL_PORT="$_ENV_MAIL_PORT"
+[ -n "$_ENV_MAIL_ENCRYPTION" ]   && MAIL_ENCRYPTION="$_ENV_MAIL_ENCRYPTION"
+[ -n "$_ENV_MAIL_USERNAME" ]     && MAIL_USERNAME="$_ENV_MAIL_USERNAME"
+[ -n "$_ENV_MAIL_PASSWORD" ]     && MAIL_PASSWORD="$_ENV_MAIL_PASSWORD"
+[ -n "$_ENV_MAIL_FROM_ADDRESS" ] && MAIL_FROM_ADDRESS="$_ENV_MAIL_FROM_ADDRESS"
+[ -n "$_ENV_TEST_EMAIL" ]        && TEST_EMAIL="$_ENV_TEST_EMAIL"
 
 # Defaults (override via .deploy.env, env vars, or CLI flags)
 DOMAIN="${DOMAIN:-libertystudyabroad.com}"
@@ -81,7 +109,7 @@ DRY_RUN="false"
 
 usage() {
     cat << 'USAGE'
-Liberty Study Abroad Ã¢â‚¬â€ Storage, Email Security & Cloudflare DNS Setup
+Liberty Study Abroad ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Storage, Email Security & Cloudflare DNS Setup
 
 Actions:
   --all                     Run --storage, --dns, --email, and --verify
@@ -159,7 +187,7 @@ done
 # Interactive menu when invoked with no action flags
 if [ "$DO_STORAGE" = "false" ] && [ "$DO_DNS" = "false" ] && [ "$DO_EMAIL" = "false" ] && [ "$DO_VERIFY" = "false" ]; then
     if [ -t 0 ]; then
-        echo "Liberty Study Abroad Ã¢â‚¬â€ Infrastructure Setup Menu"
+        echo "Liberty Study Abroad ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Infrastructure Setup Menu"
         echo "  1) Full Setup (Storage R2 + Email DNS + SMTP + Verify)"
         echo "  2) Cloudflare R2 Storage Only"
         echo "  3) Email DNS & Security Sync to Cloudflare Only"
@@ -386,7 +414,7 @@ run_dns_setup() {
         fail "CF_API_TOKEN is required for Cloudflare DNS sync."
     fi
 
-    # Build SPF record (Gmail, Outlook, Yahoo, IBM compliant Ã¢â‚¬â€ max 10 DNS lookups)
+    # Build SPF record (Gmail, Outlook, Yahoo, IBM compliant ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â max 10 DNS lookups)
     SPF_VALUE="v=spf1 +a +mx +ip4:${SERVER_IP}"
     if [ -n "$SPF_INCLUDES" ]; then
         IFS=',' read -ra inc_list <<< "$SPF_INCLUDES"
@@ -474,7 +502,7 @@ EOF
     fi
 
     if [ "$DRY_RUN" = "true" ]; then
-        echo "Dry run enabled Ã¢â‚¬â€ skipping Cloudflare API writes."
+        echo "Dry run enabled ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â skipping Cloudflare API writes."
         return 0
     fi
 
