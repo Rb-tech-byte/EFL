@@ -29,8 +29,18 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $basePath = rtrim($request->getBasePath(), '/');
+        $systemSettings = \App\Models\Setting::where('category', 'system')->pluck('value', 'key');
+
+        foreach (['site_logo', 'site_favicon'] as $assetKey) {
+            if (!empty($systemSettings[$assetKey]) && str_starts_with($systemSettings[$assetKey], '/') && $basePath !== '' && !str_starts_with($systemSettings[$assetKey], $basePath . '/')) {
+                $systemSettings[$assetKey] = $basePath . $systemSettings[$assetKey];
+            }
+        }
+
         return [
             ...parent::share($request),
+            'basePath' => $basePath,
             'auth' => [
                 'user' => $request->user(),
                 'unreadCount' => $request->user() ? \App\Models\Message::where('recipient_id', $request->user()->id)->where('is_read', false)->count() : 0,
@@ -41,7 +51,7 @@ class HandleInertiaRequests extends Middleware
                 ->orderBy('order')
                 ->get(),
             'settings' => [
-                'system' => \App\Models\Setting::where('category', 'system')->pluck('value', 'key'),
+                'system' => $systemSettings,
             ],
         ];
     }

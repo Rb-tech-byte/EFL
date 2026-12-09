@@ -1,4 +1,5 @@
 import { ImgHTMLAttributes } from 'react';
+import { usePage } from '@inertiajs/react';
 
 interface ApplicationLogoProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'src'> {
     variant?: 'mark' | 'full';
@@ -10,7 +11,9 @@ export default function ApplicationLogo({
     alt = 'Liberty Study Abroad Consultancy',
     ...props
 }: ApplicationLogoProps) {
-    const src = variant === 'full' ? '/images/logo.png' : '/images/logo-mark.png';
+    const page = usePage();
+    const basePath = ((page?.props as any)?.basePath as string) || '';
+    const src = `${basePath}${variant === 'full' ? '/images/logo.png' : '/images/logo-mark.png'}`;
 
     return (
         <img

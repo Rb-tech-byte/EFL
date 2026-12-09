@@ -1,1 +1,0 @@
-import{j as t}from"./app-B09pcDTY.js";function g({variant:o="mark",className:n="w-10 h-10 rounded-xl",alt:a="Liberty Study Abroad Consultancy",...r}){const s=o==="full"?"/images/logo.png":"/images/logo-mark.png";return t.jsx("img",{src:s,alt:a,className:`object-contain bg-white shadow-sm ring-1 ring-black/10 ${n}`,...r})}export{g as A};

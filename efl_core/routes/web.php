@@ -8,13 +8,25 @@ use Inertia\Inertia;
 
 use Illuminate\Support\Facades\Storage;
 
-Route::get('/', function () {
-    $universities = \App\Models\University::inRandomOrder()->take(6)->get()->map(function ($uni) {
+Route::get('/', function (\Illuminate\Http\Request $request) {
+    $basePath = rtrim($request->getBasePath(), '/');
+    $prefixAsset = function (?string $path) use ($basePath): ?string {
+        if (!$path || str_starts_with($path, 'http')) {
+            return $path;
+        }
+        $normalized = '/' . ltrim($path, '/');
+        if ($basePath !== '' && !str_starts_with($normalized, $basePath . '/')) {
+            return $basePath . $normalized;
+        }
+        return $normalized;
+    };
+
+    $universities = \App\Models\University::inRandomOrder()->take(6)->get()->map(function ($uni) use ($prefixAsset) {
         if ($uni->logo && !str_starts_with($uni->logo, 'http')) {
             if (str_starts_with($uni->logo, '/storage/') || str_starts_with($uni->logo, 'storage/')) {
-                $uni->logo = asset(ltrim($uni->logo, '/'));
+                $uni->logo = $prefixAsset($uni->logo);
             } else {
-                $uni->logo = asset(Storage::url($uni->logo));
+                $uni->logo = $prefixAsset(Storage::url($uni->logo));
             }
         }
         return $uni;
@@ -72,9 +84,11 @@ Route::get('/', function () {
         'hero' => [
             'title' => $settings['hero_title'] ?? 'Your Future Starts With Quality Education',
             'subtitle' => $settings['hero_subtitle'] ?? 'Discover world-class universities, simplified application processes, and a community dedicated to your academic success.',
-            'background' => $settings['hero_background'] ?? null,
+            'background' => $prefixAsset($settings['hero_background'] ?? null),
             'announcement' => $settings['hero_announcement'] ?? 'Spring 2026 Intake Now Open',
-            'backgrounds' => isset($settings['hero_backgrounds']) ? explode(',', $settings['hero_backgrounds']) : [$settings['hero_background'] ?? null],
+            'backgrounds' => isset($settings['hero_backgrounds'])
+                ? array_map($prefixAsset, array_map('trim', explode(',', $settings['hero_backgrounds'])))
+                : [$prefixAsset($settings['hero_background'] ?? null)],
             'cta_title' => $settings['cta_title'] ?? 'Ready to Shape Your <br /><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-secondary-500">Global Future?</span>',
             'cta_subtitle' => $settings['cta_subtitle'] ?? 'Join thousands of students achieving their dreams with Liberty Study Abroad. Expert guidance is just a click away.',
             'cta_badge' => $settings['cta_badge'] ?? 'Start Your Journey',
@@ -104,6 +118,12 @@ Route::get('/', function () {
 
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PublicController;
+use App\Http\Controllers\SeoController;
+
+// Search Engine & LLM Discovery Endpoints
+Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('seo.sitemap');
+Route::get('/llms.txt', [SeoController::class, 'llmsTxt'])->name('seo.llms');
+Route::get('/llms-full.txt', [SeoController::class, 'llmsFullTxt'])->name('seo.llms-full');
 
 Route::get('/scholarships', [PublicController::class, 'scholarships'])->name('scholarships');
 Route::get('/programs', [\App\Http\Controllers\PublicProgramsController::class, 'index'])->name('programs.index');
