@@ -1,7 +1,8 @@
 import PublicLayout from '@/Layouts/PublicLayout';
 import { Head, Link } from '@inertiajs/react';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { sanitizeHtml } from '@/utils/sanitize';
+import SafeImage from '@/Components/SafeImage';
 
 interface Program {
     id: number;
@@ -31,7 +32,7 @@ interface University {
     name: string;
     slug: string;
     country: string;
-    ranking: number;
+    ranking: string | number | null;
     description: string;
     logo: string;
     hero_image: string;
@@ -48,8 +49,8 @@ interface University {
     stories: Story[];
 }
 
-// Convert any YouTube, Vimeo, MP4, or embed URL into a safe, playable embed URL
-function parseVideoUrl(url: string | null | undefined): { isEmbed: boolean; embedUrl: string; isDirectVideo: boolean } | null {
+// Convert any YouTube, Vimeo, MP4, or embed URL into a safe, natively playable iframe/video embed URL
+function parseVideoUrl(url: string | null | undefined): { isEmbed: boolean; embedUrl: string; isDirectVideo: boolean; posterUrl?: string } | null {
     if (!url) return null;
     const trimmed = url.trim();
     if (!trimmed) return null;
@@ -59,8 +60,9 @@ function parseVideoUrl(url: string | null | undefined): { isEmbed: boolean; embe
     if (ytMatch && ytMatch[1]) {
         return {
             isEmbed: true,
-            embedUrl: `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0&modestbranding=1`,
+            embedUrl: `https://www.youtube.com/embed/${ytMatch[1]}?rel=0&modestbranding=1`,
             isDirectVideo: false,
+            posterUrl: `https://img.youtube.com/vi/${ytMatch[1]}/hqdefault.jpg`,
         };
     }
 
@@ -69,7 +71,7 @@ function parseVideoUrl(url: string | null | undefined): { isEmbed: boolean; embe
     if (vimeoMatch && vimeoMatch[3]) {
         return {
             isEmbed: true,
-            embedUrl: `https://player.vimeo.com/video/${vimeoMatch[3]}?autoplay=1`,
+            embedUrl: `https://player.vimeo.com/video/${vimeoMatch[3]}?title=0&byline=0&portrait=0`,
             isDirectVideo: false,
         };
     }
@@ -92,29 +94,19 @@ function parseVideoUrl(url: string | null | undefined): { isEmbed: boolean; embe
         };
     }
 
-    return {
-        isEmbed: true,
-        embedUrl: trimmed,
-        isDirectVideo: false,
-    };
+    return null;
 }
 
 export default function UniversityShow({ university, programs, relatedUniversities }: { university: University; programs: any; relatedUniversities: University[] }) {
     const [activeTab, setActiveTab] = useState('about');
     const [selectedLevel, setSelectedLevel] = useState('Undergraduate');
     const [selectedIntake, setSelectedIntake] = useState('Spring 2026');
-    const [videoModalOpen, setVideoModalOpen] = useState(false);
 
-    const videoInfo = parseVideoUrl(university.video_url);
-
-    // Close video modal on Escape key
-    useEffect(() => {
-        const handleKeyDown = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') setVideoModalOpen(false);
-        };
-        window.addEventListener('keydown', handleKeyDown);
-        return () => window.removeEventListener('keydown', handleKeyDown);
-    }, []);
+    const videoInfo = parseVideoUrl(university.video_url) || parseVideoUrl(university.hero_image);
+    const isHeroImageActuallyVideo = Boolean(parseVideoUrl(university.hero_image));
+    const safeHeroImage = !isHeroImageActuallyVideo && university.hero_image
+        ? university.hero_image
+        : (videoInfo?.posterUrl || 'https://images.unsplash.com/photo-1562774053-701939374585?w=800');
 
     const tabs = [
         { id: 'about', label: 'About' },
@@ -194,14 +186,10 @@ export default function UniversityShow({ university, programs, relatedUniversiti
                             <div className="flex flex-wrap gap-4 mb-6">
                                 <div className="flex items-center gap-3 bg-primary-50 border border-primary-100 px-4 py-2.5 rounded-xl">
                                     <div>
-                                        <div className="text-[11px] uppercase tracking-wider font-bold text-primary-700">Top Public Schools</div>
-                                        <div className="font-black text-slate-900 text-lg">#{university.ranking || 'N/A'}</div>
-                                    </div>
-                                </div>
-                                <div className="flex items-center gap-3 bg-slate-50 border border-slate-200 px-4 py-2.5 rounded-xl">
-                                    <div>
-                                        <div className="text-[11px] uppercase tracking-wider font-bold text-slate-600">National Ranking</div>
-                                        <div className="font-black text-slate-900 text-lg">#{university.ranking || 'N/A'}</div>
+                                        <div className="text-[11px] uppercase tracking-wider font-bold text-primary-700">Ranking</div>
+                                        <div className="font-black text-slate-900 text-lg">
+                                            {university.ranking ? (/^\d+$/.test(String(university.ranking).trim()) ? `#${university.ranking}` : university.ranking) : 'N/A'}
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -223,54 +211,66 @@ export default function UniversityShow({ university, programs, relatedUniversiti
                             </div>
                         </div>
 
-                        {/* Right Column - Video Thumbnail / Play Trigger */}
+                        {/* Right Column - Native Inline Video Player Card or Campus Image */}
                         <div>
-                            <div className="relative rounded-2xl overflow-hidden shadow-2xl group cursor-pointer" onClick={() => videoInfo && setVideoModalOpen(true)}>
-                                <img
-                                    src={university.hero_image || 'https://images.unsplash.com/photo-1562774053-701939374585?w=800'}
-                                    alt={university.name}
-                                    className="w-full h-96 object-cover group-hover:scale-105 transition-transform duration-500"
-                                />
-                                
-                                {videoInfo ? (
-                                    <div className="absolute inset-0 bg-black/40 flex flex-col items-center justify-center group-hover:bg-black/50 transition-all">
-                                        <div className="relative flex items-center justify-center mb-3">
-                                            <span className="absolute w-24 h-24 rounded-full bg-white/20 animate-ping"></span>
-                                            <button
-                                                type="button"
-                                                onClick={(e) => {
-                                                    e.stopPropagation();
-                                                    setVideoModalOpen(true);
-                                                }}
-                                                className="w-20 h-20 rounded-full bg-white text-primary-600 flex items-center justify-center shadow-2xl hover:scale-110 hover:bg-blue-600 hover:text-white transition-all duration-300"
-                                            >
-                                                <svg className="w-8 h-8 ml-1 fill-current" viewBox="0 0 24 24">
-                                                    <path d="M8 5v14l11-7z" />
-                                                </svg>
-                                            </button>
-                                        </div>
-                                        <span className="bg-black/70 backdrop-blur-sm text-white text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider shadow-lg flex items-center gap-2">
-                                            Watch Campus Tour
-                                        </span>
+                            {videoInfo ? (
+                                <div className="rounded-2xl overflow-hidden shadow-2xl border border-gray-200 bg-gray-950">
+                                    <div className="aspect-video w-full bg-black">
+                                        {videoInfo.isDirectVideo ? (
+                                            <video
+                                                src={videoInfo.embedUrl}
+                                                poster={safeHeroImage}
+                                                controls
+                                                playsInline
+                                                preload="metadata"
+                                                className="w-full h-full object-cover"
+                                            />
+                                        ) : (
+                                            <iframe
+                                                src={videoInfo.embedUrl}
+                                                title={`${university.name} Campus Tour`}
+                                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                                referrerPolicy="strict-origin-when-cross-origin"
+                                                allowFullScreen
+                                                loading="lazy"
+                                                className="w-full h-full border-0"
+                                            />
+                                        )}
                                     </div>
-                                ) : (
-                                    <div className="absolute bottom-4 left-4 bg-black/60 backdrop-blur-sm px-4 py-2 rounded-lg text-white text-xs font-semibold">
+                                    <div className="px-4 py-3 bg-[#072614] text-white flex items-center justify-between gap-3">
+                                        <div className="flex items-center gap-2 min-w-0">
+                                            <span className="w-2 h-2 rounded-full bg-secondary-400 flex-shrink-0"></span>
+                                            <span className="text-xs font-bold truncate">{university.name} — Campus Tour</span>
+                                        </div>
+                                        <span className="text-[11px] text-primary-200 font-semibold flex-shrink-0">{university.country}</span>
+                                    </div>
+                                </div>
+                            ) : (
+                                <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-gray-200">
+                                    <SafeImage
+                                        src={isHeroImageActuallyVideo ? null : university.hero_image}
+                                        alt={university.name}
+                                        label={university.name}
+                                        variant="university-hero"
+                                        className="w-full h-96 object-cover"
+                                    />
+                                    <div className="absolute bottom-4 left-4 bg-black/65 backdrop-blur-sm px-4 py-2 rounded-lg text-white text-xs font-semibold">
                                         {university.name} Campus
                                     </div>
-                                )}
-                            </div>
+                                </div>
+                            )}
 
                             {/* Action Buttons */}
                             <div className="grid grid-cols-2 gap-4 mt-6">
                                 <Link
-                                    href="/apply"
-                                    className="bg-[#005020] text-white text-center py-4 px-6 rounded-lg font-semibold hover:bg-blue-900 transition-colors shadow-sm"
+                                    href="/register"
+                                    className="bg-[#006828] text-white text-center py-4 px-6 rounded-lg font-semibold hover:bg-[#005020] transition-colors shadow-sm"
                                 >
                                     Apply Now
                                 </Link>
                                 <Link
                                     href={`/appointments?university=${encodeURIComponent(university.name)}`}
-                                    className="bg-white text-[#005020] text-center py-4 px-6 rounded-lg font-semibold border-2 border-[#005020] hover:bg-gray-50 transition-colors shadow-sm"
+                                    className="bg-white text-[#005020] text-center py-4 px-6 rounded-lg font-semibold border-2 border-[#006828] hover:bg-primary-50 transition-colors shadow-sm"
                                 >
                                     Ask an Advisor
                                 </Link>
@@ -368,30 +368,27 @@ export default function UniversityShow({ university, programs, relatedUniversiti
                                     <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(university.campus_life_content || '<p>Explore vibrant campus life, diverse student societies, state-of-the-art sports facilities, and international student communities.</p>') }} />
                                 </div>
 
-                                {/* Embedded Video Player inside Campus Life Tab */}
+                                {/* Embedded Native Video Player inside Campus Life Tab */}
                                 {videoInfo && (
-                                    <div className="mt-8 border border-gray-200 rounded-2xl overflow-hidden shadow-lg bg-gray-900">
-                                        <div className="p-4 bg-gray-800 text-white flex justify-between items-center">
+                                    <div className="mt-8 border border-gray-200 rounded-2xl overflow-hidden shadow-lg bg-gray-950">
+                                        <div className="px-5 py-3.5 bg-[#072614] text-white flex justify-between items-center">
                                             <div className="flex items-center gap-2 font-bold text-sm">
+                                                <span className="w-2 h-2 rounded-full bg-secondary-400"></span>
                                                 Campus Tour Video
                                             </div>
-                                            <button
-                                                type="button"
-                                                onClick={() => setVideoModalOpen(true)}
-                                                className="text-xs bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-md font-semibold transition"
-                                            >
-                                                Fullscreen Mode ↗
-                                            </button>
+                                            <span className="text-xs text-primary-200 font-medium">{university.name}</span>
                                         </div>
-                                        <div className="aspect-video w-full">
+                                        <div className="aspect-video w-full bg-black">
                                             {videoInfo.isDirectVideo ? (
-                                                <video src={videoInfo.embedUrl} controls className="w-full h-full" />
+                                                <video src={videoInfo.embedUrl} poster={safeHeroImage} controls playsInline preload="metadata" className="w-full h-full object-cover" />
                                             ) : (
                                                 <iframe
-                                                    src={videoInfo.embedUrl.replace('autoplay=1', 'autoplay=0')}
+                                                    src={videoInfo.embedUrl}
                                                     title={`${university.name} Campus Tour`}
-                                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                                    referrerPolicy="strict-origin-when-cross-origin"
                                                     allowFullScreen
+                                                    loading="lazy"
                                                     className="w-full h-full border-0"
                                                 />
                                             )}
@@ -405,9 +402,11 @@ export default function UniversityShow({ university, programs, relatedUniversiti
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                         {university.stories && university.stories.length > 0 ? university.stories.map((story: Story) => (
                                             <div key={story.id} className="flex flex-col md:flex-row gap-4 bg-gray-50 p-4 rounded-xl">
-                                                <img
+                                                <SafeImage
                                                     src={story.image}
                                                     alt={story.title}
+                                                    label={story.title}
+                                                    variant="story"
                                                     className="w-full md:w-48 h-32 rounded-lg object-cover flex-shrink-0"
                                                 />
                                                 <div className="flex-grow">
@@ -455,13 +454,14 @@ export default function UniversityShow({ university, programs, relatedUniversiti
                                     className="bg-white rounded-xl p-6 shadow-sm hover:shadow-xl transition-all border border-gray-100 group"
                                 >
                                     <div className="flex items-center gap-4 mb-4">
-                                        {uni.logo ? (
-                                            <img src={uni.logo} alt={uni.name} className="w-16 h-16 object-contain" />
-                                        ) : (
-                                            <div className="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center text-2xl font-bold text-primary-600">
-                                                {uni.name.charAt(0)}
-                                            </div>
-                                        )}
+                                        <SafeImage
+                                            src={uni.logo}
+                                            alt={uni.name}
+                                            label={uni.name}
+                                            variant="university-logo"
+                                            className="w-16 h-16 object-contain rounded-lg flex-shrink-0"
+                                            fallbackClassName="w-16 h-16 rounded-lg flex-shrink-0"
+                                        />
                                         <div>
                                             <h3 className="font-bold text-gray-900 group-hover:text-primary-600 transition-colors">
                                                 {uni.name}
@@ -472,7 +472,9 @@ export default function UniversityShow({ university, programs, relatedUniversiti
                                     <div className="space-y-2 text-sm text-gray-600 mb-4">
                                         <div className="flex justify-between">
                                             <span>Ranking:</span>
-                                            <span className="font-semibold">#{uni.ranking || 'N/A'}</span>
+                                            <span className="font-semibold">
+                                                {uni.ranking ? (/^\d+$/.test(String(uni.ranking).trim()) ? `#${uni.ranking}` : uni.ranking) : 'N/A'}
+                                            </span>
                                         </div>
                                         <div className="flex justify-between">
                                             <span>Location:</span>
@@ -488,60 +490,6 @@ export default function UniversityShow({ university, programs, relatedUniversiti
                     </section>
                 </div>
             </div>
-
-            {/* Video Player Modal */}
-            {videoModalOpen && videoInfo && (
-                <div
-                    className="fixed inset-0 z-[150] flex items-center justify-center bg-black/85 backdrop-blur-md p-4 sm:p-6 animate-fade-in"
-                    onClick={() => setVideoModalOpen(false)}
-                >
-                    <div
-                        className="relative w-full max-w-5xl bg-gray-950 rounded-2xl overflow-hidden shadow-2xl border border-gray-800 flex flex-col"
-                        onClick={(e) => e.stopPropagation()}
-                    >
-                        {/* Header */}
-                        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-800 bg-gray-900">
-                            <div className="flex items-center gap-3">
-                                <span className="w-8 h-8 rounded-full bg-red-600/20 text-red-500 flex items-center justify-center font-bold text-sm">
-                                    ▶
-                                </span>
-                                <div>
-                                    <h3 className="text-sm font-bold text-white">
-                                        Campus Tour: {university.name}
-                                    </h3>
-                                    <p className="text-xs text-gray-400">Official Video Presentation</p>
-                                </div>
-                            </div>
-                            <button
-                                onClick={() => setVideoModalOpen(false)}
-                                className="w-9 h-9 rounded-full bg-gray-800 hover:bg-gray-700 text-gray-300 hover:text-white flex items-center justify-center font-bold transition text-sm cursor-pointer"
-                            >
-                                ✕
-                            </button>
-                        </div>
-
-                        {/* Video Container */}
-                        <div className="aspect-video w-full bg-black">
-                            {videoInfo.isDirectVideo ? (
-                                <video
-                                    src={videoInfo.embedUrl}
-                                    controls
-                                    autoPlay
-                                    className="w-full h-full object-contain"
-                                />
-                            ) : (
-                                <iframe
-                                    src={videoInfo.embedUrl}
-                                    title={`${university.name} Campus Tour`}
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                    allowFullScreen
-                                    className="w-full h-full border-0"
-                                />
-                            )}
-                        </div>
-                    </div>
-                </div>
-            )}
         </PublicLayout>
     );
 }

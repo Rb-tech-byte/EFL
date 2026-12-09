@@ -6,7 +6,8 @@ import TextInput from '@/Components/TextInput';
 import InputError from '@/Components/InputError';
 import PrimaryButton from '@/Components/PrimaryButton';
 import SecondaryButton from '@/Components/SecondaryButton';
-import { useState } from 'react';
+import { AdminPagination, AdminTableToolbar, useAdminTable } from '@/Components/AdminTableControls';
+import { useMemo, useState } from 'react';
 
 export default function AdminAuthorsIndex({ authors, users }: any) {
     const [showModal, setShowModal] = useState(false);
@@ -59,9 +60,42 @@ export default function AdminAuthorsIndex({ authors, users }: any) {
 
     const handleStatusUpdate = (id: number, action: 'approve' | 'reject') => {
         if (confirm(`Are you sure you want to ${action} this author?`)) {
-            router.patch(`/admin/authors/${id}/${action}`);
+            router.patch(route(`admin.authors.${action}`, id));
         }
     };
+
+    const authorFilters = useMemo(
+        () => [
+            {
+                key: 'status',
+                label: 'Statuses',
+                options: [
+                    { label: 'Approved', value: 'approved' },
+                    { label: 'Pending', value: 'pending' },
+                    { label: 'Rejected', value: 'rejected' },
+                ],
+                match: (a: any, val: string) => a.status === val,
+            },
+        ],
+        []
+    );
+
+    const table = useAdminTable({
+        items: authors,
+        defaultPerPage: 5,
+        searchText: (a: any) => [a.name, a.pen_name, a.email, a.status, a.created_at].join(' '),
+        filters: authorFilters,
+    });
+
+    const exportColumns = [
+        { header: 'ID', accessor: (a: any) => a.id },
+        { header: 'Author Name', accessor: (a: any) => a.name },
+        { header: 'Email', accessor: (a: any) => a.email || '' },
+        { header: 'Books Count', accessor: (a: any) => a.books_count ?? 0 },
+        { header: 'Commission (%)', accessor: (a: any) => a.commission_rate ?? 0 },
+        { header: 'Status', accessor: (a: any) => (a.status || '').toUpperCase() },
+        { header: 'Registered', accessor: (a: any) => a.created_at || '' },
+    ];
 
     return (
         <AuthenticatedLayout header="Manage Authors">
@@ -78,7 +112,23 @@ export default function AdminAuthorsIndex({ authors, users }: any) {
                     </PrimaryButton>
                 </div>
 
-                <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+                <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden p-6">
+                    <AdminTableToolbar
+                        search={table.search}
+                        onSearchChange={table.setSearch}
+                        searchPlaceholder="Search author name, pen name, email..."
+                        filters={authorFilters}
+                        filterValues={table.filterValues}
+                        onFilterChange={table.setFilter}
+                        hasActiveFilters={table.hasActiveFilters}
+                        onResetFilters={table.resetFilters}
+                        totalCount={table.rawItems.length}
+                        filteredCount={table.totalItems}
+                        exportFilename="lsa-authors"
+                        exportTitle="Authors Directory"
+                        exportColumns={exportColumns}
+                        exportItems={table.filteredItems}
+                    />
                     <div className="overflow-x-auto">
                         <table className="w-full text-left border-collapse">
                             <thead>
@@ -92,7 +142,7 @@ export default function AdminAuthorsIndex({ authors, users }: any) {
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-gray-200">
-                                {authors.data.length > 0 ? authors.data.map((author: any) => (
+                                {table.paginatedItems.length > 0 ? table.paginatedItems.map((author: any) => (
                                     <tr key={author.id} className="hover:bg-gray-50 transition-colors">
                                         <td className="px-6 py-4">
                                             <div className="flex items-center gap-3">
@@ -150,12 +200,22 @@ export default function AdminAuthorsIndex({ authors, users }: any) {
                                     </tr>
                                 )) : (
                                     <tr>
-                                        <td colSpan={6} className="px-6 py-20 text-center text-gray-500 font-medium italic">No authors found. Register the first author to start!</td>
+                                        <td colSpan={6} className="px-6 py-16 text-center text-gray-500 font-medium italic">No authors match your search or filter.</td>
                                     </tr>
                                 )}
                             </tbody>
                         </table>
                     </div>
+                    <AdminPagination
+                        currentPage={table.currentPage}
+                        totalPages={table.totalPages}
+                        totalItems={table.totalItems}
+                        startIndex={table.startIndex}
+                        endIndex={table.endIndex}
+                        perPage={table.perPage}
+                        onPageChange={table.setPage}
+                        onPerPageChange={table.setPerPage}
+                    />
                 </div>
             </div>
 

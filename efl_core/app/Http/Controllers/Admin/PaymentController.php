@@ -12,7 +12,7 @@ class PaymentController extends Controller
 {
     public function index()
     {
-        $payments = Payment::with('user')->latest()->paginate(10);
+        $payments = Payment::with('user')->latest()->get();
 
         $stats = [
             'total_revenue' => Payment::where('status', 'paid')->sum('amount'),

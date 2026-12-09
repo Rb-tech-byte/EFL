@@ -1,6 +1,6 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, useForm, router } from '@inertiajs/react';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import Modal from '@/Components/Modal';
 import PrimaryButton from '@/Components/PrimaryButton';
 import SecondaryButton from '@/Components/SecondaryButton';
@@ -8,6 +8,8 @@ import TextInput from '@/Components/TextInput';
 import InputLabel from '@/Components/InputLabel';
 import InputError from '@/Components/InputError';
 import DangerButton from '@/Components/DangerButton';
+import SafeImage from '@/Components/SafeImage';
+import { AdminPagination, AdminTableToolbar, useAdminTable } from '@/Components/AdminTableControls';
 import { Editor } from '@tinymce/tinymce-react';
 
 import 'tinymce/tinymce';
@@ -40,7 +42,7 @@ interface University {
     name: string;
     slug: string;
     country: string;
-    ranking: number;
+    ranking: string | number | null;
     description: string;
     logo: string;
     hero_image: string;
@@ -212,6 +214,42 @@ export default function Universities({ universities }: { universities: Universit
         { id:'media', label:'Media', description:'Images and videos' },
     ];
 
+    const universityFilters = useMemo(() => {
+        const countries = Array.from(new Set(universities.map((u) => u.country).filter(Boolean))).sort();
+        const types = Array.from(new Set(universities.map((u) => u.university_type || 'Public'))).sort();
+        return [
+            {
+                key: 'country',
+                label: 'Countries',
+                options: countries.map((c) => ({ label: c, value: c })),
+                match: (u: University, val: string) => u.country === val,
+            },
+            {
+                key: 'type',
+                label: 'Types',
+                options: types.map((t) => ({ label: t, value: t })),
+                match: (u: University, val: string) => (u.university_type || 'Public') === val,
+            },
+        ];
+    }, [universities]);
+
+    const table = useAdminTable({
+        items: universities,
+        defaultPerPage: 5,
+        searchText: (u: University) => [u.name, u.country, u.university_type, u.ranking, u.website].join(' '),
+        filters: universityFilters,
+    });
+
+    const exportColumns = [
+        { header: 'ID', accessor: (u: University) => u.id },
+        { header: 'University Name', accessor: (u: University) => u.name },
+        { header: 'Country', accessor: (u: University) => u.country },
+        { header: 'Type', accessor: (u: University) => u.university_type || 'Public' },
+        { header: 'Ranking', accessor: (u: University) => u.ranking || '' },
+        { header: 'Students', accessor: (u: University) => u.student_count || '' },
+        { header: 'Website', accessor: (u: University) => u.website || '' },
+    ];
+
     return (
         <AuthenticatedLayout header={<h2 className="font-semibold text-xl text-gray-800 leading-tight">Universities Management</h2>}>
             <Head title="Universities" />
@@ -235,6 +273,23 @@ export default function Universities({ universities }: { universities: Universit
                                 </PrimaryButton>
                             </div>
 
+                            <AdminTableToolbar
+                                search={table.search}
+                                onSearchChange={table.setSearch}
+                                searchPlaceholder="Search university name, country, type, ranking..."
+                                filters={universityFilters}
+                                filterValues={table.filterValues}
+                                onFilterChange={table.setFilter}
+                                hasActiveFilters={table.hasActiveFilters}
+                                onResetFilters={table.resetFilters}
+                                totalCount={table.rawItems.length}
+                                filteredCount={table.totalItems}
+                                exportFilename="lsa-universities"
+                                exportTitle="Partner Universities"
+                                exportColumns={exportColumns}
+                                exportItems={table.filteredItems}
+                            />
+
                             <div className="overflow-x-auto">
                                 <table className="min-w-full divide-y divide-gray-200">
                                     <thead className="bg-gray-50">
@@ -248,17 +303,18 @@ export default function Universities({ universities }: { universities: Universit
                                         </tr>
                                     </thead>
                                     <tbody className="bg-white divide-y divide-gray-200">
-                                        {universities.map((uni) => (
+                                        {table.paginatedItems.length > 0 ? table.paginatedItems.map((uni) => (
                                             <tr key={uni.id} className="hover:bg-gray-50 transition-colors">
                                                 <td className="px-6 py-4 whitespace-nowrap">
                                                     <div className="flex items-center">
-                                                        {uni.logo ? (
-                                                            <img src={uni.logo} alt={uni.name} className="h-10 w-10 rounded-full mr-3 object-cover" />
-                                                        ) : (
-                                                            <div className="h-10 w-10 rounded-full mr-3 bg-indigo-100 flex items-center justify-center text-primary-600 font-bold">
-                                                                {uni.name.charAt(0)}
-                                                            </div>
-                                                        )}
+                                                        <SafeImage
+                                                            src={uni.logo}
+                                                            alt={uni.name}
+                                                            label={uni.name}
+                                                            variant="university-logo"
+                                                            className="h-10 w-10 rounded-full mr-3 object-cover flex-shrink-0"
+                                                            fallbackClassName="h-10 w-10 rounded-full mr-3 flex-shrink-0"
+                                                        />
                                                         <div className="text-sm font-medium text-gray-900">{uni.name}</div>
                                                     </div>
                                                 </td>
@@ -268,17 +324,36 @@ export default function Universities({ universities }: { universities: Universit
                                                         {uni.university_type || 'Public'}
                                                     </span>
                                                 </td>
-                                                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">#{uni.ranking || 'N/A'}</td>
+                                                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                                    {uni.ranking ? (/^\d+$/.test(String(uni.ranking).trim()) ? `#${uni.ranking}` : uni.ranking) : 'N/A'}
+                                                </td>
                                                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{uni.student_count?.toLocaleString() || 'N/A'}</td>
                                                 <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                                                     <SecondaryButton onClick={() => openModal(uni)} className="mr-2">Edit</SecondaryButton>
                                                     <DangerButton onClick={() => deleteUniversity(uni.id)}>Delete</DangerButton>
                                                 </td>
                                             </tr>
-                                        ))}
+                                        )) : (
+                                            <tr>
+                                                <td colSpan={6} className="px-6 py-12 text-center text-sm text-gray-500">
+                                                    No universities match your search or filter.
+                                                </td>
+                                            </tr>
+                                        )}
                                     </tbody>
                                 </table>
                             </div>
+
+                            <AdminPagination
+                                currentPage={table.currentPage}
+                                totalPages={table.totalPages}
+                                totalItems={table.totalItems}
+                                startIndex={table.startIndex}
+                                endIndex={table.endIndex}
+                                perPage={table.perPage}
+                                onPageChange={table.setPage}
+                                onPerPageChange={table.setPerPage}
+                            />
                         </div>
                     </div>
                 </div>
@@ -395,14 +470,14 @@ export default function Universities({ universities }: { universities: Universit
                                                     </div>
 
                                                     <div>
-                                                        <InputLabel htmlFor="ranking" value="National Ranking" />
+                                                        <InputLabel htmlFor="ranking" value="Ranking" />
                                                         <TextInput
                                                             id="ranking"
-                                                            type="number"
+                                                            type="text"
                                                             value={data.ranking}
                                                             onChange={(e) => setData('ranking', e.target.value)}
                                                             className="mt-1 block w-full"
-                                                            placeholder="e.g., 15"
+                                                            placeholder="e.g. #150 QS World, Top 5%, A+ Tier, 201-250"
                                                         />
                                                         <InputError message={errors.ranking} className="mt-2" />
                                                     </div>

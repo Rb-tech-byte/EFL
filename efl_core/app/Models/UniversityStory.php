@@ -22,4 +22,9 @@ class UniversityStory extends Model
     {
         return $this->belongsTo(University::class);
     }
+
+    public function getImageAttribute(?string $value): ?string
+    {
+        return \App\Support\PublicAssetUrl::prefix($value);
+    }
 }

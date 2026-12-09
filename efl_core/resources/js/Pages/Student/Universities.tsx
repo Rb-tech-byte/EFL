@@ -1,6 +1,7 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, router } from '@inertiajs/react';
 import TextInput from '@/Components/TextInput';
+import SafeImage from '@/Components/SafeImage';
 import { useState, FormEvent } from 'react';
 
 export default function Universities({ universities, filters }: any) {
@@ -48,12 +49,15 @@ export default function Universities({ universities, filters }: any) {
                                             {/* Hero Placeholder or Image if available */}
                                             <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
                                             <div className="absolute bottom-4 left-4 flex items-center">
-                                                <div className="w-16 h-16 bg-white rounded-lg p-1 shadow-md">
-                                                    {uni.logo ? (
-                                                        <img src={uni.logo} alt={uni.name} className="w-full h-full object-contain" />
-                                                    ) : (
-                                                        <div className="w-full h-full flex items-center justify-center bg-primary-50 text-primary-700 text-xs font-black">UNIV</div>
-                                                    )}
+                                                <div className="w-16 h-16 bg-white rounded-lg p-1 shadow-md overflow-hidden">
+                                                    <SafeImage
+                                                        src={uni.logo}
+                                                        alt={uni.name}
+                                                        label={uni.name}
+                                                        variant="university-logo"
+                                                        className="w-full h-full object-contain rounded"
+                                                        fallbackClassName="w-full h-full rounded"
+                                                    />
                                                 </div>
                                             </div>
                                         </div>

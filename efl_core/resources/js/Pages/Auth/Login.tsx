@@ -1,7 +1,5 @@
 import Checkbox from '@/Components/Checkbox';
 import InputError from '@/Components/InputError';
-import InputLabel from '@/Components/InputLabel';
-import PrimaryButton from '@/Components/PrimaryButton';
 import TextInput from '@/Components/TextInput';
 import GuestLayout from '@/Layouts/GuestLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
@@ -30,47 +28,61 @@ export default function Login({
 
     return (
         <GuestLayout>
-            <Head title="Secure Login" />
+            <Head title="Sign In — Liberty Study Abroad" />
 
-            <div className="mb-10 text-center">
-                <h2 className="text-3xl font-black text-white tracking-widest uppercase">Welcome back</h2>
-                <p className="text-gray-400 mt-2 text-sm font-bold uppercase tracking-widest">Access your learning portal</p>
+            <div className="mb-5">
+                <h2 className="text-2xl font-extrabold text-gray-900 tracking-tight">
+                    Welcome back
+                </h2>
+                <p className="text-gray-500 mt-1 text-sm">
+                    Sign in to access your Liberty Study Abroad portal.
+                </p>
             </div>
 
             {status && (
-                <div className="mb-6 px-4 py-3 bg-emerald-500/10 border border-emerald-500/20 rounded-2xl text-sm font-black text-emerald-400 text-center uppercase tracking-widest">
+                <div className="mb-4 px-4 py-2.5 bg-emerald-50 border border-emerald-200 rounded-xl text-xs font-semibold text-emerald-800">
                     {status}
                 </div>
             )}
 
-            <form onSubmit={submit} className="space-y-6">
+            <form onSubmit={submit} className="space-y-4">
                 <div>
-                    <label className="block text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-2 px-1">Email Address</label>
+                    <label
+                        htmlFor="email"
+                        className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5"
+                    >
+                        Email Address
+                    </label>
 
                     <TextInput
                         id="email"
                         type="email"
                         name="email"
                         value={data.email}
-                        className="mt-1 block w-full bg-white/5 border-white/10 rounded-2xl text-white focus:ring-primary-500 focus:border-primary-500 py-4 px-6 font-bold"
+                        className="block w-full bg-gray-50/70 border-gray-300 rounded-xl text-gray-900 placeholder-gray-400 focus:bg-white focus:ring-primary-500 focus:border-primary-600 py-2.5 px-4 text-sm font-medium"
                         autoComplete="username"
                         isFocused={true}
                         onChange={(e) => setData('email', e.target.value)}
-                        placeholder="your@email.com"
+                        placeholder="you@example.com"
                     />
 
-                    <InputError message={errors.email} className="mt-2" />
+                    <InputError message={errors.email} className="mt-1.5" />
                 </div>
 
                 <div>
-                    <div className="flex justify-between items-center mb-2 px-1">
-                        <label className="block text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">Password</label>
+                    <div className="flex justify-between items-center mb-1.5">
+                        <label
+                            htmlFor="password"
+                            className="block text-xs font-bold text-gray-700 uppercase tracking-wider"
+                        >
+                            Password
+                        </label>
                         {canResetPassword && (
                             <Link
                                 href={route('password.request')}
-                                className="text-[10px] font-black text-primary-400 hover:text-primary-300 uppercase tracking-widest transition-colors"
+                                className="text-xs font-bold text-[#006828] hover:text-[#005020] transition-colors"
                             >
-                                Forgot?
+                                Forgot password?
                             </Link>
                         )}
                     </div>
@@ -80,13 +92,13 @@ export default function Login({
                         type="password"
                         name="password"
                         value={data.password}
-                        className="mt-1 block w-full bg-white/5 border-white/10 rounded-2xl text-white focus:ring-primary-500 focus:border-primary-500 py-4 px-6 font-bold"
+                        className="block w-full bg-gray-50/70 border-gray-300 rounded-xl text-gray-900 placeholder-gray-400 focus:bg-white focus:ring-primary-500 focus:border-primary-600 py-2.5 px-4 text-sm font-medium"
                         autoComplete="current-password"
                         onChange={(e) => setData('password', e.target.value)}
                         placeholder="••••••••"
                     />
 
-                    <InputError message={errors.password} className="mt-2" />
+                    <InputError message={errors.password} className="mt-1.5" />
                 </div>
 
                 <div className="flex items-center">
@@ -96,29 +108,29 @@ export default function Login({
                         onChange={(e) =>
                             setData('remember', (e.target.checked || false) as false)
                         }
-                        className="bg-white/5 border-white/10 rounded-lg text-primary-600 focus:ring-offset-[#1e293b]"
+                        className="rounded border-gray-300 text-[#006828] focus:ring-[#006828]"
                     />
-                    <span className="ms-3 text-xs font-black text-gray-400 uppercase tracking-widest">
-                        Stay logged in
+                    <span className="ms-2.5 text-xs font-semibold text-gray-600">
+                        Keep me signed in
                     </span>
                 </div>
 
-                <div className="pt-2">
+                <div className="pt-1">
                     <button
                         type="submit"
                         disabled={processing}
-                        className="w-full py-5 bg-primary-600 hover:bg-primary-500 text-white rounded-2xl font-black uppercase tracking-[0.2em] text-sm shadow-2xl shadow-primary-500/20 transition-all active:scale-[0.98] disabled:opacity-50"
+                        className="w-full py-3 bg-[#006828] hover:bg-[#005020] text-white rounded-xl font-bold uppercase tracking-wider text-xs shadow-md shadow-[#006828]/20 transition-all active:scale-[0.99] disabled:opacity-50 cursor-pointer"
                     >
-                        {processing ? 'Authorizing...' : 'Log In'}
+                        {processing ? 'Signing In...' : 'Log In'}
                     </button>
                 </div>
 
-                <div className="pt-4 text-center">
-                    <p className="text-xs font-black text-gray-500 uppercase tracking-widest">
-                        New here? {' '}
+                <div className="pt-2 text-center border-t border-gray-100">
+                    <p className="text-xs font-medium text-gray-600">
+                        New to Liberty Study Abroad?{' '}
                         <Link
                             href={route('register')}
-                            className="text-primary-400 hover:text-primary-300 transition-colors underline underline-offset-4"
+                            className="font-bold text-[#006828] hover:text-[#005020] underline underline-offset-4"
                         >
                             Create an Account
                         </Link>

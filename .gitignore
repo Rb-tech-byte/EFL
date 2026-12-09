@@ -41,7 +41,7 @@ efl_core/fix_env.php
 
 # Public (Frontend) Ignored Files
 /build
-/public/build
+/public
 /assets
 /hot
 /storage

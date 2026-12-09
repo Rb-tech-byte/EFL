@@ -3,13 +3,13 @@ import { Head, Link } from '@inertiajs/react';
 import Card from '@/Components/Card';
 import Table from '@/Components/Table';
 import Badge from '@/Components/Badge';
+import { AdminPagination, AdminTableToolbar, useAdminTable } from '@/Components/AdminTableControls';
+import { useMemo } from 'react';
 import {
     CurrencyDollarIcon,
     ClockIcon,
     CheckCircleIcon,
     ArrowPathIcon,
-    ArrowDownTrayIcon,
-    MagnifyingGlassIcon
 } from '@heroicons/react/24/outline';
 
 interface Stats {
@@ -19,7 +19,59 @@ interface Stats {
     pending_count: number;
 }
 
-export default function PaymentIndex({ payments, stats }: { payments: any, stats: Stats }) {
+export default function PaymentIndex({ payments, stats }: { payments: any; stats: Stats }) {
+    const paymentList: any[] = Array.isArray(payments) ? payments : (payments?.data || []);
+
+    const paymentFilters = useMemo(() => {
+        const methods = Array.from(new Set(paymentList.map((p: any) => p.method).filter(Boolean))).sort();
+        return [
+            {
+                key: 'status',
+                label: 'Statuses',
+                options: [
+                    { label: 'Paid', value: 'paid' },
+                    { label: 'Pending', value: 'pending' },
+                    { label: 'Failed', value: 'failed' },
+                ],
+                match: (row: any, val: string) => row.status === val,
+            },
+            {
+                key: 'method',
+                label: 'Methods',
+                options: methods.map((m) => ({ label: String(m).toUpperCase(), value: String(m) })),
+                match: (row: any, val: string) => String(row.method || '') === val,
+            },
+        ];
+    }, [paymentList]);
+
+    const table = useAdminTable({
+        items: paymentList,
+        defaultPerPage: 5,
+        searchText: (row: any) =>
+            [
+                row.user?.name,
+                row.user?.email,
+                row.transaction_id,
+                row.method,
+                row.currency,
+                row.amount,
+                row.status,
+            ].join(' '),
+        filters: paymentFilters,
+    });
+
+    const exportColumns = [
+        { header: 'ID', accessor: (r: any) => r.id },
+        { header: 'Student', accessor: (r: any) => r.user?.name || 'Unknown User' },
+        { header: 'Email', accessor: (r: any) => r.user?.email || '' },
+        { header: 'Currency', accessor: (r: any) => r.currency || 'USD' },
+        { header: 'Amount', accessor: (r: any) => r.amount ?? 0 },
+        { header: 'Method', accessor: (r: any) => r.method || '' },
+        { header: 'Transaction ID', accessor: (r: any) => r.transaction_id || 'INTERNAL-TRX' },
+        { header: 'Status', accessor: (r: any) => (r.status || '').toUpperCase() },
+        { header: 'Date', accessor: (r: any) => (r.created_at ? new Date(r.created_at).toLocaleString() : '') },
+    ];
+
     const columns = [
         {
             header: 'Student',
@@ -34,16 +86,18 @@ export default function PaymentIndex({ payments, stats }: { payments: any, stats
                         <span className="text-[10px] text-slate-500 uppercase tracking-widest">{row.user?.email}</span>
                     </div>
                 </div>
-            )
+            ),
         },
         {
             header: 'Amount',
             render: (row: any) => (
                 <div className="flex flex-col">
-                    <span className="font-black text-slate-900">{row.currency} {Number(row.amount).toLocaleString()}</span>
+                    <span className="font-black text-slate-900">
+                        {row.currency} {Number(row.amount).toLocaleString()}
+                    </span>
                     <span className="text-[10px] text-slate-400 uppercase tracking-widest">{row.method}</span>
                 </div>
-            )
+            ),
         },
         {
             header: 'Transaction ID',
@@ -52,17 +106,23 @@ export default function PaymentIndex({ payments, stats }: { payments: any, stats
                 <span className="font-mono text-xs text-slate-500 bg-slate-50 px-2 py-1 rounded">
                     {row.transaction_id || 'INTERNAL-TRX'}
                 </span>
-            )
+            ),
         },
         {
             header: 'Date',
             accessor: 'created_at',
             render: (row: any) => (
                 <div className="flex flex-col">
-                    <span className="text-sm text-slate-700 font-medium">{new Date(row.created_at).toLocaleDateString()}</span>
-                    <span className="text-[10px] text-slate-400 uppercase tracking-widest">{new Date(row.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                    <span className="text-sm text-slate-700 font-medium">
+                        {row.created_at ? new Date(row.created_at).toLocaleDateString() : '-'}
+                    </span>
+                    <span className="text-[10px] text-slate-400 uppercase tracking-widest">
+                        {row.created_at
+                            ? new Date(row.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                            : ''}
+                    </span>
                 </div>
-            )
+            ),
         },
         {
             header: 'Status',
@@ -88,7 +148,7 @@ export default function PaymentIndex({ payments, stats }: { payments: any, stats
                         </div>
                     </Badge>
                 );
-            }
+            },
         },
     ];
 
@@ -98,33 +158,29 @@ export default function PaymentIndex({ payments, stats }: { payments: any, stats
             value: `USD ${Number(stats.total_revenue).toLocaleString()}`,
             icon: <CurrencyDollarIcon className="w-6 h-6 text-emerald-600" />,
             bgColor: 'bg-emerald-50',
-            textColor: 'text-emerald-700',
-            label: 'Collected payments'
+            label: 'Collected payments',
         },
         {
             name: 'Pending Funds',
             value: `USD ${Number(stats.pending_amount).toLocaleString()}`,
             icon: <ClockIcon className="w-6 h-6 text-amber-600" />,
             bgColor: 'bg-amber-50',
-            textColor: 'text-amber-700',
-            label: 'Unprocessed total'
+            label: 'Unprocessed total',
         },
         {
             name: 'Transactions',
             value: stats.successful_count,
             icon: <CheckCircleIcon className="w-6 h-6 text-primary-600" />,
             bgColor: 'bg-blue-50',
-            textColor: 'text-blue-700',
-            label: 'Successful payments'
+            label: 'Successful payments',
         },
         {
             name: 'Waiting',
             value: stats.pending_count,
             icon: <ArrowPathIcon className="w-6 h-6 text-purple-600" />,
             bgColor: 'bg-purple-50',
-            textColor: 'text-purple-700',
-            label: 'Pending approval'
-        }
+            label: 'Pending approval',
+        },
     ];
 
     return (
@@ -134,15 +190,18 @@ export default function PaymentIndex({ payments, stats }: { payments: any, stats
             <div className="p-6 md:p-8 space-y-8 bg-slate-50 min-h-screen">
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                     <div>
-                        <span className="text-primary-600 font-black tracking-[0.2em] uppercase text-[10px] mb-2 block">Financial Overview</span>
-                        <h2 className="text-3xl font-black text-slate-900 tracking-tight">Payments & <span className="text-primary-600">Transactions</span></h2>
+                        <span className="text-primary-600 font-black tracking-[0.2em] uppercase text-[10px] mb-2 block">
+                            Financial Overview
+                        </span>
+                        <h2 className="text-3xl font-black text-slate-900 tracking-tight">
+                            Payments &amp; <span className="text-primary-600">Transactions</span>
+                        </h2>
                     </div>
                     <div className="flex gap-3">
-                        <button className="flex items-center gap-2 px-6 py-3 bg-white border border-slate-200 rounded-2xl text-slate-700 font-black text-xs uppercase tracking-widest hover:bg-slate-50 transition-all shadow-sm">
-                            <ArrowDownTrayIcon className="w-4 h-4" />
-                            Export Data
-                        </button>
-                        <Link href={route('admin.orders.index')} className="flex items-center gap-2 px-6 py-3 bg-primary-600 text-white rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-primary-700 transition-all shadow-lg shadow-primary-200">
+                        <Link
+                            href={route('admin.orders.index')}
+                            className="flex items-center gap-2 px-6 py-3 bg-primary-600 text-white rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-primary-700 transition-all shadow-lg shadow-primary-200"
+                        >
                             View All Orders
                         </Link>
                     </div>
@@ -157,7 +216,9 @@ export default function PaymentIndex({ payments, stats }: { payments: any, stats
                                     <div className={`${stat.bgColor} p-3 rounded-2xl group-hover:scale-110 transition-transform`}>
                                         {stat.icon}
                                     </div>
-                                    <Badge variant="gray" className="text-[9px] font-black uppercase tracking-tighter bg-white/50">Live</Badge>
+                                    <Badge variant="gray" className="text-[9px] font-black uppercase tracking-tighter bg-white/50">
+                                        Live
+                                    </Badge>
                                 </div>
                                 <div className="space-y-1">
                                     <h3 className="text-slate-500 font-black text-[10px] uppercase tracking-[0.2em]">{stat.name}</h3>
@@ -170,45 +231,39 @@ export default function PaymentIndex({ payments, stats }: { payments: any, stats
                 </div>
 
                 {/* Payments Table Section */}
-                <div className="space-y-4">
-                    <div className="flex flex-col md:flex-row justify-between items-end md:items-center gap-4">
-                        <div className="relative w-full md:w-96">
-                            <MagnifyingGlassIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-                            <input
-                                type="text"
-                                placeholder="Search by student, TRX ID..."
-                                className="w-full pl-12 pr-4 py-3 bg-white border border-slate-200 rounded-2xl text-sm focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all outline-none"
-                            />
-                        </div>
-                        <div className="flex gap-2">
-                            {['all', 'paid', 'pending', 'failed'].map((filter) => (
-                                <button key={filter} className={`px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest border transition-all ${filter === 'all' ? 'bg-slate-900 border-slate-900 text-white' : 'bg-white border-slate-200 text-slate-600 hover:border-slate-300'}`}>
-                                    {filter}
-                                </button>
-                            ))}
-                        </div>
-                    </div>
+                <Card className="border-none shadow-sm overflow-hidden">
+                    <div className="p-6">
+                        <AdminTableToolbar
+                            search={table.search}
+                            onSearchChange={table.setSearch}
+                            searchPlaceholder="Search student, email, TRX ID, payment method..."
+                            filters={paymentFilters}
+                            filterValues={table.filterValues}
+                            onFilterChange={table.setFilter}
+                            hasActiveFilters={table.hasActiveFilters}
+                            onResetFilters={table.resetFilters}
+                            totalCount={table.rawItems.length}
+                            filteredCount={table.totalItems}
+                            exportFilename="lsa-payments"
+                            exportTitle="Payments & Transactions"
+                            exportColumns={exportColumns}
+                            exportItems={table.filteredItems}
+                        />
 
-                    <Card className="border-none shadow-sm overflow-hidden">
-                        <div className="p-0">
-                            <Table
-                                columns={columns}
-                                data={payments.data}
-                                pagination={payments}
-                                actions={(row) => (
-                                    <div className="flex gap-2 justify-end pr-4">
-                                        <button className="p-2 text-slate-400 hover:text-primary-600 transition-colors bg-slate-50 hover:bg-primary-50 rounded-xl">
-                                            <ArrowDownTrayIcon className="w-4 h-4" />
-                                        </button>
-                                        <button className="px-4 py-2 text-primary-600 hover:bg-primary-50 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all">
-                                            Details
-                                        </button>
-                                    </div>
-                                )}
-                            />
-                        </div>
-                    </Card>
-                </div>
+                        <Table columns={columns} data={table.paginatedItems} />
+
+                        <AdminPagination
+                            currentPage={table.currentPage}
+                            totalPages={table.totalPages}
+                            totalItems={table.totalItems}
+                            startIndex={table.startIndex}
+                            endIndex={table.endIndex}
+                            perPage={table.perPage}
+                            onPageChange={table.setPage}
+                            onPerPageChange={table.setPerPage}
+                        />
+                    </div>
+                </Card>
             </div>
         </AuthenticatedLayout>
     );

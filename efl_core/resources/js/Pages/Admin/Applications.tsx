@@ -7,6 +7,9 @@ import SecondaryButton from '@/Components/SecondaryButton';
 import InputLabel from '@/Components/InputLabel';
 import InputError from '@/Components/InputError';
 import DangerButton from '@/Components/DangerButton';
+import OfficialStampSignature from '@/Components/OfficialStampSignature';
+import { AdminPagination, AdminTableToolbar, useAdminTable } from '@/Components/AdminTableControls';
+import { useMemo } from 'react';
 
 export default function Applications({ applications }: { applications: any[] }) {
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -70,6 +73,63 @@ export default function Applications({ applications }: { applications: any[] }) 
         }
     };
 
+    const universityOptions = useMemo(() => {
+        const names = new Set<string>();
+        applications.forEach((a) => names.add(a.program?.university?.name || 'LSA Direct'));
+        return Array.from(names).sort().map((n) => ({ label: n, value: n }));
+    }, [applications]);
+
+    const appFilters = useMemo(
+        () => [
+            {
+                key: 'status',
+                label: 'Statuses',
+                options: [
+                    { label: 'Draft', value: 'draft' },
+                    { label: 'Submitted', value: 'submitted' },
+                    { label: 'Under Review', value: 'under_review' },
+                    { label: 'Accepted', value: 'accepted' },
+                    { label: 'Rejected', value: 'rejected' },
+                ],
+                match: (row: any, val: string) => row.status === val,
+            },
+            {
+                key: 'university',
+                label: 'Universities',
+                options: universityOptions,
+                match: (row: any, val: string) => (row.program?.university?.name || 'LSA Direct') === val,
+            },
+        ],
+        [universityOptions]
+    );
+
+    const table = useAdminTable({
+        items: applications,
+        defaultPerPage: 5,
+        searchText: (app: any) =>
+            [
+                app.id,
+                app.user?.name,
+                app.user?.email,
+                app.program?.title,
+                app.program?.university?.name,
+                app.data?.course,
+                app.data?.entry_level,
+                app.status,
+            ].join(' '),
+        filters: appFilters,
+    });
+
+    const exportColumns = [
+        { header: 'Ref ID', accessor: (a: any) => `LSA-APP-${String(a.id).padStart(4, '0')}` },
+        { header: 'Applicant', accessor: (a: any) => a.user?.name || '' },
+        { header: 'Email', accessor: (a: any) => a.user?.email || '' },
+        { header: 'Program / Course', accessor: (a: any) => a.program?.title || a.data?.course || a.data?.entry_level || 'Direct Application' },
+        { header: 'University', accessor: (a: any) => a.program?.university?.name || 'LSA Direct' },
+        { header: 'Status', accessor: (a: any) => (a.status || '').replace('_', ' ').toUpperCase() },
+        { header: 'Submitted', accessor: (a: any) => a.submitted_at || a.created_at || '' },
+    ];
+
     return (
         <AuthenticatedLayout header={<h2 className="font-semibold text-xl text-gray-800 leading-tight">Manage Applications</h2>}>
             <Head title="Manage Applications" />
@@ -79,10 +139,27 @@ export default function Applications({ applications }: { applications: any[] }) 
                         <div className="p-6 text-gray-900">
                             <div className="flex justify-between items-center mb-6">
                                 <h3 className="text-lg font-bold">Student Applications</h3>
-                                <Link href={route('admin.applications.create')} className="px-4 py-2 bg-primary-600 text-white rounded-lg text-sm font-bold hover:bg-primary-700 transition">
+                                <Link href={route('admin.applications.create')} className="px-4 py-2 bg-primary-600 text-white rounded-lg text-sm font-bold hover:bg-primary-700 transition whitespace-nowrap">
                                     Add Application
                                 </Link>
                             </div>
+
+                            <AdminTableToolbar
+                                search={table.search}
+                                onSearchChange={table.setSearch}
+                                searchPlaceholder="Search applicant, email, program, university..."
+                                filters={appFilters}
+                                filterValues={table.filterValues}
+                                onFilterChange={table.setFilter}
+                                hasActiveFilters={table.hasActiveFilters}
+                                onResetFilters={table.resetFilters}
+                                totalCount={table.rawItems.length}
+                                filteredCount={table.totalItems}
+                                exportFilename="lsa-applications"
+                                exportTitle="Student Applications"
+                                exportColumns={exportColumns}
+                                exportItems={table.filteredItems}
+                            />
 
                             <div className="overflow-x-auto">
                                 <table className="min-w-full divide-y divide-gray-200">
@@ -96,34 +173,52 @@ export default function Applications({ applications }: { applications: any[] }) 
                                         </tr>
                                     </thead>
                                     <tbody className="bg-white divide-y divide-gray-200">
-                                        {applications.map((app) => (
+                                        {table.paginatedItems.length > 0 ? table.paginatedItems.map((app) => (
                                             <tr key={app.id}>
                                                 <td className="px-6 py-4 whitespace-nowrap">
                                                     <div className="text-sm font-medium text-gray-900">{app.user?.name}</div>
                                                     <div className="text-xs text-gray-500">{app.user?.email}</div>
                                                 </td>
                                                 <td className="px-6 py-4 whitespace-nowrap">
-                                                    <div className="text-sm text-gray-900">{app.program?.title}</div>
+                                                    <div className="text-sm text-gray-900">{app.program?.title || app.data?.course || app.data?.entry_level || 'Direct Application'}</div>
                                                 </td>
                                                 <td className="px-6 py-4 whitespace-nowrap">
-                                                    <div className="text-sm text-gray-900">{app.program?.university?.name}</div>
+                                                    <div className="text-sm text-gray-900">{app.program?.university?.name || 'LSA Direct'}</div>
                                                 </td>
                                                 <td className="px-6 py-4 whitespace-nowrap">
                                                     <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${getStatusColor(app.status)}`}>
                                                         {app.status.replace('_', ' ').toUpperCase()}
                                                     </span>
                                                 </td>
-                                                <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                                                    <Link href={route('admin.applications.show', app.id)} className="text-primary-600 hover:text-primary-900 mr-4">View</Link>
-                                                    <Link href={route('admin.applications.edit', app.id)} className="text-green-600 hover:text-green-900 mr-4">Edit</Link>
-                                                    <button onClick={() => openEditModal(app)} className="text-primary-600 hover:text-primary-900 mr-4">Quick Status</button>
+                                                <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-3">
+                                                    <Link href={route('admin.applications.show', app.id)} className="text-primary-600 hover:text-primary-900 font-semibold">View</Link>
+                                                    <a href={`${route('admin.applications.show', app.id)}?print=1`} target="_blank" rel="noopener noreferrer" className="text-slate-700 hover:text-slate-950 font-semibold">Print</a>
+                                                    <Link href={route('admin.applications.edit', app.id)} className="text-green-600 hover:text-green-900">Edit</Link>
+                                                    <button onClick={() => openEditModal(app)} className="text-primary-600 hover:text-primary-900">Review</button>
                                                     <button onClick={() => openDeleteModal(app)} className="text-red-600 hover:text-red-900">Delete</button>
                                                 </td>
                                             </tr>
-                                        ))}
+                                        )) : (
+                                            <tr>
+                                                <td colSpan={5} className="px-6 py-12 text-center text-sm text-gray-500">
+                                                    No applications match your search or filter.
+                                                </td>
+                                            </tr>
+                                        )}
                                     </tbody>
                                 </table>
                             </div>
+
+                            <AdminPagination
+                                currentPage={table.currentPage}
+                                totalPages={table.totalPages}
+                                totalItems={table.totalItems}
+                                startIndex={table.startIndex}
+                                endIndex={table.endIndex}
+                                perPage={table.perPage}
+                                onPageChange={table.setPage}
+                                onPerPageChange={table.setPerPage}
+                            />
                         </div>
                     </div>
                 </div>
@@ -165,8 +260,29 @@ export default function Applications({ applications }: { applications: any[] }) 
                         <InputError message={errors.notes} className="mt-2" />
                     </div>
 
+                    {editingApp && (
+                        <div className="mb-5">
+                            <OfficialStampSignature
+                                variant="compact"
+                                applicationId={editingApp.id}
+                                status={data.status || editingApp.status}
+                                signedDate={editingApp.updated_at || editingApp.submitted_at}
+                            />
+                        </div>
+                    )}
+
                     <div className="flex justify-end gap-4">
                         <SecondaryButton onClick={closeModal}>Cancel</SecondaryButton>
+                        {editingApp && (
+                            <a
+                                href={`${route('admin.applications.show', editingApp.id)}?print=1`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center px-4 py-2 bg-gray-800 hover:bg-gray-700 text-white text-xs font-bold uppercase tracking-wider rounded-md transition"
+                            >
+                                Print
+                            </a>
+                        )}
                         <PrimaryButton disabled={processing}>Update Status</PrimaryButton>
                     </div>
                 </form>

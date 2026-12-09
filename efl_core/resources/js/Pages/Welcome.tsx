@@ -1,4 +1,5 @@
 import PublicLayout from '@/Layouts/PublicLayout';
+import SafeImage from '@/Components/SafeImage';
 import { Head, Link } from '@inertiajs/react';
 import { PageProps } from '@/types';
 import { useState, useEffect } from 'react';
@@ -148,11 +149,13 @@ export default function Welcome({ auth, universities, scholarships, hero, stats,
                         {universities?.slice(0, 6).map((uni: any) => (
                             <Link key={uni.id} href={route('universities.show', uni.slug)} className="group bg-[#f8fafc] rounded-[2rem] md:rounded-[2.5rem] p-4 border border-slate-100/50 hover:bg-white hover:shadow-[0_40px_80px_rgba(0,0,0,0.06)] hover:-translate-y-2 transition-all duration-500">
                                 <div className="aspect-[16/10] bg-white rounded-[1.5rem] md:rounded-[2rem] mb-4 overflow-hidden relative shadow-inner">
-                                    {uni.logo ? (
-                                        <img src={uni.logo} alt={uni.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-                                    ) : (
-                                        <div className="absolute inset-0 bg-gradient-to-br from-primary-600 to-indigo-600 opacity-20"></div>
-                                    )}
+                                    <SafeImage
+                                        src={uni.logo}
+                                        alt={uni.name}
+                                        label={uni.name}
+                                        variant="university-hero"
+                                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                                    />
                                     <div className="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[9px] font-black text-slate-900 uppercase tracking-widest shadow-sm">
                                         Partnered
                                     </div>

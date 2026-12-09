@@ -1,6 +1,6 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, useForm } from '@inertiajs/react';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import Modal from '@/Components/Modal';
 import PrimaryButton from '@/Components/PrimaryButton';
 import SecondaryButton from '@/Components/SecondaryButton';
@@ -8,6 +8,7 @@ import TextInput from '@/Components/TextInput';
 import InputLabel from '@/Components/InputLabel';
 import InputError from '@/Components/InputError';
 import DangerButton from '@/Components/DangerButton';
+import { AdminPagination, AdminTableToolbar, useAdminTable } from '@/Components/AdminTableControls';
 import { Editor } from '@tinymce/tinymce-react';
 
 import 'tinymce/tinymce';
@@ -113,6 +114,41 @@ export default function Scholarships({ scholarships, universities }: { scholarsh
         setData('description', content);
     };
 
+    const scholarshipFilters = useMemo(() => {
+        const levels = Array.from(new Set(scholarships.map((s) => s.study_level).filter(Boolean))).sort();
+        const unis = Array.from(new Set(scholarships.map((s) => s.university?.name).filter(Boolean))).sort();
+        return [
+            {
+                key: 'level',
+                label: 'Study Levels',
+                options: levels.map((l) => ({ label: l, value: l })),
+                match: (s: any, val: string) => s.study_level === val,
+            },
+            {
+                key: 'university',
+                label: 'Universities',
+                options: unis.map((u) => ({ label: u, value: u })),
+                match: (s: any, val: string) => s.university?.name === val,
+            },
+        ];
+    }, [scholarships]);
+
+    const table = useAdminTable({
+        items: scholarships,
+        defaultPerPage: 5,
+        searchText: (s: any) => [s.title, s.university?.name, s.study_level, s.funding_type, s.deadline].join(' '),
+        filters: scholarshipFilters,
+    });
+
+    const exportColumns = [
+        { header: 'ID', accessor: (s: any) => s.id },
+        { header: 'Title', accessor: (s: any) => s.title },
+        { header: 'University', accessor: (s: any) => s.university?.name || 'N/A' },
+        { header: 'Study Level', accessor: (s: any) => s.study_level || '' },
+        { header: 'Funding Type', accessor: (s: any) => s.funding_type || '' },
+        { header: 'Deadline', accessor: (s: any) => s.deadline || '' },
+    ];
+
     return (
         <AuthenticatedLayout header={<h2 className="font-semibold text-xl text-gray-800 leading-tight">Manage Scholarships</h2>}>
             <Head title="Manage Scholarships" />
@@ -124,6 +160,23 @@ export default function Scholarships({ scholarships, universities }: { scholarsh
                                 <h3 className="text-lg font-bold">All Scholarships</h3>
                                 <PrimaryButton onClick={openCreateModal}>Add Scholarship</PrimaryButton>
                             </div>
+
+                            <AdminTableToolbar
+                                search={table.search}
+                                onSearchChange={table.setSearch}
+                                searchPlaceholder="Search scholarship title, university, level, funding..."
+                                filters={scholarshipFilters}
+                                filterValues={table.filterValues}
+                                onFilterChange={table.setFilter}
+                                hasActiveFilters={table.hasActiveFilters}
+                                onResetFilters={table.resetFilters}
+                                totalCount={table.rawItems.length}
+                                filteredCount={table.totalItems}
+                                exportFilename="lsa-scholarships"
+                                exportTitle="Scholarships & Grants"
+                                exportColumns={exportColumns}
+                                exportItems={table.filteredItems}
+                            />
 
                             <div className="overflow-x-auto">
                                 <table className="min-w-full divide-y divide-gray-200">
@@ -137,7 +190,7 @@ export default function Scholarships({ scholarships, universities }: { scholarsh
                                         </tr>
                                     </thead>
                                     <tbody className="bg-white divide-y divide-gray-200">
-                                        {scholarships.map((scholarship) => (
+                                        {table.paginatedItems.length > 0 ? table.paginatedItems.map((scholarship) => (
                                             <tr key={scholarship.id}>
                                                 <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{scholarship.title}</td>
                                                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{scholarship.university?.name || 'N/A'}</td>
@@ -148,10 +201,27 @@ export default function Scholarships({ scholarships, universities }: { scholarsh
                                                     <button onClick={() => openDeleteModal(scholarship)} className="text-red-600 hover:text-red-900">Delete</button>
                                                 </td>
                                             </tr>
-                                        ))}
+                                        )) : (
+                                            <tr>
+                                                <td colSpan={5} className="px-6 py-12 text-center text-sm text-gray-500">
+                                                    No scholarships match your search or filter.
+                                                </td>
+                                            </tr>
+                                        )}
                                     </tbody>
                                 </table>
                             </div>
+
+                            <AdminPagination
+                                currentPage={table.currentPage}
+                                totalPages={table.totalPages}
+                                totalItems={table.totalItems}
+                                startIndex={table.startIndex}
+                                endIndex={table.endIndex}
+                                perPage={table.perPage}
+                                onPageChange={table.setPage}
+                                onPerPageChange={table.setPerPage}
+                            />
                         </div>
                     </div>
                 </div>

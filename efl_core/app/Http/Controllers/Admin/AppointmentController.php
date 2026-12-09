@@ -12,10 +12,10 @@ class AppointmentController extends Controller
 {
     public function index()
     {
-        $appointments = Appointment::with(['user', 'consultant'])->latest()->paginate(10);
+        $appointments = Appointment::with(['user', 'consultant'])->latest()->get();
 
         // Get students and staff for the form
-        $students = \App\Models\User::where('role', 'student')->get(['id', 'name']);
+        $students = \App\Models\User::where('role', 'student')->get(['id', 'name', 'email']);
         $consultants = \App\Models\User::whereIn('role', ['admin', 'staff'])->get(['id', 'name']);
 
         return Inertia::render('Admin/Appointments/Index', [
@@ -42,7 +42,13 @@ class AppointmentController extends Controller
             'meeting_link' => 'nullable|string',
         ]);
 
-        Appointment::create($validated);
+        $appointment = Appointment::create($validated);
+
+        \App\Services\LsaNotificationService::sendAppointmentNotification(
+            $appointment,
+            (string) $appointment->status,
+            auth()->id()
+        );
 
         return back()->with('success', 'Appointment created successfully');
     }
@@ -65,6 +71,21 @@ class AppointmentController extends Controller
         ]);
 
         $appointment->update($validated);
+
+        \App\Models\SystemNotification::notifyUser(
+            $appointment->user_id,
+            'Consultation ' . ucfirst((string) $appointment->status),
+            'Your consultation on ' . $appointment->date . ' at ' . $appointment->time . ' is now ' . strtoupper((string) $appointment->status) . '.',
+            'appointment',
+            route('student.appointments'),
+            auth()->id()
+        );
+
+        \App\Services\LsaNotificationService::sendAppointmentNotification(
+            $appointment->fresh(['user', 'consultant']),
+            (string) $appointment->status,
+            auth()->id()
+        );
 
         return back()->with('success', 'Appointment updated successfully');
     }

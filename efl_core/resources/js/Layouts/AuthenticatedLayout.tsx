@@ -18,6 +18,11 @@ export default function AuthenticatedLayout({ header, children }: any) {
             : normalized;
     };
 
+    const currentPath = typeof window !== 'undefined' ? window.location.pathname : '';
+    const isSettingsRoute =
+        currentPath.includes('/admin/settings') || currentPath.endsWith('/admin/menu');
+    const [settingsOpen, setSettingsOpen] = useState<boolean>(isSettingsRoute);
+
     const getNavItems = (role: string) => {
         const common = [
             { name: 'Dashboard', href: '/dashboard', icon: 'M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z' },
@@ -43,21 +48,38 @@ export default function AuthenticatedLayout({ header, children }: any) {
                 {
                     name: 'Settings',
                     icon: 'M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z M15 12a3 3 0 11-6 0 3 3 0 016 0z',
-                    submenu: [
-                        { name: 'System', href: '/admin/settings/system' },
-                        { name: 'Panel', href: '/admin/settings/panel' },
-                        { name: 'Languages', href: '/admin/settings/languages' },
-                        { name: 'Header Menu', href: '/admin/menu' },
-                        { name: 'Live Meet', href: '/admin/settings/live-meet' },
-                        { name: 'Storage', href: '/admin/settings/storage' },
-                        { name: 'Email Server', href: '/admin/settings/email' },
-                        { name: 'SMS', href: '/admin/settings/sms' },
-                        { name: 'Payment Gateway', href: '/admin/settings/payment' },
-                        { name: 'Chat Messenger', href: '/admin/settings/chat' },
-                        { name: 'Firebase', href: '/admin/settings/firebase' },
-                        { name: 'Homepage', href: '/admin/settings/homepage' },
-                        { name: 'Footer CMS', href: '/admin/settings/footer' },
-                    ]
+                    submenuGroups: [
+                        {
+                            heading: 'General & CMS',
+                            items: [
+                                { name: 'All Settings', href: '/admin/settings' },
+                                { name: 'System', href: '/admin/settings/system' },
+                                { name: 'Homepage', href: '/admin/settings/homepage' },
+                                { name: 'Header Menu', href: '/admin/menu' },
+                                { name: 'Footer CMS', href: '/admin/settings/footer' },
+                                { name: 'Stamp & Letterhead', href: '/admin/settings/documents' },
+                                { name: 'Panel', href: '/admin/settings/panel' },
+                                { name: 'Languages', href: '/admin/settings/languages' },
+                            ],
+                        },
+                        {
+                            heading: 'Communications',
+                            items: [
+                                { name: 'Email Server', href: '/admin/settings/email' },
+                                { name: 'SMS', href: '/admin/settings/sms' },
+                                { name: 'Live Meet', href: '/admin/settings/live-meet' },
+                                { name: 'Chat Messenger', href: '/admin/settings/chat' },
+                            ],
+                        },
+                        {
+                            heading: 'Infrastructure',
+                            items: [
+                                { name: 'Storage', href: '/admin/settings/storage' },
+                                { name: 'Payment Gateway', href: '/admin/settings/payment' },
+                                { name: 'Firebase', href: '/admin/settings/firebase' },
+                            ],
+                        },
+                    ],
                 },
             ];
         } else if (role === 'staff') {
@@ -116,16 +138,16 @@ export default function AuthenticatedLayout({ header, children }: any) {
                 <div className="p-4 space-y-2 mt-4 overflow-y-auto" style={{ maxHeight: 'calc(100vh - 200px)' }}>
                     {navItems.map((item: any) => (
                         <div key={item.name}>
-                            {'submenu' in item ? (
+                            {'submenuGroups' in item ? (
                                 <div>
                                     <button
-                                        onClick={() => {
-                                            const submenuEl = document.getElementById(`submenu-${item.name}`);
-                                            if (submenuEl) {
-                                                submenuEl.classList.toggle('hidden');
-                                            }
-                                        }}
-                                        className="flex items-center justify-between w-full space-x-3 px-4 py-3 rounded-xl transition-all duration-200 text-slate-300 hover:bg-primary-800/60 hover:text-white"
+                                        type="button"
+                                        onClick={() => setSettingsOpen((prev) => !prev)}
+                                        className={`flex items-center justify-between w-full space-x-3 px-4 py-3 rounded-xl transition-all duration-200 cursor-pointer ${
+                                            isSettingsRoute
+                                                ? 'bg-primary-600/30 text-white border-l-4 border-secondary-400'
+                                                : 'text-slate-300 hover:bg-primary-800/60 hover:text-white'
+                                        }`}
                                     >
                                         <div className="flex items-center space-x-3">
                                             <svg className="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -133,21 +155,38 @@ export default function AuthenticatedLayout({ header, children }: any) {
                                             </svg>
                                             <span className="font-medium">{item.name}</span>
                                         </div>
-                                        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <svg className={`w-4 h-4 transition-transform duration-200 ${settingsOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                                         </svg>
                                     </button>
-                                    <div id={`submenu-${item.name}`} className="hidden ml-8 mt-2 space-y-1">
-                                        {item.submenu.map((subItem: any) => (
-                                            <Link
-                                                key={subItem.name}
-                                                href={resolveHref(subItem.href)}
-                                                className="block px-4 py-2 text-sm text-slate-300 hover:text-secondary-400 hover:bg-primary-800/40 rounded-lg transition-colors"
-                                            >
-                                                {subItem.name}
-                                            </Link>
-                                        ))}
-                                    </div>
+                                    {settingsOpen && (
+                                        <div className="ml-4 pl-3 mt-2 space-y-3 border-l border-white/10">
+                                            {item.submenuGroups.map((group: any) => (
+                                                <div key={group.heading} className="space-y-0.5">
+                                                    <div className="px-3 pt-1 pb-0.5 text-[10px] font-black uppercase tracking-[0.16em] text-secondary-400/80">
+                                                        {group.heading}
+                                                    </div>
+                                                    {group.items.map((subItem: any) => {
+                                                        const targetHref = resolveHref(subItem.href);
+                                                        const isActive = currentPath === targetHref;
+                                                        return (
+                                                            <Link
+                                                                key={subItem.name}
+                                                                href={targetHref}
+                                                                className={`block px-3 py-1.5 text-xs rounded-lg transition-colors ${
+                                                                    isActive
+                                                                        ? 'bg-primary-600 text-white font-bold shadow-sm'
+                                                                        : 'text-slate-300 hover:text-secondary-400 hover:bg-primary-800/40'
+                                                                }`}
+                                                            >
+                                                                {subItem.name}
+                                                            </Link>
+                                                        );
+                                                    })}
+                                                </div>
+                                            ))}
+                                        </div>
+                                    )}
                                 </div>
                             ) : (
                                 <Link

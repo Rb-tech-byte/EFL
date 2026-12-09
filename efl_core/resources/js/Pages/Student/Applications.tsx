@@ -1,11 +1,14 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import Modal from '@/Components/Modal';
 import SecondaryButton from '@/Components/SecondaryButton';
 import DocumentPreviewModal from '@/Components/DocumentPreviewModal';
+import OfficialStampSignature from '@/Components/OfficialStampSignature';
 
 export default function Applications({ applications }: any) {
+    const pageProps = usePage().props as any;
+    const basePath = (pageProps.basePath || '').replace(/\/$/, '');
     const [previewApp, setPreviewApp] = useState<any>(null);
     const [docModal, setDocModal] = useState<{ show: boolean; title: string; url: string | null }>({
         show: false,
@@ -111,12 +114,16 @@ export default function Applications({ applications }: any) {
                 <div className="p-6">
                     {previewApp && (
                         <>
-                            <div className="flex justify-between items-start mb-4 border-b pb-2">
-                                <div>
-                                    <h2 className="text-xl font-bold text-gray-900">Application Preview</h2>
-                                    <p className="text-sm text-gray-500">#{previewApp.id} - {previewApp.university}</p>
+                            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4 border-b-2 border-[#006828] pb-3">
+                                <img
+                                    src={pageProps.documentBranding?.official_letterhead || `${basePath}/images/letterhead.png`}
+                                    alt="Liberty Study Abroad Consultancy Letterhead"
+                                    className="h-16 w-auto object-contain"
+                                />
+                                <div className="text-left sm:text-right">
+                                    <span className={`px-2.5 py-1 text-xs font-bold rounded-full ${previewApp.status === 'accepted' ? 'bg-green-100 text-green-800' : 'bg-blue-100 text-blue-800'}`}>{previewApp.status_label}</span>
+                                    <p className="text-xs text-gray-500 mt-1">Ref: LSA-APP-{String(previewApp.id).padStart(4, '0')}</p>
                                 </div>
-                                <span className={`px-2 py-1 text-xs font-bold rounded-full ${previewApp.status === 'accepted' ? 'bg-green-100 text-green-800' : 'bg-blue-100 text-blue-800'}`}>{previewApp.status_label}</span>
                             </div>
 
                             <div className="space-y-4 max-h-[70vh] overflow-y-auto">
@@ -167,19 +174,65 @@ export default function Applications({ applications }: any) {
                                                         <button
                                                             type="button"
                                                             onClick={() => setDocModal({ show: true, title: 'English Test Result', url: previewApp.data.english_test_path || previewApp.data.english_test_file_path })}
-                                                            className="px-3 py-1.5 bg-primary-50 hover:bg-indigo-100 text-primary-700 font-bold text-xs rounded-md border border-primary-200 transition cursor-pointer flex items-center gap-1"
+                                                            className="px-3 py-1.5 bg-primary-50 hover:bg-primary-100 text-primary-700 font-bold text-xs rounded-md border border-primary-200 transition cursor-pointer flex items-center gap-1"
                                                         >
                                                             Preview Document
                                                         </button>
                                                     ) : <span className="text-xs text-amber-600 font-semibold bg-amber-50 px-2 py-1 rounded">Missing</span>}
                                                 </li>
+
+                                                <li className="flex items-center justify-between bg-white border p-3 rounded-lg text-sm">
+                                                    <span className="flex items-center gap-2 font-semibold text-gray-800">
+                                                        Passport-Size Photo
+                                                        <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-gray-100 text-gray-500">Optional</span>
+                                                    </span>
+                                                    {previewApp.data.passport_photo_path ? (
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => setDocModal({ show: true, title: 'Passport-Size Photo', url: previewApp.data.passport_photo_path })}
+                                                            className="px-3 py-1.5 bg-primary-50 hover:bg-primary-100 text-primary-700 font-bold text-xs rounded-md border border-primary-200 transition cursor-pointer flex items-center gap-1"
+                                                        >
+                                                            Preview Photo
+                                                        </button>
+                                                    ) : <span className="text-xs text-gray-500 font-medium bg-gray-100 px-2 py-1 rounded">Not Uploaded</span>}
+                                                </li>
+
+                                                {Array.isArray(previewApp.data.additional_documents) && previewApp.data.additional_documents.map((doc: any, idx: number) => (
+                                                    <li key={doc.id || doc.path || idx} className="flex items-center justify-between bg-white border p-3 rounded-lg text-sm">
+                                                        <span className="flex items-center gap-2 font-semibold text-gray-800">
+                                                            {doc.label || doc.original_name || `Additional Document #${idx + 1}`}
+                                                            <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-primary-50 text-primary-700">Extra</span>
+                                                        </span>
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => setDocModal({ show: true, title: doc.label || 'Supporting Document', url: doc.path })}
+                                                            className="px-3 py-1.5 bg-primary-50 hover:bg-primary-100 text-primary-700 font-bold text-xs rounded-md border border-primary-200 transition cursor-pointer flex items-center gap-1"
+                                                        >
+                                                            Preview Document
+                                                        </button>
+                                                    </li>
+                                                ))}
                                             </ul>
                                         </div>
                                     </>
                                 )}
+
+                                <OfficialStampSignature
+                                    variant="compact"
+                                    applicationId={previewApp.id}
+                                    status={previewApp.status}
+                                    signedDate={previewApp.date}
+                                />
                             </div>
 
-                            <div className="mt-6 flex justify-end">
+                            <div className="mt-6 flex justify-end gap-3">
+                                <button
+                                    type="button"
+                                    onClick={() => window.print()}
+                                    className="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-white text-xs font-bold uppercase tracking-wider rounded-md transition cursor-pointer"
+                                >
+                                    Print
+                                </button>
                                 <SecondaryButton onClick={closePreview}>Close</SecondaryButton>
                             </div>
                         </>

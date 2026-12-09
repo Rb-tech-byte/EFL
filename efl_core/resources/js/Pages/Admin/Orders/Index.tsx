@@ -1,7 +1,44 @@
 import { Head, Link } from '@inertiajs/react';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
+import { AdminPagination, AdminTableToolbar, useAdminTable } from '@/Components/AdminTableControls';
+import { useMemo } from 'react';
 
 export default function AdminOrdersIndex({ orders, stats }: any) {
+    const orderFilters = useMemo(
+        () => [
+            {
+                key: 'status',
+                label: 'Statuses',
+                options: [
+                    { label: 'Completed', value: 'completed' },
+                    { label: 'Pending', value: 'pending' },
+                    { label: 'Failed', value: 'failed' },
+                    { label: 'Refunded', value: 'refunded' },
+                ],
+                match: (o: any, val: string) => o.status === val,
+            },
+        ],
+        []
+    );
+
+    const table = useAdminTable({
+        items: orders,
+        defaultPerPage: 5,
+        searchText: (o: any) =>
+            [o.order_number, o.user_name, o.user_email, o.status, o.total_amount, o.created_at].join(' '),
+        filters: orderFilters,
+    });
+
+    const exportColumns = [
+        { header: 'Order ID', accessor: (o: any) => `#${o.order_number}` },
+        { header: 'Customer', accessor: (o: any) => o.user_name || '' },
+        { header: 'Email', accessor: (o: any) => o.user_email || '' },
+        { header: 'Amount ($)', accessor: (o: any) => o.total_amount ?? 0 },
+        { header: 'Commission ($)', accessor: (o: any) => o.total_commission ?? 0 },
+        { header: 'Status', accessor: (o: any) => (o.status || '').toUpperCase() },
+        { header: 'Date', accessor: (o: any) => o.created_at || '' },
+    ];
+
     return (
         <AuthenticatedLayout header="Marketplace Orders">
             <Head title="Marketplace Orders" />
@@ -23,10 +60,28 @@ export default function AdminOrdersIndex({ orders, stats }: any) {
                     </div>
                 </div>
 
-                <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
-                    <div className="p-6 border-b border-gray-100 flex justify-between items-center">
+                <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden p-6">
+                    <div className="mb-4 flex justify-between items-center">
                         <h2 className="text-lg font-bold text-gray-900">All Transactions</h2>
                     </div>
+
+                    <AdminTableToolbar
+                        search={table.search}
+                        onSearchChange={table.setSearch}
+                        searchPlaceholder="Search order #, customer name, email..."
+                        filters={orderFilters}
+                        filterValues={table.filterValues}
+                        onFilterChange={table.setFilter}
+                        hasActiveFilters={table.hasActiveFilters}
+                        onResetFilters={table.resetFilters}
+                        totalCount={table.rawItems.length}
+                        filteredCount={table.totalItems}
+                        exportFilename="lsa-orders"
+                        exportTitle="Marketplace Orders"
+                        exportColumns={exportColumns}
+                        exportItems={table.filteredItems}
+                    />
+
                     <div className="overflow-x-auto">
                         <table className="w-full text-left border-collapse">
                             <thead>
@@ -41,7 +96,7 @@ export default function AdminOrdersIndex({ orders, stats }: any) {
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-gray-200">
-                                {orders.data.length > 0 ? orders.data.map((order: any) => (
+                                {table.paginatedItems.length > 0 ? table.paginatedItems.map((order: any) => (
                                     <tr key={order.id} className="hover:bg-gray-50 transition-colors">
                                         <td className="px-6 py-4 text-sm font-mono font-bold text-gray-900">#{order.order_number}</td>
                                         <td className="px-6 py-4">
@@ -60,7 +115,7 @@ export default function AdminOrdersIndex({ orders, stats }: any) {
                                         <td className="px-6 py-4 text-sm text-gray-600">{order.created_at}</td>
                                         <td className="px-6 py-4 text-right">
                                             <Link
-                                                href={`/admin/orders/${order.id}`}
+                                                href={route('admin.orders.show', order.id)}
                                                 className="p-2 text-gray-500 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition-colors inline-block"
                                             >
                                                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -72,12 +127,23 @@ export default function AdminOrdersIndex({ orders, stats }: any) {
                                     </tr>
                                 )) : (
                                     <tr>
-                                        <td colSpan={7} className="px-6 py-20 text-center text-gray-500">No orders found.</td>
+                                        <td colSpan={7} className="px-6 py-16 text-center text-gray-500">No orders match your search or filter.</td>
                                     </tr>
                                 )}
                             </tbody>
                         </table>
                     </div>
+
+                    <AdminPagination
+                        currentPage={table.currentPage}
+                        totalPages={table.totalPages}
+                        totalItems={table.totalItems}
+                        startIndex={table.startIndex}
+                        endIndex={table.endIndex}
+                        perPage={table.perPage}
+                        onPageChange={table.setPage}
+                        onPerPageChange={table.setPerPage}
+                    />
                 </div>
             </div>
         </AuthenticatedLayout>

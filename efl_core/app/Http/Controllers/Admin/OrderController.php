@@ -14,17 +14,17 @@ class OrderController extends Controller
     {
         $orders = Order::with('user')
             ->latest()
-            ->paginate(15)
-            ->through(function ($order) {
+            ->get()
+            ->map(function ($order) {
                 return [
                     'id' => $order->id,
                     'order_number' => $order->order_number,
-                    'user_name' => $order->user->name,
-                    'user_email' => $order->user->email,
+                    'user_name' => $order->user?->name ?? 'Unknown User',
+                    'user_email' => $order->user?->email ?? '',
                     'total_amount' => $order->total,
                     'total_commission' => $order->items()->sum('admin_commission'),
                     'status' => $order->status,
-                    'created_at' => $order->created_at->format('Y-m-d H:i'),
+                    'created_at' => $order->created_at?->format('Y-m-d H:i') ?? '',
                 ];
             });
 

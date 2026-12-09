@@ -21,16 +21,7 @@ Route::get('/', function (\Illuminate\Http\Request $request) {
         return $normalized;
     };
 
-    $universities = \App\Models\University::inRandomOrder()->take(6)->get()->map(function ($uni) use ($prefixAsset) {
-        if ($uni->logo && !str_starts_with($uni->logo, 'http')) {
-            if (str_starts_with($uni->logo, '/storage/') || str_starts_with($uni->logo, 'storage/')) {
-                $uni->logo = $prefixAsset($uni->logo);
-            } else {
-                $uni->logo = $prefixAsset(Storage::url($uni->logo));
-            }
-        }
-        return $uni;
-    });
+    $universities = \App\Models\University::inRandomOrder()->take(6)->get();
 
     $scholarships = \App\Models\Scholarship::with('university')->latest()->take(3)->get();
 
@@ -135,6 +126,7 @@ Route::get('/events', [\App\Http\Controllers\PublicController::class, 'events'])
 Route::get('/blog/{slug}', [\App\Http\Controllers\PublicController::class, 'blogShow'])->name('blog.show');
 Route::get('/events/{slug}', [\App\Http\Controllers\PublicController::class, 'eventShow'])->name('events.show');
 Route::post('/enquire', [PublicController::class, 'storeEnquiry'])->name('public.enquire');
+Route::post('/quick-apply', [PublicController::class, 'storeQuickApply'])->name('public.quick-apply');
 Route::get('/appointments', [PublicController::class, 'appointments'])->name('appointments.index');
 Route::post('/appointments', [PublicController::class, 'storeAppointment'])->name('appointments.store');
 
@@ -218,8 +210,13 @@ Route::middleware('auth')->group(function () {
         Route::get('messages', [\App\Http\Controllers\MessageController::class, 'index'])->name('admin.messages');
 
         // Settings Routes
+        Route::get('settings', [\App\Http\Controllers\Admin\SettingsController::class, 'index'])->name('admin.settings');
+
         Route::get('settings/system', [\App\Http\Controllers\Admin\SettingsController::class, 'system'])->name('admin.settings.system');
         Route::post('settings/system', [\App\Http\Controllers\Admin\SettingsController::class, 'updateSystem'])->name('admin.settings.system.update');
+
+        Route::get('settings/documents', [\App\Http\Controllers\Admin\SettingsController::class, 'documents'])->name('admin.settings.documents');
+        Route::post('settings/documents', [\App\Http\Controllers\Admin\SettingsController::class, 'updateDocuments'])->name('admin.settings.documents.update');
 
         Route::get('settings/live-meet', [\App\Http\Controllers\Admin\SettingsController::class, 'liveMeet'])->name('admin.settings.live-meet');
         Route::post('settings/live-meet', [\App\Http\Controllers\Admin\SettingsController::class, 'updateLiveMeet'])->name('admin.settings.live-meet.update');
@@ -235,9 +232,13 @@ Route::middleware('auth')->group(function () {
 
         Route::get('settings/email', [\App\Http\Controllers\Admin\SettingsController::class, 'email'])->name('admin.settings.email');
         Route::post('settings/email', [\App\Http\Controllers\Admin\SettingsController::class, 'updateEmail'])->name('admin.settings.email.update');
+        Route::post('settings/email/test', [\App\Http\Controllers\Admin\SettingsController::class, 'testEmail'])->name('admin.settings.email.test');
+        Route::post('settings/email/logs/{log}/resend', [\App\Http\Controllers\Admin\SettingsController::class, 'resendNotificationLog'])->name('admin.settings.email.logs.resend');
+        Route::delete('settings/email/logs', [\App\Http\Controllers\Admin\SettingsController::class, 'clearNotificationLogs'])->name('admin.settings.email.logs.clear');
 
         Route::get('settings/sms', [\App\Http\Controllers\Admin\SettingsController::class, 'sms'])->name('admin.settings.sms');
         Route::post('settings/sms', [\App\Http\Controllers\Admin\SettingsController::class, 'updateSms'])->name('admin.settings.sms.update');
+        Route::post('settings/sms/test', [\App\Http\Controllers\Admin\SettingsController::class, 'testSms'])->name('admin.settings.sms.test');
 
         Route::get('settings/chat', [\App\Http\Controllers\Admin\SettingsController::class, 'chat'])->name('admin.settings.chat');
         Route::post('settings/chat', [\App\Http\Controllers\Admin\SettingsController::class, 'updateChat'])->name('admin.settings.chat.update');

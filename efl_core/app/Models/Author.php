@@ -59,4 +59,9 @@ class Author extends Model
     {
         return $this->pen_name ?? $this->user->name;
     }
+
+    public function getProfileImageAttribute(?string $value): ?string
+    {
+        return \App\Support\PublicAssetUrl::prefix($value);
+    }
 }

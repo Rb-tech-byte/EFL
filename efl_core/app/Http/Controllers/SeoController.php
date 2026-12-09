@@ -166,8 +166,8 @@ class SeoController extends Controller
 
         try {
             if (Schema::hasTable('universities')) {
-                foreach (University::orderByRaw('COALESCE(ranking, 9999) ASC')->take(16)->get() as $uni) {
-                    $rank = $uni->ranking ? " (Rank #{$uni->ranking})" : '';
+                foreach (University::orderByRaw("CASE WHEN ranking IS NULL OR ranking = '' THEN 1 ELSE 0 END ASC, ranking ASC")->take(16)->get() as $uni) {
+                    $rank = $uni->ranking ? " (Ranking: {$uni->ranking})" : '';
                     $lines[] = "- [{$uni->name}]({$baseUrl}/universities/{$uni->slug}) — {$uni->country}{$rank}";
                 }
             }
@@ -209,7 +209,7 @@ class SeoController extends Controller
                     $lines[] = "- Country: {$uni->country}";
                     $lines[] = "- Institution Type: " . ($uni->university_type ?: 'Accredited University');
                     if ($uni->ranking) {
-                        $lines[] = "- Ranking: #{$uni->ranking}";
+                        $lines[] = "- Ranking: {$uni->ranking}";
                     }
                     if ($desc !== '') {
                         $lines[] = '- Overview: ' . mb_substr($desc, 0, 320);

@@ -9,7 +9,8 @@ import TextInput from '@/Components/TextInput';
 import InputError from '@/Components/InputError';
 import PrimaryButton from '@/Components/PrimaryButton';
 import SecondaryButton from '@/Components/SecondaryButton';
-import { useState } from 'react';
+import { AdminPagination, AdminTableToolbar, useAdminTable } from '@/Components/AdminTableControls';
+import { useMemo, useState } from 'react';
 
 export default function AppointmentIndex({ appointments, students, consultants }: { appointments: any, students: any[], consultants: any[] }) {
     const [showModal, setShowModal] = useState(false);
@@ -144,6 +145,68 @@ export default function AppointmentIndex({ appointments, students, consultants }
         },
     ];
 
+    const appointmentFilters = useMemo(
+        () => [
+            {
+                key: 'status',
+                label: 'Statuses',
+                options: [
+                    { label: 'Pending', value: 'pending' },
+                    { label: 'Confirmed', value: 'confirmed' },
+                    { label: 'Completed', value: 'completed' },
+                    { label: 'Cancelled', value: 'cancelled' },
+                ],
+                match: (row: any, val: string) => row.status === val,
+            },
+            {
+                key: 'channel',
+                label: 'Channels',
+                options: [
+                    { label: 'Zoom', value: 'Zoom' },
+                    { label: 'Google Meet', value: 'Google Meet' },
+                    { label: 'WhatsApp', value: 'WhatsApp' },
+                    { label: 'Phone Call', value: 'Phone Call' },
+                    { label: 'In-Person', value: 'In-Person' },
+                ],
+                match: (row: any, val: string) => (row.communication_channel || '') === val,
+            },
+        ],
+        []
+    );
+
+    const table = useAdminTable({
+        items: appointments,
+        defaultPerPage: 5,
+        searchText: (row: any) =>
+            [
+                row.user?.name,
+                row.user?.email,
+                row.phone,
+                row.topic,
+                row.university_name,
+                row.consultant?.name,
+                row.date,
+                row.time,
+                row.status,
+                row.communication_channel,
+            ].join(' '),
+        filters: appointmentFilters,
+    });
+
+    const exportColumns = [
+        { header: 'ID', accessor: (r: any) => r.id },
+        { header: 'Applicant', accessor: (r: any) => r.user?.name || 'Guest Student' },
+        { header: 'Email', accessor: (r: any) => r.user?.email || '' },
+        { header: 'Phone', accessor: (r: any) => r.phone || '' },
+        { header: 'Topic', accessor: (r: any) => r.topic || '' },
+        { header: 'University', accessor: (r: any) => r.university_name || '' },
+        { header: 'Date', accessor: (r: any) => r.date || '' },
+        { header: 'Time', accessor: (r: any) => r.time || '' },
+        { header: 'Channel', accessor: (r: any) => r.communication_channel || r.type || '' },
+        { header: 'Consultant', accessor: (r: any) => r.consultant?.name || 'Unassigned' },
+        { header: 'Status', accessor: (r: any) => (r.status || '').toUpperCase() },
+    ];
+
     return (
         <AuthenticatedLayout header="Appointments & Counselor Bookings">
             <Head title="Appointments Management" />
@@ -160,11 +223,26 @@ export default function AppointmentIndex({ appointments, students, consultants }
                 </div>
 
                 <Card>
-                    <div className="p-0">
+                    <div className="p-4 sm:p-6">
+                        <AdminTableToolbar
+                            search={table.search}
+                            onSearchChange={table.setSearch}
+                            searchPlaceholder="Search student, topic, university, consultant..."
+                            filters={appointmentFilters}
+                            filterValues={table.filterValues}
+                            onFilterChange={table.setFilter}
+                            hasActiveFilters={table.hasActiveFilters}
+                            onResetFilters={table.resetFilters}
+                            totalCount={table.rawItems.length}
+                            filteredCount={table.totalItems}
+                            exportFilename="lsa-appointments"
+                            exportTitle="Appointments & Consultations"
+                            exportColumns={exportColumns}
+                            exportItems={table.filteredItems}
+                        />
                         <Table
                             columns={columns}
-                            data={appointments.data}
-                            pagination={appointments}
+                            data={table.paginatedItems}
                             actions={(row) => (
                                 <div className="flex gap-3 justify-end text-sm">
                                     <button
@@ -181,6 +259,16 @@ export default function AppointmentIndex({ appointments, students, consultants }
                                     </button>
                                 </div>
                             )}
+                        />
+                        <AdminPagination
+                            currentPage={table.currentPage}
+                            totalPages={table.totalPages}
+                            totalItems={table.totalItems}
+                            startIndex={table.startIndex}
+                            endIndex={table.endIndex}
+                            perPage={table.perPage}
+                            onPageChange={table.setPage}
+                            onPerPageChange={table.setPerPage}
                         />
                     </div>
                 </Card>

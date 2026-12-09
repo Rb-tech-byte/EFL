@@ -1,12 +1,21 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import { Head, useForm, Link } from '@inertiajs/react';
-import { useState } from 'react';
+import { Head, useForm, Link, usePage } from '@inertiajs/react';
+import { useEffect, useState } from 'react';
 import PrimaryButton from '@/Components/PrimaryButton';
 import InputLabel from '@/Components/InputLabel';
-import ApplicationLogo from '@/Components/ApplicationLogo';
 import DocumentPreviewModal from '@/Components/DocumentPreviewModal';
+import OfficialStampSignature from '@/Components/OfficialStampSignature';
 
 export default function Show({ application }: any) {
+    const pageProps = usePage().props as any;
+    const basePath = (pageProps.basePath || '').replace(/\/$/, '');
+    const resolveAssetUrl = (path?: string | null) => {
+        if (!path) return '';
+        if (path.startsWith('http://') || path.startsWith('https://')) return path;
+        const normalized = path.startsWith('/') ? path : '/' + path;
+        return basePath && !normalized.startsWith(basePath + '/') ? basePath + normalized : normalized;
+    };
+
     const { data, setData, put, processing } = useForm({
         status: application.status,
         notes: application.notes || '',
@@ -27,29 +36,43 @@ export default function Show({ application }: any) {
         window.print();
     };
 
-    const appData = application.data || {};
+    // Auto-open print dialog when opened via ?print=1 from /admin/applications
+    useEffect(() => {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('print') === '1') {
+            const timer = setTimeout(() => {
+                window.print();
+            }, 450);
+            return () => clearTimeout(timer);
+        }
+    }, []);
 
-    const renderAttachment = (title: string, path: string | null, icon: string) => {
+    const appData = application.data || {};
+    const additionalDocuments: any[] = Array.isArray(appData.additional_documents) ? appData.additional_documents : [];
+
+    const renderAttachment = (title: string, path: string | null, icon: string, isOptional = false) => {
         if (!path) {
             return (
-                <div className="p-4 border border-dashed rounded-xl text-center bg-amber-50/50">
-
-                    <div className="text-xs font-semibold text-amber-700">{title} Missing</div>
+                <div className={`p-4 border border-dashed rounded-xl text-center ${isOptional ? 'bg-gray-50 border-gray-200' : 'bg-amber-50/50'}`}>
+                    <div className={`text-xs font-semibold ${isOptional ? 'text-gray-500' : 'text-amber-700'}`}>
+                        {title} {isOptional ? '(Optional — Not Provided)' : 'Missing'}
+                    </div>
                 </div>
             );
         }
 
-        const cleanUrl = path.split('?')[0].toLowerCase();
+        const resolvedUrl = resolveAssetUrl(path);
+        const cleanUrl = resolvedUrl.split('?')[0].toLowerCase();
         const ext = cleanUrl.split('.').pop() || '';
         const isImage = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg'].includes(ext);
 
         return (
             <div className="p-4 border rounded-xl bg-gray-50/50 space-y-2 print-document-item border-gray-200">
-                <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                        <span className="text-xl">{icon}</span>
-                        <div>
-                            <div className="text-sm font-bold text-gray-900">{title}</div>
+                <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 min-w-0">
+                        <span className="text-xs font-black px-2 py-1 rounded bg-primary-100 text-primary-800">{icon}</span>
+                        <div className="min-w-0">
+                            <div className="text-sm font-bold text-gray-900 truncate">{title}</div>
                             <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-gray-200 text-gray-700">
                                 {ext.toUpperCase()}
                             </span>
@@ -58,9 +81,9 @@ export default function Show({ application }: any) {
                     <button
                         type="button"
                         onClick={() => setDocModal({ show: true, title, url: path })}
-                        className="no-print px-3 py-1.5 bg-primary-50 hover:bg-indigo-100 text-primary-700 font-bold text-xs rounded-lg border border-primary-200 transition cursor-pointer flex items-center gap-1"
+                        className="no-print px-3 py-1.5 bg-primary-50 hover:bg-primary-100 text-primary-700 font-bold text-xs rounded-lg border border-primary-200 transition cursor-pointer flex items-center gap-1 flex-shrink-0"
                     >
-                        Preview Document
+                        Preview
                     </button>
                 </div>
 
@@ -68,15 +91,15 @@ export default function Show({ application }: any) {
                 {isImage ? (
                     <div className="pt-2">
                         <img
-                            src={path}
+                            src={resolvedUrl}
                             alt={title}
                             className="print-document-img max-h-56 max-w-full rounded-lg border border-gray-300 object-contain bg-white shadow-sm"
                         />
                     </div>
                 ) : (
                     <div className="pt-2 border-t border-gray-200 text-xs text-gray-700">
-                        <p className="font-semibold text-indigo-900">Attached File Path:</p>
-                        <p className="font-mono text-[11px] text-gray-600 break-all bg-white p-2 rounded border border-gray-200 mt-1">{path}</p>
+                        <p className="font-semibold text-primary-900">Attached File:</p>
+                        <p className="font-mono text-[11px] text-gray-600 break-all bg-white p-2 rounded border border-gray-200 mt-1">{path.split('/').pop()}</p>
                     </div>
                 )}
             </div>
@@ -116,29 +139,33 @@ export default function Show({ application }: any) {
                 }
 
                 @media screen {
-                    .print-header-banner { display: none; }
-                    .print-signature-block { display: none; }
+                    .print-header-banner { display: flex; }
+                    .print-signature-block { display: block; }
                 }
             `}</style>
 
             <div className="py-12">
                 <div className="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
 
-                    {/* Official Branded Print Banner (Appears on Print Output) */}
-                    <div className="print-header-banner flex justify-between items-center pb-4 mb-2 border-b-2 border-[#006828] bg-white p-6 rounded-2xl shadow-sm">
-                        <div className="flex items-center gap-4">
-                            <ApplicationLogo className="w-14 h-14" />
-                            <div>
-                                <h1 className="text-2xl font-black tracking-tight text-[#006828]">LIBERTY STUDY ABROAD</h1>
-                                <p className="text-xs font-bold text-red-600 uppercase tracking-widest">Official Student Application File</p>
-                            </div>
+                    {/* Official Company Letterhead (Top of Application Form — Screen & Print) */}
+                    <div className="print-header-banner flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-5 mb-2 border-b-2 border-[#006828] bg-white p-6 rounded-2xl shadow-sm">
+                        <div className="flex items-center">
+                            <img
+                                src={pageProps.documentBranding?.official_letterhead || `${basePath}/images/letterhead.png`}
+                                alt="Liberty Study Abroad Consultancy Letterhead"
+                                className="h-24 sm:h-28 w-auto max-w-full object-contain"
+                            />
                         </div>
-                        <div className="text-right">
-                            <div className="inline-block px-4 py-1.5 rounded-lg bg-red-600 text-white font-black text-xs uppercase tracking-widest mb-1 shadow-sm">
-                                {application.status?.replace('_', ' ')}
+                        <div className="text-left sm:text-right flex-shrink-0">
+                            <div className="inline-block px-3.5 py-1.5 rounded-lg bg-[#006828] text-white font-black text-xs uppercase tracking-widest shadow-sm mb-1.5">
+                                {(data.status || application.status)?.replace('_', ' ')}
                             </div>
-                            <p className="text-xs text-gray-500 font-semibold">Ref ID: #{application.id}</p>
-                            <p className="text-[11px] text-gray-400">Date: {application.submitted_at ? new Date(application.submitted_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : new Date().toLocaleDateString()}</p>
+                            <p className="text-xs font-bold text-gray-700">
+                                Ref: <span className="font-mono">LSA-APP-{String(application.id).padStart(4, '0')}</span>
+                            </p>
+                            <p className="text-[11px] text-gray-500 mt-0.5">
+                                Date: {application.submitted_at ? new Date(application.submitted_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+                            </p>
                         </div>
                     </div>
 
@@ -174,7 +201,23 @@ export default function Show({ application }: any) {
                         {/* Column 1: Applicant & Program Info */}
                         <div className="md:col-span-1 space-y-6">
                             <div className="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6 border-l-4 border-[#006828]">
-                                <h4 className="font-bold text-sm uppercase tracking-wider text-[#006828] border-b pb-2 mb-4">Applicant Profile</h4>
+                                <div className="flex items-start justify-between gap-3 border-b pb-2 mb-4">
+                                    <h4 className="font-bold text-sm uppercase tracking-wider text-[#006828]">Applicant Profile</h4>
+                                    {appData.passport_photo_path && (
+                                        <button
+                                            type="button"
+                                            onClick={() => setDocModal({ show: true, title: 'Passport-Size Photo', url: appData.passport_photo_path })}
+                                            className="cursor-pointer flex-shrink-0"
+                                            title="Click to preview passport-size photo"
+                                        >
+                                            <img
+                                                src={resolveAssetUrl(appData.passport_photo_path)}
+                                                alt="Applicant Passport Photo"
+                                                className="w-16 h-20 object-cover rounded-lg border-2 border-[#006828]/40 shadow-sm"
+                                            />
+                                        </button>
+                                    )}
+                                </div>
                                 <div className="space-y-2 text-sm">
                                     <p><span className="font-semibold text-gray-700">Full Name:</span> {appData.first_name || appData.last_name ? `${appData.first_name || ''} ${appData.last_name || ''}` : application.user?.name}</p>
                                     <p><span className="font-semibold text-gray-700">User Account:</span> {application.user?.name}</p>
@@ -230,13 +273,33 @@ export default function Show({ application }: any) {
                                 </div>
                             </div>
 
-                            <div className="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
-                                <h4 className="font-bold text-sm uppercase tracking-wider text-gray-800 border-b pb-2 mb-4">Attached Documents</h4>
-                                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div className="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6 space-y-5 relative">
+                                <h4 className="font-bold text-sm uppercase tracking-wider text-gray-800 border-b pb-2">Attached Documents</h4>
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     {renderAttachment('Passport Copy', appData.passport_path || appData.passport_file_path, 'ID')}
                                     {renderAttachment('Academic Transcripts', appData.transcript_path || appData.transcript_file_path, 'TR')}
                                     {renderAttachment('English Test Result', appData.english_test_path || appData.english_test_file_path, 'EN')}
+                                    {renderAttachment('Passport-Size Photo', appData.passport_photo_path || null, 'PH', true)}
                                 </div>
+
+                                {additionalDocuments.length > 0 && (
+                                    <div className="pt-4 border-t border-gray-200 space-y-3">
+                                        <h5 className="font-bold text-xs uppercase tracking-wider text-primary-700">
+                                            Additional Supporting Attachments ({additionalDocuments.length})
+                                        </h5>
+                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                            {additionalDocuments.map((doc: any, idx: number) => (
+                                                <div key={doc.id || doc.path || idx}>
+                                                    {renderAttachment(
+                                                        doc.label || doc.original_name || `Supporting Document #${idx + 1}`,
+                                                        doc.path || null,
+                                                        `#${idx + 1}`
+                                                    )}
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                )}
                             </div>
 
                             {/* Admin Notes */}
@@ -246,24 +309,17 @@ export default function Show({ application }: any) {
                                     {application.notes || 'No internal admin notes recorded.'}
                                 </div>
                             </div>
-
-                            {/* Printable Signature & Verification Block */}
-                            <div className="print-signature-block pt-8 mt-8 border-t border-gray-300">
-                                <div className="grid grid-cols-2 gap-12 text-sm">
-                                    <div>
-                                        <p className="font-bold text-xs uppercase tracking-wider text-gray-500 mb-8">Admissions Officer Signature</p>
-                                        <div className="border-b border-gray-400 w-4/5"></div>
-                                        <p className="text-xs text-gray-600 mt-1">Authorized Representative</p>
-                                    </div>
-                                    <div>
-                                        <p className="font-bold text-xs uppercase tracking-wider text-gray-500 mb-8">Official Verification Seal</p>
-                                        <div className="w-24 h-24 border-2 border-dashed border-gray-300 rounded-full flex items-center justify-center text-[10px] font-bold text-gray-400 uppercase tracking-widest text-center p-2">
-                                            LSA SEAL STAMP
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
                         </div>
+                    </div>
+
+                    {/* Official Stamp & Signature at the Bottom of the Application Form (Full Width — Screen & Print) */}
+                    <div className="print-signature-block">
+                        <OfficialStampSignature
+                            variant="full"
+                            applicationId={application.id}
+                            status={data.status || application.status}
+                            signedDate={application.updated_at || application.submitted_at}
+                        />
                     </div>
                 </div>
             </div>

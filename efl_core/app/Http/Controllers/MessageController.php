@@ -116,6 +116,17 @@ class MessageController extends Controller
             'is_read' => false,
         ]);
 
+        \App\Models\SystemNotification::notifyUser(
+            (int) $request->recipient_id,
+            'New Message from ' . $user->name,
+            \Illuminate\Support\Str::limit(strip_tags((string) $request->body), 120),
+            'message',
+            route('messages.index'),
+            $user->id
+        );
+
+        \App\Services\LsaNotificationService::sendDirectMessageAlert($message);
+
         return redirect()->back()->with('success', 'Message sent successfully.');
     }
 

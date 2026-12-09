@@ -65,48 +65,23 @@ class ApplicationController extends Controller
 
     public function update(Request $request, Application $application)
     {
-        $request->validate([
+        $request->validate(array_merge([
             'status' => 'required|string|in:draft,submitted,under_review,accepted,rejected',
             'notes' => 'nullable|string',
             'program_id' => 'nullable|exists:programs,id',
-            'data.passport_file' => 'nullable|file|mimes:pdf,jpg,jpeg,png,webp,doc,docx|max:10240',
-            'data.transcript_file' => 'nullable|file|mimes:pdf,jpg,jpeg,png,webp,doc,docx|max:10240',
-            'data.english_test_file' => 'nullable|file|mimes:pdf,jpg,jpeg,png,webp,doc,docx|max:10240',
-            'passport_file' => 'nullable|file|mimes:pdf,jpg,jpeg,png,webp,doc,docx|max:10240',
-            'transcript_file' => 'nullable|file|mimes:pdf,jpg,jpeg,png,webp,doc,docx|max:10240',
-            'english_test_file' => 'nullable|file|mimes:pdf,jpg,jpeg,png,webp,doc,docx|max:10240',
-        ]);
+        ], \App\Support\ApplicationDocumentHandler::validationRules(true)));
 
-        $currentData = $application->data ?? [];
         $inputData = $request->input('data', []);
 
         if (!is_array($inputData)) {
             $inputData = [];
         }
 
-        // Handle File Uploads from Admin
-        $fileKeys = ['passport_file', 'transcript_file', 'english_test_file'];
-        foreach ($fileKeys as $key) {
-            $pathKey = str_replace('_file', '_path', $key);
-            if ($request->hasFile("data.{$key}")) {
-                $path = $request->file("data.{$key}")->store("applications/{$application->id}", 'public');
-                $inputData[$pathKey] = '/storage/' . $path;
-            } elseif ($request->hasFile($key)) {
-                $path = $request->file($key)->store("applications/{$application->id}", 'public');
-                $inputData[$pathKey] = '/storage/' . $path;
-            } else {
-                if (isset($inputData[$pathKey]) && empty($inputData[$pathKey]) && !empty($currentData[$pathKey])) {
-                    unset($inputData[$pathKey]);
-                }
-            }
-            unset($inputData[$key]);
-        }
-
         if ($request->has('statement') && !isset($inputData['statement'])) {
             $inputData['statement'] = $request->input('statement');
         }
 
-        $mergedData = array_merge($currentData, $inputData);
+        $mergedData = \App\Support\ApplicationDocumentHandler::mergeAndStore($request, $application, $inputData);
 
         $updatePayload = [
             'status' => $request->status,
@@ -120,13 +95,20 @@ class ApplicationController extends Controller
 
         $application->update($updatePayload);
 
-        // Notify student of the updated status
+        // Notify student of the updated status (Bell + LSA-branded Email, SMS, & Portal Message)
         \App\Models\SystemNotification::notifyUser(
             $application->user_id,
            'Application Status Updated',
             'Your university admission application #' . $application->id . ' has been updated to ' . strtoupper(str_replace('_', ' ', $request->status)) . '.',
             'application',
             route('dashboard')
+        );
+
+        \App\Services\LsaNotificationService::sendApplicationStatusUpdated(
+            $application->fresh(['user', 'program.university']),
+            (string) $request->status,
+            $request->notes,
+            auth()->id()
         );
 
         return redirect()->route('admin.applications.show', $application->id)->with('success', 'Application updated successfully.');

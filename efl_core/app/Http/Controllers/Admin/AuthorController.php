@@ -16,12 +16,13 @@ class AuthorController extends Controller
         $authors = Author::with('user')
             ->withCount('books')
             ->latest()
-            ->paginate(10)
-            ->through(function ($author) {
+            ->get()
+            ->map(function ($author) {
                 return [
                     'id' => $author->id,
-                    'name' => $author->pen_name ?? $author->user->name,
-                    'email' => $author->user->email,
+                    'user_id' => $author->user_id,
+                    'name' => $author->pen_name ?? $author->user?->name ?? 'Unknown Author',
+                    'email' => $author->user?->email ?? '',
                     'pen_name' => $author->pen_name,
                     'bio' => $author->bio,
                     'profile_image' => $author->profile_image,
@@ -29,7 +30,7 @@ class AuthorController extends Controller
                     'commission_rate' => $author->commission_rate,
                     'total_earnings' => $author->total_earnings,
                     'books_count' => $author->books_count,
-                    'created_at' => $author->created_at->format('Y-m-d'),
+                    'created_at' => $author->created_at?->format('Y-m-d') ?? '',
                 ];
             });
 
@@ -77,12 +78,14 @@ class AuthorController extends Controller
     public function approve(Author $author)
     {
         $author->update(['status' => 'approved']);
+        \App\Services\LsaNotificationService::sendAuthorStatusNotification($author, 'approved', auth()->id());
         return back()->with('success', 'Author approved successfully');
     }
 
     public function reject(Author $author)
     {
         $author->update(['status' => 'rejected']);
+        \App\Services\LsaNotificationService::sendAuthorStatusNotification($author, 'rejected', auth()->id());
         return back()->with('success', 'Author rejected successfully');
     }
 }

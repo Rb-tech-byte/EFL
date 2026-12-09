@@ -80,36 +80,17 @@ class ApplicationController extends Controller
             abort(403);
         }
 
-        $request->validate([
+        $request->validate(array_merge([
             'current_step' => 'nullable|integer|min:1|max:10',
             'data' => 'nullable|array',
-            'data.passport_file' => 'nullable|file|mimes:pdf,jpg,jpeg,png,webp,doc,docx|max:10240',
-            'data.transcript_file' => 'nullable|file|mimes:pdf,jpg,jpeg,png,webp,doc,docx|max:10240',
-            'data.english_test_file' => 'nullable|file|mimes:pdf,jpg,jpeg,png,webp,doc,docx|max:10240',
-        ]);
+        ], \App\Support\ApplicationDocumentHandler::validationRules()));
 
-        $currentData = $application->data ?? [];
         $inputData = $request->input('data', []);
-
-        // Handle File Uploads
-        $fileKeys = ['passport_file', 'transcript_file', 'english_test_file'];
-        foreach ($fileKeys as $key) {
-            $pathKey = str_replace('_file', '_path', $key);
-            if ($request->hasFile("data.{$key}")) {
-                $path = $request->file("data.{$key}")->store("applications/{$application->id}", 'public');
-                $inputData[$pathKey] = '/storage/' . $path;
-            } else {
-                // Safeguard: If no new file uploaded, do not overwrite existing path with empty value from input
-                if (isset($inputData[$pathKey]) && empty($inputData[$pathKey]) && !empty($currentData[$pathKey])) {
-                    unset($inputData[$pathKey]);
-                }
-            }
-            // Remove file objects/keys from inputData array before persisting to JSON
-            unset($inputData[$key]);
+        if (!is_array($inputData)) {
+            $inputData = [];
         }
 
-        // Merge recursively or simple merge? Simple merge of top keys usually enough for wizard steps.
-        $mergedData = array_merge($currentData, $inputData);
+        $mergedData = \App\Support\ApplicationDocumentHandler::mergeAndStore($request, $application, $inputData);
 
         $application->update([
             'data' => $mergedData,
@@ -146,6 +127,9 @@ class ApplicationController extends Controller
                 route('admin.applications.show', $application->id),
                 Auth::id()
             );
+
+            // 3. Send LSA-branded Email & SMS notifications
+            \App\Services\LsaNotificationService::sendApplicationSubmitted($application);
 
             return redirect()->route('dashboard')->with('success', 'Application Submitted Successfully!');
         }

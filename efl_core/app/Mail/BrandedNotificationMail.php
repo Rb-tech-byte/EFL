@@ -16,27 +16,31 @@ class BrandedNotificationMail extends Mailable
 
     /**
      * @param  array<int, string>  $paragraphs
+     * @param  array<string, string>  $details
      */
     public function __construct(
         public string $subjectLine,
         public string $heading,
         public array $paragraphs,
-        public ?string $eyebrow = 'Liberty Study Abroad',
+        public ?string $eyebrow = 'Liberty Study Abroad Consultancy',
         public ?string $actionText = null,
         public ?string $actionUrl = null,
         public ?string $footnote = null,
         public ?string $preheader = null,
+        public array $details = [],
+        public ?string $badgeText = null,
+        public string $badgeTone = 'green', // green, gold, blue, red, slate
     ) {}
 
     public function envelope(): Envelope
     {
+        $fromAddress = config('mail.from.address') ?: 'info@libertystudyabroad.com';
+        $fromName = config('mail.from.name') ?: 'Liberty Study Abroad Consultancy';
+
         return new Envelope(
-            from: new Address(
-                config('mail.from.address', 'info@libertystudyabroad.com'),
-                config('mail.from.name', 'Liberty Study Abroad'),
-            ),
+            from: new Address($fromAddress, $fromName),
             replyTo: [
-                new Address('hello@libertystudyabroad.com', 'Liberty Study Abroad Support'),
+                new Address($fromAddress, $fromName),
             ],
             subject: $this->subjectLine,
         );
@@ -46,7 +50,7 @@ class BrandedNotificationMail extends Mailable
     {
         return new Headers(
             text: [
-                'List-Unsubscribe' => '<mailto:unsubscribe@libertystudyabroad.com?subject=unsubscribe>',
+                'List-Unsubscribe' => '<mailto:info@libertystudyabroad.com?subject=unsubscribe>',
                 'List-Unsubscribe-Post' => 'List-Unsubscribe=One-Click',
                 'X-Auto-Response-Suppress' => 'OOF, AutoReply',
             ],
@@ -67,8 +71,10 @@ class BrandedNotificationMail extends Mailable
                 'actionUrl' => $this->actionUrl,
                 'footnote' => $this->footnote,
                 'preheader' => $this->preheader ?? ($this->paragraphs[0] ?? $this->heading),
+                'details' => $this->details,
+                'badgeText' => $this->badgeText,
+                'badgeTone' => $this->badgeTone,
             ],
         );
     }
 }
-

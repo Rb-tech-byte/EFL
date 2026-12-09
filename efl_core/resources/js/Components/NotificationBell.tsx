@@ -57,7 +57,13 @@ export default function NotificationBell() {
 
     const fetchNotifications = async (isInitial = false) => {
         try {
-            const res = await fetch('/api/notifications');
+            const res = await fetch(route('notifications.index'), {
+                credentials: 'same-origin',
+                headers: {
+                    Accept: 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest',
+                },
+            });
             if (res.ok) {
                 const data = await res.json();
                 const newUnread = data.unreadCount || 0;
@@ -100,9 +106,12 @@ export default function NotificationBell() {
 
     const markAsRead = async (id: number, actionUrl?: string) => {
         try {
-            await fetch(`/api/notifications/${id}/read`, {
+            await fetch(route('notifications.read', id), {
                 method: 'POST',
+                credentials: 'same-origin',
                 headers: {
+                    Accept: 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest',
                     'X-CSRF-TOKEN': (document.querySelector('meta[name="csrf-token"]') as any)?.content || '',
                 }
             });
@@ -119,9 +128,12 @@ export default function NotificationBell() {
 
     const markAllAsRead = async () => {
         try {
-            await fetch('/api/notifications/read-all', {
+            await fetch(route('notifications.readAll'), {
                 method: 'POST',
+                credentials: 'same-origin',
                 headers: {
+                    Accept: 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest',
                     'X-CSRF-TOKEN': (document.querySelector('meta[name="csrf-token"]') as any)?.content || '',
                 }
             });
@@ -133,9 +145,12 @@ export default function NotificationBell() {
     const deleteNotification = async (e: React.MouseEvent, id: number) => {
         e.stopPropagation();
         try {
-            await fetch(`/api/notifications/${id}`, {
+            await fetch(route('notifications.destroy', id), {
                 method: 'DELETE',
+                credentials: 'same-origin',
                 headers: {
+                    Accept: 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest',
                     'X-CSRF-TOKEN': (document.querySelector('meta[name="csrf-token"]') as any)?.content || '',
                 }
             });

@@ -1,5 +1,5 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import { Head, useForm } from '@inertiajs/react';
+import { Head, Link, useForm } from '@inertiajs/react';
 import InputLabel from '@/Components/InputLabel';
 import TextInput from '@/Components/TextInput';
 import InputError from '@/Components/InputError';
@@ -119,6 +119,21 @@ export default function SystemSettings({ settings }: { settings: any }) {
                                             <img src={data.site_favicon} alt="Favicon" className="h-8 w-8 object-contain border rounded p-1 bg-white" />
                                         </div>
                                     )}
+                                </div>
+
+                                <div className="bg-primary-50/40 p-4 rounded-lg border border-primary-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                    <div>
+                                        <h3 className="text-sm font-bold text-gray-900">Official Letterhead, Stamp &amp; Signature</h3>
+                                        <p className="text-xs text-gray-600 mt-0.5">
+                                            Upload or update the company letterhead, official stamp, signatory name, and signature used on application documents.
+                                        </p>
+                                    </div>
+                                    <Link
+                                        href={route('admin.settings.documents')}
+                                        className="inline-flex items-center justify-center px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold rounded-lg transition whitespace-nowrap"
+                                    >
+                                        Manage Stamp &amp; Letterhead &rarr;
+                                    </Link>
                                 </div>
 
                                 <div>

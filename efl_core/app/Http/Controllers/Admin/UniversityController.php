@@ -22,7 +22,7 @@ class UniversityController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'country' => 'required|string|max:255',
-            'ranking' => 'nullable|integer',
+            'ranking' => 'nullable|string|max:255',
             'description' => 'nullable|string',
             'website' => 'nullable|url',
             'university_type' => 'nullable|string',
@@ -78,7 +78,7 @@ class UniversityController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'country' => 'required|string|max:255',
-            'ranking' => 'nullable|integer',
+            'ranking' => 'nullable|string|max:255',
             'description' => 'nullable|string',
             'website' => 'nullable|url',
             'university_type' => 'nullable|string',

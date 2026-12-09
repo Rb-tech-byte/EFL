@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # ==============================================================================
-# Liberty Study Abroad (LSA) ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Automated Production Deployment Script
+# Liberty Study Abroad (LSA) - Automated Production Deployment Script
 # ==============================================================================
 # Fetches latest codebase from Git, configures efl_core/.env, installs Composer
 # packages, syncs/builds frontend assets + icons, runs DB migrations + full
@@ -70,7 +70,7 @@ IMPORT_SQL_FILE="${IMPORT_SQL_FILE:-}"
 
 usage() {
     cat << 'USAGE'
-Liberty Study Abroad ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Automated Deployment Script
+Liberty Study Abroad - Automated Deployment Script
 
 Options:
   --repo=URL              Git repository URL (default: https://github.com/Rb-tech-byte/EFL.git)
@@ -170,7 +170,7 @@ detect_composer() {
 
 COMPOSER_BIN="$(detect_composer || true)"
 if [ -z "$COMPOSER_BIN" ]; then
-    log "Composer not found in PATH ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â downloading composer.phar locally"
+    log "Composer not found in PATH - downloading composer.phar locally"
     curl -fsSL https://getcomposer.org/installer -o "${PROJECT_ROOT}/composer-setup.php"
     "$PHP_BIN" "${PROJECT_ROOT}/composer-setup.php" --install-dir="${PROJECT_ROOT}" --filename=composer.phar --quiet
     rm -f "${PROJECT_ROOT}/composer-setup.php"
@@ -364,7 +364,7 @@ else
 fi
 
 log "Mirroring build assets, favicons, icons, and manifest to root & public"
-rm -rf "${PROJECT_ROOT}/build" "${PROJECT_ROOT}/public/build"
+rm -rf "${PROJECT_ROOT}/build" "${PROJECT_ROOT}/public/build" "${PROJECT_ROOT}/_assets"
 mkdir -p "${PROJECT_ROOT}/build" "${PROJECT_ROOT}/public/build" "${PROJECT_ROOT}/icons"
 cp -a "${EF_CORE}/public/build/." "${PROJECT_ROOT}/build/"
 cp -a "${EF_CORE}/public/build/." "${PROJECT_ROOT}/public/build/"
@@ -405,8 +405,9 @@ ln -sfn "${EF_CORE}/storage/app/public" "${PROJECT_ROOT}/storage"
 rm -rf "${EF_CORE}/public/storage" 2>/dev/null || true
 ln -sfn "${EF_CORE}/storage/app/public" "${EF_CORE}/public/storage"
 
-find "${EF_CORE}/storage" "${EF_CORE}/bootstrap/cache" -type d -exec chmod 775 {} + 2>/dev/null || true
-find "${EF_CORE}/storage" "${EF_CORE}/bootstrap/cache" -type f ! -name '.gitignore' -exec chmod 664 {} + 2>/dev/null || true
+find "${EF_CORE}/storage" "${EF_CORE}/bootstrap/cache" -type d -exec chmod 755 {} + 2>/dev/null || true
+find "${EF_CORE}/storage" "${EF_CORE}/bootstrap/cache" -type f ! -name '.gitignore' -exec chmod 644 {} + 2>/dev/null || true
+chmod -R a+rX "${EF_CORE}/storage/app/public" 2>/dev/null || true
 
 # ------------------------------------------------------------------------------
 # 7. Database Connection Check, Optional SQL Import, Migrations & Full Seeding
@@ -497,6 +498,7 @@ log "Deployment Verification Summary"
     echo "  Events        : " . App\Models\Event::count() . "\n";
     echo "  Menu Links    : " . App\Models\MenuLink::count() . "\n";
     echo "  Settings      : " . App\Models\Setting::count() . "\n";
+    echo "  Notif. Logs   : " . App\Models\NotificationLog::count() . "\n";
     echo "  Build Manifest: " . (file_exists(public_path("build/manifest.json")) ? "OK" : "MISSING") . "\n";
 '
 

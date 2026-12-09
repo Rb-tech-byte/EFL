@@ -42,4 +42,19 @@ class University extends Model
     {
         return $this->hasMany(UniversityStory::class)->orderBy('order');
     }
+
+    public function getLogoAttribute(?string $value): ?string
+    {
+        return \App\Support\PublicAssetUrl::prefix($value);
+    }
+
+    public function getHeroImageAttribute(?string $value): ?string
+    {
+        return \App\Support\PublicAssetUrl::prefix($value);
+    }
+
+    public function getLogoUrlAttribute(): ?string
+    {
+        return $this->logo;
+    }
 }

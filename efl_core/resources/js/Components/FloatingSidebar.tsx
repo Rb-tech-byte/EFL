@@ -34,6 +34,7 @@ export default function FloatingSidebar() {
         phone: '',
         entry_level: '',
         course: '',
+        custom_course: '',
         intake_date: '',
         source: '',
         consent: false,
@@ -50,6 +51,7 @@ export default function FloatingSidebar() {
         phone: '',
         entry_level: '',
         course: '',
+        custom_course: '',
         intake_date: '',
         source: '',
         consent: false,
@@ -105,9 +107,10 @@ export default function FloatingSidebar() {
             return;
         }
         setEnquireCaptchaError(false);
-        enquireForm.post('/enquire', {
+        enquireForm.post(route('public.enquire'), {
             onSuccess: () => {
                 setEnquireOpen(false);
+                enquireForm.reset();
                 handleRefreshEnquireCaptcha();
             },
         });
@@ -120,9 +123,10 @@ export default function FloatingSidebar() {
             return;
         }
         setApplyCaptchaError(false);
-        applyForm.post('/quick-apply', {
+        applyForm.post(route('public.quick-apply'), {
             onSuccess: () => {
                 setApplyOpen(false);
+                applyForm.reset();
                 handleRefreshApplyCaptcha();
             },
         });
@@ -201,7 +205,7 @@ export default function FloatingSidebar() {
                                     placeholder="Full Name as per IC / Passport *"
                                     value={enquireForm.data.full_name}
                                     onChange={(e) => enquireForm.setData('full_name', e.target.value)}
-                                    className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-all placeholder-gray-400"
+                                    className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all placeholder-gray-400"
                                 />
                             </div>
 
@@ -211,7 +215,7 @@ export default function FloatingSidebar() {
                                     required
                                     value={enquireForm.data.nationality}
                                     onChange={(e) => enquireForm.setData('nationality', e.target.value)}
-                                    className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-all"
+                                    className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all"
                                 >
                                     <option value="">Select Nationality *</option>
                                     <option value="Tanzanian">Tanzanian</option>
@@ -228,7 +232,7 @@ export default function FloatingSidebar() {
                                     required
                                     value={enquireForm.data.country_of_residence}
                                     onChange={(e) => enquireForm.setData('country_of_residence', e.target.value)}
-                                    className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-all"
+                                    className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all"
                                 >
                                     <option value="">Country of Residence *</option>
                                     <option value="Tanzania">Tanzania</option>
@@ -250,7 +254,7 @@ export default function FloatingSidebar() {
                                     placeholder="Enter Email Address *"
                                     value={enquireForm.data.email}
                                     onChange={(e) => enquireForm.setData('email', e.target.value)}
-                                    className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-all placeholder-gray-400"
+                                    className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all placeholder-gray-400"
                                 />
                             </div>
 
@@ -259,7 +263,7 @@ export default function FloatingSidebar() {
                                 <select
                                     value={enquireForm.data.dial_code}
                                     onChange={(e) => enquireForm.setData('dial_code', e.target.value)}
-                                    className="w-28 px-3 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-all"
+                                    className="w-28 px-3 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all"
                                 >
                                     <option value="+255">+255 (TZ)</option>
                                     <option value="+60">+60 (MY)</option>
@@ -275,7 +279,7 @@ export default function FloatingSidebar() {
                                     placeholder="Whatsapp Number/Mobile Number *"
                                     value={enquireForm.data.phone}
                                     onChange={(e) => enquireForm.setData('phone', e.target.value)}
-                                    className="flex-1 px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-all placeholder-gray-400"
+                                    className="flex-1 px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all placeholder-gray-400"
                                 />
                             </div>
 
@@ -285,7 +289,7 @@ export default function FloatingSidebar() {
                                     required
                                     value={enquireForm.data.entry_level}
                                     onChange={(e) => enquireForm.setData('entry_level', e.target.value)}
-                                    className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-all"
+                                    className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all"
                                 >
                                     <option value="">Select Entry Level *</option>
                                     <option value="Pre-University / Foundation">Pre-University / Foundation</option>
@@ -297,9 +301,17 @@ export default function FloatingSidebar() {
                                 </select>
 
                                 <select
+                                    required
                                     value={enquireForm.data.course}
-                                    onChange={(e) => enquireForm.setData('course', e.target.value)}
-                                    className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-all"
+                                    onChange={(e) => {
+                                        const val = e.target.value;
+                                        enquireForm.setData((prev) => ({
+                                            ...prev,
+                                            course: val,
+                                            custom_course: val === 'Other' ? prev.custom_course : '',
+                                        }));
+                                    }}
+                                    className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all"
                                 >
                                     <option value="">Select Course *</option>
                                     <option value="Computer Science & IT">Computer Science & IT</option>
@@ -308,9 +320,30 @@ export default function FloatingSidebar() {
                                     <option value="Health & Medicine">Health & Medicine</option>
                                     <option value="Law & Legal Studies">Law & Legal Studies</option>
                                     <option value="English Preparatory Program">English Preparatory Program</option>
-                                    <option value="Other Programs">Other Programs</option>
+                                    <option value="Other">Other (Type custom course)</option>
                                 </select>
                             </div>
+
+                            {/* Custom Course Input when Other is selected */}
+                            {enquireForm.data.course === 'Other' && (
+                                <div>
+                                    <label className="block text-xs font-semibold text-primary-700 dark:text-secondary-400 mb-1.5">
+                                        Specify Your Preferred Course *
+                                    </label>
+                                    <input
+                                        type="text"
+                                        required
+                                        autoFocus
+                                        placeholder="Type your preferred course / program (e.g. Architecture, Nursing, Data Science) *"
+                                        value={enquireForm.data.custom_course}
+                                        onChange={(e) => enquireForm.setData('custom_course', e.target.value)}
+                                        className="w-full px-4 py-3 rounded-xl border-2 border-primary-500/60 dark:border-primary-500 bg-primary-50/40 dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all placeholder-gray-400"
+                                    />
+                                    {enquireForm.errors.custom_course && (
+                                        <p className="text-xs text-red-600 mt-1 font-medium">{enquireForm.errors.custom_course}</p>
+                                    )}
+                                </div>
+                            )}
 
                             {/* Intake Date & Source */}
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -318,7 +351,7 @@ export default function FloatingSidebar() {
                                     required
                                     value={enquireForm.data.intake_date}
                                     onChange={(e) => enquireForm.setData('intake_date', e.target.value)}
-                                    className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-all"
+                                    className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all"
                                 >
                                     <option value="">Select Intake Date *</option>
                                     <option value="September 2026">September 2026</option>
@@ -331,7 +364,7 @@ export default function FloatingSidebar() {
                                 <select
                                     value={enquireForm.data.source}
                                     onChange={(e) => enquireForm.setData('source', e.target.value)}
-                                    className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-all"
+                                    className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all"
                                 >
                                     <option value="">Where did you hear about LSA? *</option>
                                     <option value="Google Search">Google Search</option>
@@ -367,7 +400,7 @@ export default function FloatingSidebar() {
                                         setEnquireCaptchaInput(e.target.value);
                                         setEnquireCaptchaError(false);
                                     }}
-                                    className="flex-1 px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-all placeholder-gray-400"
+                                    className="flex-1 px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all placeholder-gray-400"
                                 />
                             </div>
                             {enquireCaptchaError && (
@@ -409,13 +442,13 @@ export default function FloatingSidebar() {
             {/* ------------------------------------------------------------- */}
             {applyOpen && (
                 <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 backdrop-blur-md p-4 overflow-y-auto animate-fade-in">
-                    <div className="relative w-full max-w-xl bg-[#031530] text-white rounded-3xl shadow-2xl overflow-hidden border border-blue-500/20 my-8">
+                    <div className="relative w-full max-w-xl bg-[#04170c] text-white rounded-3xl shadow-2xl overflow-hidden border border-primary-500/30 my-8">
                         {/* If User is Logged In: Show Clean Header without Register/Login tabs */}
                         {user ? (
-                            <div className="flex items-center justify-between px-6 py-5 border-b border-white/10 bg-[#020d20]">
+                            <div className="flex items-center justify-between px-6 py-5 border-b border-white/10 bg-[#072614]">
                                 <div>
                                     <h3 className="text-xl font-bold text-white tracking-tight">Quick Application</h3>
-                                    <p className="text-xs text-blue-300 mt-0.5">Applying as <span className="font-semibold text-white">{user.name}</span> ({user.email})</p>
+                                    <p className="text-xs text-primary-200 mt-0.5">Applying as <span className="font-semibold text-white">{user.name}</span> ({user.email})</p>
                                 </div>
                                 <button
                                     type="button"
@@ -426,7 +459,7 @@ export default function FloatingSidebar() {
                                 </button>
                             </div>
                         ) : (
-                            /* If Guest: Show Register | Login Header Tabs matching Image #3 */
+                            /* If Guest: Show Register | Login Header Tabs */
                             <>
                                 <button
                                     type="button"
@@ -435,16 +468,16 @@ export default function FloatingSidebar() {
                                 >
                                     ✕
                                 </button>
-                                <div className="flex border-b border-white/10 bg-[#020d20]">
+                                <div className="flex border-b border-white/10 bg-[#072614]">
                                     <button
                                         type="button"
-                                        className="flex-1 py-4 text-center font-bold text-sm uppercase tracking-widest text-red-500 border-b-2 border-red-500 bg-white/5"
+                                        className="flex-1 py-4 text-center font-bold text-sm uppercase tracking-widest text-secondary-400 border-b-2 border-secondary-400 bg-white/5"
                                     >
-                                        Register
+                                        Apply / Register
                                     </button>
                                     <Link
-                                        href="/login"
-                                        className="flex-1 py-4 text-center font-bold text-sm uppercase tracking-widest text-gray-400 hover:text-white transition-colors"
+                                        href={route('login')}
+                                        className="flex-1 py-4 text-center font-bold text-sm uppercase tracking-widest text-gray-300 hover:text-white transition-colors"
                                     >
                                         Login
                                     </Link>
@@ -462,7 +495,7 @@ export default function FloatingSidebar() {
                                     placeholder="Full Name as per IC/Passport *"
                                     value={applyForm.data.full_name}
                                     onChange={(e) => applyForm.setData('full_name', e.target.value)}
-                                    className="w-full px-4 py-3 rounded-lg border border-white/20 bg-[#061e42] text-white text-sm focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-all placeholder-gray-400"
+                                    className="w-full px-4 py-3 rounded-lg border border-white/20 bg-[#072614] text-white text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all placeholder-gray-400"
                                 />
                             </div>
 
@@ -472,7 +505,7 @@ export default function FloatingSidebar() {
                                     required
                                     value={applyForm.data.nationality}
                                     onChange={(e) => applyForm.setData('nationality', e.target.value)}
-                                    className="w-full px-4 py-3 rounded-lg border border-white/20 bg-[#061e42] text-white text-sm focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-all"
+                                    className="w-full px-4 py-3 rounded-lg border border-white/20 bg-[#072614] text-white text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all"
                                 >
                                     <option value="">Select Nationality *</option>
                                     <option value="Tanzanian">Tanzanian</option>
@@ -492,7 +525,7 @@ export default function FloatingSidebar() {
                                     required
                                     value={applyForm.data.country_of_residence}
                                     onChange={(e) => applyForm.setData('country_of_residence', e.target.value)}
-                                    className="w-full px-4 py-3 rounded-lg border border-white/20 bg-[#061e42] text-white text-sm focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-all"
+                                    className="w-full px-4 py-3 rounded-lg border border-white/20 bg-[#072614] text-white text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all"
                                 >
                                     <option value="">Country of Residence *</option>
                                     <option value="Tanzania">Tanzania</option>
@@ -508,7 +541,7 @@ export default function FloatingSidebar() {
                                 <select
                                     value={applyForm.data.gender}
                                     onChange={(e) => applyForm.setData('gender', e.target.value)}
-                                    className="w-full px-4 py-3 rounded-lg border border-white/20 bg-[#061e42] text-white text-sm focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-all"
+                                    className="w-full px-4 py-3 rounded-lg border border-white/20 bg-[#072614] text-white text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all"
                                 >
                                     <option value="">Gender</option>
                                     <option value="Male">Male</option>
@@ -525,7 +558,7 @@ export default function FloatingSidebar() {
                                     placeholder="Enter Email Address *"
                                     value={applyForm.data.email}
                                     onChange={(e) => applyForm.setData('email', e.target.value)}
-                                    className="w-full px-4 py-3 rounded-lg border border-white/20 bg-[#061e42] text-white text-sm focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-all placeholder-gray-400"
+                                    className="w-full px-4 py-3 rounded-lg border border-white/20 bg-[#072614] text-white text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all placeholder-gray-400"
                                 />
                             </div>
 
@@ -534,7 +567,7 @@ export default function FloatingSidebar() {
                                 <select
                                     value={applyForm.data.dial_code}
                                     onChange={(e) => applyForm.setData('dial_code', e.target.value)}
-                                    className="w-28 px-3 py-3 rounded-lg border border-white/20 bg-[#061e42] text-white text-sm focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-all"
+                                    className="w-28 px-3 py-3 rounded-lg border border-white/20 bg-[#072614] text-white text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all"
                                 >
                                     <option value="+255">+255 (TZ)</option>
                                     <option value="+60">+60 (MY)</option>
@@ -550,7 +583,7 @@ export default function FloatingSidebar() {
                                     placeholder="Whatsapp Number/Mobile Number *"
                                     value={applyForm.data.phone}
                                     onChange={(e) => applyForm.setData('phone', e.target.value)}
-                                    className="flex-1 px-4 py-3 rounded-lg border border-white/20 bg-[#061e42] text-white text-sm focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-all placeholder-gray-400"
+                                    className="flex-1 px-4 py-3 rounded-lg border border-white/20 bg-[#072614] text-white text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all placeholder-gray-400"
                                 />
                             </div>
 
@@ -560,7 +593,7 @@ export default function FloatingSidebar() {
                                     required
                                     value={applyForm.data.entry_level}
                                     onChange={(e) => applyForm.setData('entry_level', e.target.value)}
-                                    className="w-full px-4 py-3 rounded-lg border border-white/20 bg-[#061e42] text-white text-sm focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-all"
+                                    className="w-full px-4 py-3 rounded-lg border border-white/20 bg-[#072614] text-white text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all"
                                 >
                                     <option value="">Entry Level *</option>
                                     <option value="Pre-University / Foundation">Pre-University / Foundation</option>
@@ -572,9 +605,17 @@ export default function FloatingSidebar() {
                                 </select>
 
                                 <select
+                                    required
                                     value={applyForm.data.course}
-                                    onChange={(e) => applyForm.setData('course', e.target.value)}
-                                    className="w-full px-4 py-3 rounded-lg border border-white/20 bg-[#061e42] text-white text-sm focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-all"
+                                    onChange={(e) => {
+                                        const val = e.target.value;
+                                        applyForm.setData((prev) => ({
+                                            ...prev,
+                                            course: val,
+                                            custom_course: val === 'Other' ? prev.custom_course : '',
+                                        }));
+                                    }}
+                                    className="w-full px-4 py-3 rounded-lg border border-white/20 bg-[#072614] text-white text-sm focus:ring-2 focus:ring-secondary-400 focus:border-secondary-400 transition-all"
                                 >
                                     <option value="">Course *</option>
                                     <option value="Computer Science & IT">Computer Science & IT</option>
@@ -583,9 +624,30 @@ export default function FloatingSidebar() {
                                     <option value="Health & Medicine">Health & Medicine</option>
                                     <option value="Law & Legal Studies">Law & Legal Studies</option>
                                     <option value="English Preparatory Program">English Preparatory Program</option>
-                                    <option value="Other Programs">Other Programs</option>
+                                    <option value="Other">Other (Type custom course)</option>
                                 </select>
                             </div>
+
+                            {/* Custom Course Input when Other is selected */}
+                            {applyForm.data.course === 'Other' && (
+                                <div>
+                                    <label className="block text-xs font-semibold text-secondary-400 mb-1.5">
+                                        Specify Your Preferred Course *
+                                    </label>
+                                    <input
+                                        type="text"
+                                        required
+                                        autoFocus
+                                        placeholder="Type your preferred course / program *"
+                                        value={applyForm.data.custom_course}
+                                        onChange={(e) => applyForm.setData('custom_course', e.target.value)}
+                                        className="w-full px-4 py-3 rounded-lg border-2 border-secondary-400/70 bg-[#072614] text-white text-sm focus:ring-2 focus:ring-secondary-400 focus:border-secondary-400 transition-all placeholder-gray-400"
+                                    />
+                                    {applyForm.errors.custom_course && (
+                                        <p className="text-xs text-red-400 mt-1 font-medium">{applyForm.errors.custom_course}</p>
+                                    )}
+                                </div>
+                            )}
 
                             {/* Intake Date */}
                             <div>
@@ -593,7 +655,7 @@ export default function FloatingSidebar() {
                                     required
                                     value={applyForm.data.intake_date}
                                     onChange={(e) => applyForm.setData('intake_date', e.target.value)}
-                                    className="w-full px-4 py-3 rounded-lg border border-white/20 bg-[#061e42] text-white text-sm focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-all"
+                                    className="w-full px-4 py-3 rounded-lg border border-white/20 bg-[#072614] text-white text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all"
                                 >
                                     <option value="">Select Intake Date *</option>
                                     <option value="September 2026">September 2026</option>
@@ -609,7 +671,7 @@ export default function FloatingSidebar() {
                                 <select
                                     value={applyForm.data.source}
                                     onChange={(e) => applyForm.setData('source', e.target.value)}
-                                    className="w-full px-4 py-3 rounded-lg border border-white/20 bg-[#061e42] text-white text-sm focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-all"
+                                    className="w-full px-4 py-3 rounded-lg border border-white/20 bg-[#072614] text-white text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all"
                                 >
                                     <option value="">Where did you hear about LSA? *</option>
                                     <option value="Google Search">Google Search</option>
@@ -623,8 +685,8 @@ export default function FloatingSidebar() {
 
                             {/* Captcha */}
                             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
-                                <div className="flex items-center gap-2 bg-[#020d20] p-2 rounded-lg border border-white/10">
-                                    <span className="font-mono text-xl font-bold tracking-widest text-cyan-400 bg-[#061e42] px-4 py-1.5 rounded select-none line-through decoration-red-500 decoration-2">
+                                <div className="flex items-center gap-2 bg-[#04170c] p-2 rounded-lg border border-white/10">
+                                    <span className="font-mono text-xl font-bold tracking-widest text-cyan-400 bg-[#072614] px-4 py-1.5 rounded select-none line-through decoration-red-500 decoration-2">
                                         {applyCaptcha}
                                     </span>
                                     <button
@@ -645,7 +707,7 @@ export default function FloatingSidebar() {
                                         setApplyCaptchaInput(e.target.value);
                                         setApplyCaptchaError(false);
                                     }}
-                                    className="flex-1 px-4 py-3 rounded-lg border border-white/20 bg-[#061e42] text-white text-sm focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-all placeholder-gray-400"
+                                    className="flex-1 px-4 py-3 rounded-lg border border-white/20 bg-[#072614] text-white text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all placeholder-gray-400"
                                 />
                             </div>
                             {applyCaptchaError && (

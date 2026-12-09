@@ -9,7 +9,8 @@ import PrimaryButton from '@/Components/PrimaryButton';
 import SecondaryButton from '@/Components/SecondaryButton';
 import Badge from '@/Components/Badge';
 import RichTextEditor from '@/Components/RichTextEditor';
-import { useState } from 'react';
+import { AdminPagination, AdminTableToolbar, useAdminTable } from '@/Components/AdminTableControls';
+import { useMemo, useState } from 'react';
 
 export default function AdminBooksIndex({ books, authors, categories }: any) {
     const [showModal, setShowModal] = useState(false);
@@ -77,6 +78,59 @@ export default function AdminBooksIndex({ books, authors, categories }: any) {
         }
     };
 
+    const bookList: any[] = Array.isArray(books) ? books : (books?.data || []);
+
+    const bookFilters = useMemo(() => {
+        const cats = Array.from(new Set(bookList.map((b: any) => b.category_name).filter(Boolean))).sort();
+        return [
+            {
+                key: 'status',
+                label: 'Statuses',
+                options: [
+                    { label: 'Published', value: 'published' },
+                    { label: 'Pending', value: 'pending' },
+                    { label: 'Rejected', value: 'rejected' },
+                ],
+                match: (b: any, val: string) => b.status === val,
+            },
+            {
+                key: 'type',
+                label: 'Types',
+                options: [
+                    { label: 'E-Book', value: 'ebook' },
+                    { label: 'Audio Book', value: 'audiobook' },
+                    { label: 'Course', value: 'course' },
+                ],
+                match: (b: any, val: string) => b.type === val,
+            },
+            {
+                key: 'category',
+                label: 'Categories',
+                options: cats.map((c) => ({ label: c, value: c })),
+                match: (b: any, val: string) => b.category_name === val,
+            },
+        ];
+    }, [bookList]);
+
+    const table = useAdminTable({
+        items: bookList,
+        defaultPerPage: 5,
+        searchText: (b: any) => [b.title, b.author_name, b.category_name, b.type, b.status].join(' '),
+        filters: bookFilters,
+    });
+
+    const exportColumns = [
+        { header: 'ID', accessor: (b: any) => b.id },
+        { header: 'Title', accessor: (b: any) => b.title },
+        { header: 'Author', accessor: (b: any) => b.author_name || '' },
+        { header: 'Category', accessor: (b: any) => b.category_name || '' },
+        { header: 'Type', accessor: (b: any) => b.type || '' },
+        { header: 'Price', accessor: (b: any) => (b.is_free ? 'Free' : `$${b.price}`) },
+        { header: 'Sales', accessor: (b: any) => b.sales_count || 0 },
+        { header: 'Revenue ($)', accessor: (b: any) => b.total_revenue || 0 },
+        { header: 'Status', accessor: (b: any) => (b.status || '').toUpperCase() },
+    ];
+
     return (
         <AuthenticatedLayout header="Manage Books">
             <Head title="Manage Books" />
@@ -92,7 +146,23 @@ export default function AdminBooksIndex({ books, authors, categories }: any) {
                     </PrimaryButton>
                 </div>
 
-                <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+                <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden p-6">
+                    <AdminTableToolbar
+                        search={table.search}
+                        onSearchChange={table.setSearch}
+                        searchPlaceholder="Search book title, author, category, type..."
+                        filters={bookFilters}
+                        filterValues={table.filterValues}
+                        onFilterChange={table.setFilter}
+                        hasActiveFilters={table.hasActiveFilters}
+                        onResetFilters={table.resetFilters}
+                        totalCount={table.rawItems.length}
+                        filteredCount={table.totalItems}
+                        exportFilename="lsa-books"
+                        exportTitle="Marketplace Books"
+                        exportColumns={exportColumns}
+                        exportItems={table.filteredItems}
+                    />
                     <div className="overflow-x-auto">
                         <table className="w-full text-left border-collapse">
                             <thead>
@@ -107,7 +177,7 @@ export default function AdminBooksIndex({ books, authors, categories }: any) {
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-gray-200">
-                                {books.data.length > 0 ? books.data.map((book: any) => (
+                                {table.paginatedItems.length > 0 ? table.paginatedItems.map((book: any) => (
                                     <tr key={book.id} className="hover:bg-gray-50 transition-colors">
                                         <td className="px-6 py-4">
                                             <div className="flex items-center gap-4">
@@ -166,12 +236,22 @@ export default function AdminBooksIndex({ books, authors, categories }: any) {
                                     </tr>
                                 )) : (
                                     <tr>
-                                        <td colSpan={7} className="px-6 py-20 text-center text-gray-500 font-medium italic">No books found. Add your first book to get started!</td>
+                                        <td colSpan={7} className="px-6 py-16 text-center text-gray-500 font-medium italic">No books match your search or filter.</td>
                                     </tr>
                                 )}
                             </tbody>
                         </table>
                     </div>
+                    <AdminPagination
+                        currentPage={table.currentPage}
+                        totalPages={table.totalPages}
+                        totalItems={table.totalItems}
+                        startIndex={table.startIndex}
+                        endIndex={table.endIndex}
+                        perPage={table.perPage}
+                        onPageChange={table.setPage}
+                        onPerPageChange={table.setPerPage}
+                    />
                 </div>
             </div>
 

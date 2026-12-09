@@ -10,6 +10,14 @@ use Inertia\Inertia;
 class SettingsController extends Controller
 {
     /**
+     * Display categorized Settings Control Center
+     */
+    public function index()
+    {
+        return Inertia::render('Admin/Settings/Index');
+    }
+
+    /**
      * Display system settings
      */
     public function system()
@@ -153,49 +161,167 @@ class SettingsController extends Controller
     }
 
     /**
-     * Display email settings
+     * Display email settings & notification event logs
      */
     public function email()
     {
         $settings = Setting::where('category', 'email')->get()->keyBy('key');
+        $logs = \App\Models\NotificationLog::with('user:id,name,email')
+            ->latest()
+            ->take(250)
+            ->get()
+            ->map(function ($log) {
+                return [
+                    'id' => $log->id,
+                    'channel' => $log->channel,
+                    'event_type' => $log->event_type,
+                    'recipient' => $log->recipient,
+                    'recipient_name' => $log->recipient_name,
+                    'subject' => $log->subject,
+                    'body_preview' => $log->body_preview,
+                    'status' => $log->status,
+                    'error_message' => $log->error_message,
+                    'payload' => $log->payload,
+                    'created_at' => $log->created_at?->format('Y-m-d H:i:s'),
+                    'created_human' => $log->created_at?->diffForHumans(),
+                ];
+            });
+
+        $logStats = [
+            'total' => \App\Models\NotificationLog::count(),
+            'sent' => \App\Models\NotificationLog::where('status', 'sent')->count(),
+            'logged' => \App\Models\NotificationLog::where('status', 'logged')->count(),
+            'failed' => \App\Models\NotificationLog::where('status', 'failed')->count(),
+            'email_count' => \App\Models\NotificationLog::where('channel', 'email')->count(),
+            'sms_count' => \App\Models\NotificationLog::where('channel', 'sms')->count(),
+            'message_count' => \App\Models\NotificationLog::where('channel', 'message')->count(),
+        ];
+
+        $triggers = [];
+        foreach (\App\Services\LsaNotificationService::defaultTriggers() as $key => $default) {
+            $triggers[$key] = \App\Services\LsaNotificationService::isTriggerEnabled($key);
+        }
 
         return Inertia::render('Admin/Settings/Email', [
             'settings' => $settings,
+            'activeMailer' => \App\Services\LsaNotificationService::activeMailerSummary(),
+            'triggers' => $triggers,
+            'logs' => $logs,
+            'logStats' => $logStats,
         ]);
     }
 
     /**
-     * Update email settings
+     * Update email settings & automated notification triggers
      */
     public function updateEmail(Request $request)
     {
         $validated = $request->validate([
-            'mail_driver' => 'nullable|string',
-            'mail_host' => 'nullable|string',
-            'mail_port' => 'nullable|integer',
-            'mail_username' => 'nullable|string',
-            'mail_password' => 'nullable|string',
-            'mail_encryption' => 'nullable|string',
-            'mail_from_address' => 'nullable|email',
-            'mail_from_name' => 'nullable|string',
+            'mail_driver' => 'nullable|string|in:smtp,sendmail,log,ses,postmark,resend,failover,mailgun',
+            'mail_host' => 'nullable|string|max:255',
+            'mail_port' => 'nullable|integer|min:1|max:65535',
+            'mail_username' => 'nullable|string|max:255',
+            'mail_password' => 'nullable|string|max:500',
+            'mail_encryption' => 'nullable|string|in:tls,ssl,none,',
+            'mail_from_address' => 'nullable|email|max:255',
+            'mail_from_name' => 'nullable|string|max:255',
+            'notify_welcome' => 'nullable|boolean',
+            'notify_password_reset' => 'nullable|boolean',
+            'notify_application_submitted' => 'nullable|boolean',
+            'notify_application_status' => 'nullable|boolean',
+            'notify_appointments' => 'nullable|boolean',
+            'notify_enquiries' => 'nullable|boolean',
+            'notify_messages' => 'nullable|boolean',
+            'notify_marketplace' => 'nullable|boolean',
+            'notify_sms_enabled' => 'nullable|boolean',
         ]);
 
         foreach ($validated as $key => $value) {
-            Setting::set($key, $value, 'email');
+            if (str_starts_with($key, 'notify_')) {
+                Setting::set($key, $value ? '1' : '0', 'email', 'boolean');
+            } else {
+                Setting::set($key, $value ?? '', 'email', 'text');
+            }
         }
 
-        return back()->with('success', 'Email settings updated successfully');
+        \App\Services\LsaNotificationService::applyMailSettings();
+
+        return back()->with('success', 'Email server settings and notification triggers saved successfully.');
     }
 
     /**
-     * Display SMS settings
+     * Send a live LSA-branded test email using the active configuration
+     */
+    public function testEmail(Request $request)
+    {
+        $validated = $request->validate([
+            'test_email' => 'required|email|max:255',
+        ]);
+
+        $log = \App\Services\LsaNotificationService::sendTestEmail($validated['test_email']);
+
+        if ($log->status === 'failed') {
+            return back()->with('error', 'Test email failed: ' . ($log->error_message ?: 'Unknown SMTP error. Check your host, port, encryption, and password.'));
+        }
+
+        $suffix = $log->status === 'logged'
+            ? ' (Recorded using the local Log driver — switch Mail Driver to SMTP for live inbox delivery.)'
+            : ' (Delivered via active mail server.)';
+
+        return back()->with('success', "Test email sent to {$validated['test_email']}{$suffix}");
+    }
+
+    /**
+     * Resend an existing notification log entry
+     */
+    public function resendNotificationLog(\App\Models\NotificationLog $log)
+    {
+        $newLog = \App\Services\LsaNotificationService::resendLog($log);
+
+        if ($newLog->status === 'failed') {
+            return back()->with('error', 'Resend failed: ' . ($newLog->error_message ?: 'Check mail/SMS configuration.'));
+        }
+
+        return back()->with('success', "Notification resent to {$log->recipient} (Status: {$newLog->status}).");
+    }
+
+    /**
+     * Clear notification delivery event logs
+     */
+    public function clearNotificationLogs()
+    {
+        \App\Models\NotificationLog::truncate();
+
+        return back()->with('success', 'Notification event logs cleared.');
+    }
+
+    /**
+     * Display SMS settings & SMS event logs
      */
     public function sms()
     {
         $settings = Setting::where('category', 'sms')->get()->keyBy('key');
+        $smsLogs = \App\Models\NotificationLog::where('channel', 'sms')
+            ->latest()
+            ->take(100)
+            ->get()
+            ->map(function ($log) {
+                return [
+                    'id' => $log->id,
+                    'event_type' => $log->event_type,
+                    'recipient' => $log->recipient,
+                    'recipient_name' => $log->recipient_name,
+                    'body_preview' => $log->body_preview,
+                    'status' => $log->status,
+                    'error_message' => $log->error_message,
+                    'created_at' => $log->created_at?->format('Y-m-d H:i:s'),
+                    'created_human' => $log->created_at?->diffForHumans(),
+                ];
+            });
 
         return Inertia::render('Admin/Settings/SMS', [
             'settings' => $settings,
+            'smsLogs' => $smsLogs,
         ]);
     }
 
@@ -205,17 +331,46 @@ class SettingsController extends Controller
     public function updateSms(Request $request)
     {
         $validated = $request->validate([
-            'sms_provider' => 'nullable|string',
-            'twilio_sid' => 'nullable|string',
-            'twilio_token' => 'nullable|string',
-            'twilio_from' => 'nullable|string',
+            'sms_provider' => 'nullable|string|in:log,twilio,africastalking,nexmo',
+            'sms_sender_id' => 'nullable|string|max:50',
+            'twilio_sid' => 'nullable|string|max:255',
+            'twilio_token' => 'nullable|string|max:255',
+            'twilio_from' => 'nullable|string|max:50',
+            'at_username' => 'nullable|string|max:255',
+            'at_api_key' => 'nullable|string|max:255',
         ]);
 
         foreach ($validated as $key => $value) {
-            Setting::set($key, $value, 'sms');
+            Setting::set($key, $value ?? '', 'sms', 'text');
         }
 
-        return back()->with('success', 'SMS settings updated successfully');
+        return back()->with('success', 'SMS gateway settings updated successfully.');
+    }
+
+    /**
+     * Send a live LSA-branded test SMS
+     */
+    public function testSms(Request $request)
+    {
+        $validated = $request->validate([
+            'test_phone' => 'required|string|max:50',
+            'test_message' => 'nullable|string|max:300',
+        ]);
+
+        $log = \App\Services\LsaNotificationService::sendTestSms(
+            $validated['test_phone'],
+            $validated['test_message'] ?? null
+        );
+
+        if ($log->status === 'failed') {
+            return back()->with('error', 'Test SMS failed: ' . ($log->error_message ?: 'Check SMS gateway credentials.'));
+        }
+
+        $suffix = $log->status === 'logged'
+            ? ' (Recorded in SMS Log mode — configure Twilio or Africa\'s Talking credentials for live carrier delivery.)'
+            : ' (Dispatched via SMS gateway.)';
+
+        return back()->with('success', "Test SMS processed for {$validated['test_phone']}{$suffix}");
     }
 
     /**
@@ -475,5 +630,90 @@ class SettingsController extends Controller
         }
 
         return back()->with('success', 'Footer CMS settings updated successfully.');
+    }
+
+    /**
+     * Display Official Letterhead, Stamp & Signature settings
+     */
+    public function documents()
+    {
+        return Inertia::render('Admin/Settings/Documents', [
+            'branding' => \App\Support\DocumentBranding::raw(),
+            'defaults' => \App\Support\DocumentBranding::defaults(),
+        ]);
+    }
+
+    /**
+     * Update Official Letterhead, Stamp & Signature settings
+     */
+    public function updateDocuments(Request $request)
+    {
+        $validated = $request->validate([
+            'official_letterhead' => 'nullable|string|max:500',
+            'official_letterhead_file' => 'nullable|file|mimes:png,jpg,jpeg,webp,svg|max:5120',
+            'reset_letterhead' => 'nullable|boolean',
+
+            'official_stamp' => 'nullable|string|max:500',
+            'official_stamp_file' => 'nullable|file|mimes:png,jpg,jpeg,webp,svg|max:5120',
+            'reset_stamp' => 'nullable|boolean',
+
+            'official_signature' => 'nullable|string|max:500',
+            'official_signature_file' => 'nullable|file|mimes:png,jpg,jpeg,webp,svg|max:5120',
+            'clear_signature' => 'nullable|boolean',
+
+            'signatory_name' => 'nullable|string|max:150',
+            'signatory_title' => 'nullable|string|max:200',
+            'office_address' => 'nullable|string|max:300',
+        ]);
+
+        $current = \App\Support\DocumentBranding::raw();
+        $defaults = \App\Support\DocumentBranding::defaults();
+
+        // Official Letterhead
+        if ($request->boolean('reset_letterhead')) {
+            $letterhead = $defaults['official_letterhead'];
+        } elseif ($request->hasFile('official_letterhead_file')) {
+            $path = $request->file('official_letterhead_file')->store('settings/documents', 'public');
+            $letterhead = '/storage/' . $path;
+        } else {
+            $letterhead = trim((string) ($validated['official_letterhead'] ?? '')) ?: $current['official_letterhead'];
+        }
+
+        // Official Company Stamp
+        if ($request->boolean('reset_stamp')) {
+            $stamp = $defaults['official_stamp'];
+        } elseif ($request->hasFile('official_stamp_file')) {
+            $path = $request->file('official_stamp_file')->store('settings/documents', 'public');
+            $stamp = '/storage/' . $path;
+        } else {
+            $stamp = trim((string) ($validated['official_stamp'] ?? '')) ?: $current['official_stamp'];
+        }
+
+        // Official Signature (optional custom image; empty uses built-in signature)
+        if ($request->boolean('clear_signature')) {
+            $signature = '';
+        } elseif ($request->hasFile('official_signature_file')) {
+            $path = $request->file('official_signature_file')->store('settings/documents', 'public');
+            $signature = '/storage/' . $path;
+        } else {
+            $signature = array_key_exists('official_signature', $validated)
+                ? trim((string) ($validated['official_signature'] ?? ''))
+                : $current['official_signature'];
+        }
+
+        $payload = [
+            'official_letterhead' => $letterhead,
+            'official_stamp' => $stamp,
+            'official_signature' => $signature,
+            'signatory_name' => trim((string) ($validated['signatory_name'] ?? '')) ?: $defaults['signatory_name'],
+            'signatory_title' => trim((string) ($validated['signatory_title'] ?? '')) ?: $defaults['signatory_title'],
+            'office_address' => trim((string) ($validated['office_address'] ?? '')) ?: $defaults['office_address'],
+        ];
+
+        foreach ($payload as $key => $value) {
+            Setting::set($key, $value, \App\Support\DocumentBranding::CATEGORY, 'text');
+        }
+
+        return back()->with('success', 'Official letterhead, stamp, and signature updated successfully.');
     }
 }

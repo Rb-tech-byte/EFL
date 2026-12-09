@@ -1,4 +1,4 @@
-# Liberty Study Abroad Consultancy — Search Engine & AI/LLM Crawler Policy
+# Liberty Study Abroad Consultancy - Search Engine & AI/LLM Crawler Policy
 
 User-agent: *
 Allow: /

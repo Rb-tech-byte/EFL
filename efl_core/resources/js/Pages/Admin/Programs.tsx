@@ -1,6 +1,6 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, useForm } from '@inertiajs/react';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import Modal from '@/Components/Modal';
 import PrimaryButton from '@/Components/PrimaryButton';
 import SecondaryButton from '@/Components/SecondaryButton';
@@ -8,6 +8,7 @@ import TextInput from '@/Components/TextInput';
 import InputLabel from '@/Components/InputLabel';
 import InputError from '@/Components/InputError';
 import DangerButton from '@/Components/DangerButton';
+import { AdminPagination, AdminTableToolbar, useAdminTable } from '@/Components/AdminTableControls';
 import { Editor } from '@tinymce/tinymce-react';
 
 export default function Programs({ programs, universities }: { programs: any[], universities: any[] }) {
@@ -92,6 +93,42 @@ export default function Programs({ programs, universities }: { programs: any[], 
         setData('description', content);
     };
 
+    const programFilters = useMemo(() => {
+        const levels = Array.from(new Set(programs.map((p) => p.level).filter(Boolean))).sort();
+        const unis = Array.from(new Set(programs.map((p) => p.university?.name).filter(Boolean))).sort();
+        return [
+            {
+                key: 'level',
+                label: 'Levels',
+                options: levels.map((l) => ({ label: l, value: l })),
+                match: (p: any, val: string) => p.level === val,
+            },
+            {
+                key: 'university',
+                label: 'Universities',
+                options: unis.map((u) => ({ label: u, value: u })),
+                match: (p: any, val: string) => p.university?.name === val,
+            },
+        ];
+    }, [programs]);
+
+    const table = useAdminTable({
+        items: programs,
+        defaultPerPage: 5,
+        searchText: (p: any) => [p.title, p.university?.name, p.level, p.duration, p.tuition_fee].join(' '),
+        filters: programFilters,
+    });
+
+    const exportColumns = [
+        { header: 'ID', accessor: (p: any) => p.id },
+        { header: 'Program Title', accessor: (p: any) => p.title },
+        { header: 'University', accessor: (p: any) => p.university?.name || '' },
+        { header: 'Level', accessor: (p: any) => p.level || '' },
+        { header: 'Duration', accessor: (p: any) => p.duration || '' },
+        { header: 'Tuition Fee', accessor: (p: any) => p.tuition_fee || '' },
+        { header: 'Intake Date', accessor: (p: any) => p.intake_date || '' },
+    ];
+
     return (
         <AuthenticatedLayout header={<h2 className="font-semibold text-xl text-gray-800 leading-tight">Manage Programs</h2>}>
             <Head title="Manage Programs" />
@@ -104,6 +141,23 @@ export default function Programs({ programs, universities }: { programs: any[], 
                                 <PrimaryButton onClick={openCreateModal}>Add Program</PrimaryButton>
                             </div>
 
+                            <AdminTableToolbar
+                                search={table.search}
+                                onSearchChange={table.setSearch}
+                                searchPlaceholder="Search program title, university, level, fee..."
+                                filters={programFilters}
+                                filterValues={table.filterValues}
+                                onFilterChange={table.setFilter}
+                                hasActiveFilters={table.hasActiveFilters}
+                                onResetFilters={table.resetFilters}
+                                totalCount={table.rawItems.length}
+                                filteredCount={table.totalItems}
+                                exportFilename="lsa-programs"
+                                exportTitle="Academic Programs"
+                                exportColumns={exportColumns}
+                                exportItems={table.filteredItems}
+                            />
+
                             <div className="overflow-x-auto">
                                 <table className="min-w-full divide-y divide-gray-200">
                                     <thead className="bg-gray-50">
@@ -115,7 +169,7 @@ export default function Programs({ programs, universities }: { programs: any[], 
                                         </tr>
                                     </thead>
                                     <tbody className="bg-white divide-y divide-gray-200">
-                                        {programs.map((prog) => (
+                                        {table.paginatedItems.length > 0 ? table.paginatedItems.map((prog) => (
                                             <tr key={prog.id}>
                                                 <td className="px-6 py-4">
                                                     <div className="text-sm font-medium text-gray-900">{prog.title}</div>
@@ -134,10 +188,27 @@ export default function Programs({ programs, universities }: { programs: any[], 
                                                     <button onClick={() => openDeleteModal(prog)} className="text-red-600 hover:text-red-900">Delete</button>
                                                 </td>
                                             </tr>
-                                        ))}
+                                        )) : (
+                                            <tr>
+                                                <td colSpan={4} className="px-6 py-12 text-center text-sm text-gray-500">
+                                                    No programs match your search or filter.
+                                                </td>
+                                            </tr>
+                                        )}
                                     </tbody>
                                 </table>
                             </div>
+
+                            <AdminPagination
+                                currentPage={table.currentPage}
+                                totalPages={table.totalPages}
+                                totalItems={table.totalItems}
+                                startIndex={table.startIndex}
+                                endIndex={table.endIndex}
+                                perPage={table.perPage}
+                                onPageChange={table.setPage}
+                                onPerPageChange={table.setPerPage}
+                            />
                         </div>
                     </div>
                 </div>

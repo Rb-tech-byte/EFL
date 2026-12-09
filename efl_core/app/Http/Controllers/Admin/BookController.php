@@ -17,18 +17,22 @@ class BookController extends Controller
     {
         $books = Book::with(['author.user', 'category'])
             ->latest()
-            ->paginate(10)
-            ->through(function ($book) {
+            ->get()
+            ->map(function ($book) {
                 return [
                     'id' => $book->id,
                     'title' => $book->title,
+                    'author_id' => $book->author_id,
+                    'category_id' => $book->category_id,
+                    'description' => $book->description,
+                    'file_path' => $book->file_path,
                     'type' => $book->type,
                     'status' => $book->status,
                     'price' => $book->price,
                     'is_free' => $book->is_free,
                     'cover_image' => $book->cover_image,
-                    'author_name' => $book->author->pen_name ?? $book->author->user->name,
-                    'category_name' => $book->category->name ?? 'Uncategorized',
+                    'author_name' => $book->author?->pen_name ?? $book->author?->user?->name ?? 'Unknown Author',
+                    'category_name' => $book->category?->name ?? 'Uncategorized',
                     'sales_count' => $book->orderItems()->count(),
                     'total_revenue' => $book->orderItems()->sum('price'),
                 ];
@@ -96,12 +100,14 @@ class BookController extends Controller
     public function publish(Book $book)
     {
         $book->update(['status' => 'published']);
+        \App\Services\LsaNotificationService::sendBookStatusNotification($book, 'published', auth()->id());
         return back()->with('success', 'Book published successfully');
     }
 
     public function unpublish(Book $book)
     {
         $book->update(['status' => 'pending']);
+        \App\Services\LsaNotificationService::sendBookStatusNotification($book, 'unpublished', auth()->id());
         return back()->with('success', 'Book unpublished successfully');
     }
 }

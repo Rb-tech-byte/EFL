@@ -2,13 +2,14 @@ import React, { useState } from 'react';
 import PublicLayout from '@/Layouts/PublicLayout';
 import { Head, Link, router } from '@inertiajs/react';
 import { sanitizeHtml } from '@/utils/sanitize';
+import SafeImage from '@/Components/SafeImage';
 
 interface University {
     id: number;
     name: string;
     slug: string;
     country: string;
-    ranking: number;
+    ranking: string | number | null;
     description: string;
     logo: string;
     hero_image: string;
@@ -152,9 +153,11 @@ export default function UniversitiesIndex({ universities }: { universities: Univ
                                 >
                                     {/* Card Cover Image */}
                                     <div className="relative h-48 bg-slate-100 overflow-hidden">
-                                        <img
-                                            src={uni.hero_image || 'https://images.unsplash.com/photo-1562774053-701939374585?w=800'}
+                                        <SafeImage
+                                            src={uni.hero_image}
                                             alt={uni.name}
+                                            label={uni.name}
+                                            variant="university-hero"
                                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                         />
                                         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-black/20"></div>
@@ -174,8 +177,10 @@ export default function UniversitiesIndex({ universities }: { universities: Univ
 
                                         {/* Ranking Badge */}
                                         <div className="absolute bottom-3 left-3 text-white">
-                                            <div className="text-[10px] uppercase font-bold tracking-wider text-amber-300">National Ranking</div>
-                                            <div className="text-lg font-black leading-tight">#{uni.ranking || 'Top 100'}</div>
+                                            <div className="text-[10px] uppercase font-bold tracking-wider text-amber-300">Ranking</div>
+                                            <div className="text-lg font-black leading-tight">
+                                                {uni.ranking ? (/^\d+$/.test(String(uni.ranking).trim()) ? `#${uni.ranking}` : uni.ranking) : 'Top 100'}
+                                            </div>
                                         </div>
                                     </div>
 
@@ -183,13 +188,14 @@ export default function UniversitiesIndex({ universities }: { universities: Univ
                                     <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
                                         <div>
                                             <div className="flex items-center gap-3 mb-2.5">
-                                                {uni.logo ? (
-                                                    <img src={uni.logo} alt={uni.name} className="w-10 h-10 rounded-xl object-contain border border-slate-100 p-0.5 bg-white shadow-xs" />
-                                                ) : (
-                                                    <div className="w-10 h-10 rounded-xl bg-primary-50 text-primary-700 font-black flex items-center justify-center text-xs uppercase">
-                                                        {uni.name?.slice(0, 2) || 'UN'}
-                                                    </div>
-                                                )}
+                                                <SafeImage
+                                                    src={uni.logo}
+                                                    alt={uni.name}
+                                                    label={uni.name}
+                                                    variant="university-logo"
+                                                    className="w-10 h-10 rounded-xl object-contain border border-slate-100 p-0.5 bg-white shadow-xs flex-shrink-0"
+                                                    fallbackClassName="w-10 h-10 rounded-xl flex-shrink-0 shadow-xs"
+                                                />
                                                 <div>
                                                     <h3 className="font-bold text-slate-900 text-base group-hover:text-primary-600 transition-colors line-clamp-1">
                                                         {uni.name}

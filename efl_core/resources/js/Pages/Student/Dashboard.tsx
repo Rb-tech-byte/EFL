@@ -1,11 +1,22 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import Modal from '@/Components/Modal';
 import SecondaryButton from '@/Components/SecondaryButton';
 import PrimaryButton from '@/Components/PrimaryButton';
+import OfficialStampSignature from '@/Components/OfficialStampSignature';
+import SafeImage from '@/Components/SafeImage';
 
 export default function Dashboard({ stats, recentApplications, messages, universities, userName }: any) {
+    const pageProps = usePage().props as any;
+    const basePath = (pageProps.basePath || '').replace(/\/$/, '');
+    const resolveDocUrl = (path?: string | null) => {
+        if (!path) return '';
+        if (path.startsWith('http://') || path.startsWith('https://')) return path;
+        const normalized = path.startsWith('/') ? path : '/' + path;
+        return basePath && !normalized.startsWith(basePath + '/') ? basePath + normalized : normalized;
+    };
+
     const [previewApp, setPreviewApp] = useState<any>(null);
 
     const openPreview = (app: any) => {
@@ -78,7 +89,7 @@ export default function Dashboard({ stats, recentApplications, messages, univers
                                                 <div className="flex gap-2 w-full md:w-auto">
                                                     {app.status === 'draft' ? (
                                                         <Link
-                                                            href={route('application.create', { program_id: app.program_id })}
+                                                            href={app.program_id ? route('application.create', { program_id: app.program_id }) : route('application.edit', app.id)}
                                                             className="w-full md:w-auto text-center px-4 py-2 bg-primary-600 text-white text-sm font-semibold rounded hover:bg-primary-700 transition"
                                                         >
                                                             Continue
@@ -128,11 +139,14 @@ export default function Dashboard({ stats, recentApplications, messages, univers
                                 <div className="space-y-4">
                                     {universities.map((uni: any) => (
                                         <div key={uni.id} className="flex items-center gap-3">
-                                            {uni.logo ? (
-                                                <img src={uni.logo} alt={uni.name} className="w-10 h-10 object-contain rounded border" />
-                                            ) : (
-                                                <div className="w-10 h-10 bg-primary-50 text-primary-700 rounded flex items-center justify-center text-[10px] font-black">UNIV</div>
-                                            )}
+                                            <SafeImage
+                                                src={uni.logo}
+                                                alt={uni.name}
+                                                label={uni.name}
+                                                variant="university-logo"
+                                                className="w-10 h-10 object-contain rounded border flex-shrink-0"
+                                                fallbackClassName="w-10 h-10 rounded flex-shrink-0"
+                                            />
                                             <div className="flex-1 min-w-0">
                                                 <h4 className="text-sm font-bold text-gray-900 truncate">{uni.name}</h4>
                                                 <p className="text-xs text-gray-500">{uni.location}</p>
@@ -158,12 +172,16 @@ export default function Dashboard({ stats, recentApplications, messages, univers
                 <div className="p-6">
                     {previewApp && (
                         <>
-                            <div className="flex justify-between items-start mb-4 border-b pb-2">
-                                <div>
-                                    <h2 className="text-xl font-bold text-gray-900">Application Preview</h2>
-                                    <p className="text-sm text-gray-500">#{previewApp.id} - {previewApp.university}</p>
+                            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4 border-b-2 border-[#006828] pb-3">
+                                <img
+                                    src={pageProps.documentBranding?.official_letterhead || `${basePath}/images/letterhead.png`}
+                                    alt="Liberty Study Abroad Consultancy Letterhead"
+                                    className="h-16 w-auto object-contain"
+                                />
+                                <div className="text-left sm:text-right">
+                                    <span className={`px-2.5 py-1 text-xs font-bold rounded-full ${previewApp.statusColor}`}>{previewApp.status_label}</span>
+                                    <p className="text-xs text-gray-500 mt-1">Ref: LSA-APP-{String(previewApp.id).padStart(4, '0')}</p>
                                 </div>
-                                <span className={`px-2 py-1 text-xs font-bold rounded-full ${previewApp.statusColor}`}>{previewApp.status_label}</span>
                             </div>
 
                             <div className="space-y-4 max-h-[70vh] overflow-y-auto">
@@ -182,25 +200,49 @@ export default function Dashboard({ stats, recentApplications, messages, univers
                                         <div>
                                             <h3 className="font-bold text-sm mb-2 text-gray-800">Attached Documents</h3>
                                             <ul className="space-y-2">
-                                                <li className="flex items-center justify-between bg-white border p-2 rounded text-sm">
-                                                   <span className="flex items-center gap-2">Passport</span>
-                                                    {(previewApp.data.passport_path || previewApp.data.passport_file_path) ? <a href={previewApp.data.passport_path || previewApp.data.passport_file_path} target="_blank" className="text-primary-600 hover:underline">View</a> : <span className="text-gray-400">Missing</span>}
-                                                </li>
-                                                <li className="flex items-center justify-between bg-white border p-2 rounded text-sm">
-                                                   <span className="flex items-center gap-2">Transcripts</span>
-                                                    {(previewApp.data.transcript_path || previewApp.data.transcript_file_path) ? <a href={previewApp.data.transcript_path || previewApp.data.transcript_file_path} target="_blank" className="text-primary-600 hover:underline">View</a> : <span className="text-gray-400">Missing</span>}
-                                                </li>
-                                                <li className="flex items-center justify-between bg-white border p-2 rounded text-sm">
-                                                   <span className="flex items-center gap-2">English Test</span>
-                                                    {(previewApp.data.english_test_path || previewApp.data.english_test_file_path) ? <a href={previewApp.data.english_test_path || previewApp.data.english_test_file_path} target="_blank" className="text-primary-600 hover:underline">View</a> : <span className="text-gray-400">Missing</span>}
-                                                </li>
+                                                 <li className="flex items-center justify-between bg-white border p-2 rounded text-sm">
+                                                    <span className="flex items-center gap-2">Passport</span>
+                                                     {(previewApp.data.passport_path || previewApp.data.passport_file_path) ? <a href={resolveDocUrl(previewApp.data.passport_path || previewApp.data.passport_file_path)} target="_blank" rel="noopener noreferrer" className="text-primary-600 hover:underline">View</a> : <span className="text-gray-400">Missing</span>}
+                                                 </li>
+                                                 <li className="flex items-center justify-between bg-white border p-2 rounded text-sm">
+                                                    <span className="flex items-center gap-2">Transcripts</span>
+                                                     {(previewApp.data.transcript_path || previewApp.data.transcript_file_path) ? <a href={resolveDocUrl(previewApp.data.transcript_path || previewApp.data.transcript_file_path)} target="_blank" rel="noopener noreferrer" className="text-primary-600 hover:underline">View</a> : <span className="text-gray-400">Missing</span>}
+                                                 </li>
+                                                 <li className="flex items-center justify-between bg-white border p-2 rounded text-sm">
+                                                    <span className="flex items-center gap-2">English Test</span>
+                                                     {(previewApp.data.english_test_path || previewApp.data.english_test_file_path) ? <a href={resolveDocUrl(previewApp.data.english_test_path || previewApp.data.english_test_file_path)} target="_blank" rel="noopener noreferrer" className="text-primary-600 hover:underline">View</a> : <span className="text-gray-400">Missing</span>}
+                                                 </li>
+                                                 <li className="flex items-center justify-between bg-white border p-2 rounded text-sm">
+                                                    <span className="flex items-center gap-2">Passport-Size Photo <span className="text-[10px] text-gray-400">(Optional)</span></span>
+                                                     {previewApp.data.passport_photo_path ? <a href={resolveDocUrl(previewApp.data.passport_photo_path)} target="_blank" rel="noopener noreferrer" className="text-primary-600 hover:underline">View</a> : <span className="text-gray-400">Not Uploaded</span>}
+                                                 </li>
+                                                 {Array.isArray(previewApp.data.additional_documents) && previewApp.data.additional_documents.map((doc: any, idx: number) => (
+                                                     <li key={doc.id || doc.path || idx} className="flex items-center justify-between bg-white border p-2 rounded text-sm">
+                                                         <span className="flex items-center gap-2">{doc.label || doc.original_name || `Attachment #${idx + 1}`}</span>
+                                                         <a href={resolveDocUrl(doc.path)} target="_blank" rel="noopener noreferrer" className="text-primary-600 hover:underline">View</a>
+                                                     </li>
+                                                 ))}
                                             </ul>
                                         </div>
                                     </>
                                 )}
+
+                                <OfficialStampSignature
+                                    variant="compact"
+                                    applicationId={previewApp.id}
+                                    status={previewApp.status}
+                                    signedDate={previewApp.date}
+                                />
                             </div>
 
-                            <div className="mt-6 flex justify-end">
+                            <div className="mt-6 flex justify-end gap-3">
+                                <button
+                                    type="button"
+                                    onClick={() => window.print()}
+                                    className="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-white text-xs font-bold uppercase tracking-wider rounded-md transition cursor-pointer"
+                                >
+                                    Print
+                                </button>
                                 <SecondaryButton onClick={closePreview}>Close Preview</SecondaryButton>
                             </div>
                         </>

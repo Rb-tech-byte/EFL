@@ -1,6 +1,6 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, useForm } from '@inertiajs/react';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import Modal from '@/Components/Modal';
 import PrimaryButton from '@/Components/PrimaryButton';
 import SecondaryButton from '@/Components/SecondaryButton';
@@ -8,6 +8,7 @@ import TextInput from '@/Components/TextInput';
 import InputLabel from '@/Components/InputLabel';
 import InputError from '@/Components/InputError';
 import DangerButton from '@/Components/DangerButton';
+import { AdminPagination, AdminTableToolbar, useAdminTable } from '@/Components/AdminTableControls';
 
 export default function Users({ users }: { users: any[] }) {
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -77,6 +78,38 @@ export default function Users({ users }: { users: any[] }) {
         }
     };
 
+    const userFilters = useMemo(
+        () => [
+            {
+                key: 'role',
+                label: 'Roles',
+                options: [
+                    { label: 'Admin', value: 'admin' },
+                    { label: 'Staff', value: 'staff' },
+                    { label: 'Student', value: 'student' },
+                    { label: 'Author', value: 'author' },
+                ],
+                match: (u: any, val: string) => u.role === val,
+            },
+        ],
+        []
+    );
+
+    const table = useAdminTable({
+        items: users,
+        defaultPerPage: 5,
+        searchText: (u: any) => [u.id, u.name, u.email, u.role].join(' '),
+        filters: userFilters,
+    });
+
+    const exportColumns = [
+        { header: 'ID', accessor: (u: any) => u.id },
+        { header: 'Name', accessor: (u: any) => u.name },
+        { header: 'Email', accessor: (u: any) => u.email },
+        { header: 'Role', accessor: (u: any) => (u.role || '').toUpperCase() },
+        { header: 'Joined', accessor: (u: any) => u.created_at || '' },
+    ];
+
     return (
         <AuthenticatedLayout header={<h2 className="font-semibold text-xl text-gray-800 leading-tight">Manage Users</h2>}>
             <Head title="Manage Users" />
@@ -89,6 +122,23 @@ export default function Users({ users }: { users: any[] }) {
                                 <PrimaryButton onClick={openCreateModal}>Add User</PrimaryButton>
                             </div>
 
+                            <AdminTableToolbar
+                                search={table.search}
+                                onSearchChange={table.setSearch}
+                                searchPlaceholder="Search user name, email, role..."
+                                filters={userFilters}
+                                filterValues={table.filterValues}
+                                onFilterChange={table.setFilter}
+                                hasActiveFilters={table.hasActiveFilters}
+                                onResetFilters={table.resetFilters}
+                                totalCount={table.rawItems.length}
+                                filteredCount={table.totalItems}
+                                exportFilename="lsa-users"
+                                exportTitle="System Users"
+                                exportColumns={exportColumns}
+                                exportItems={table.filteredItems}
+                            />
+
                             <div className="overflow-x-auto">
                                 <table className="min-w-full divide-y divide-gray-200">
                                     <thead className="bg-gray-50">
@@ -100,7 +150,7 @@ export default function Users({ users }: { users: any[] }) {
                                         </tr>
                                     </thead>
                                     <tbody className="bg-white divide-y divide-gray-200">
-                                        {users.map((user) => (
+                                        {table.paginatedItems.length > 0 ? table.paginatedItems.map((user) => (
                                             <tr key={user.id}>
                                                 <td className="px-6 py-4 whitespace-nowrap">
                                                     <div className="text-sm font-medium text-gray-900">{user.name}</div>
@@ -122,10 +172,27 @@ export default function Users({ users }: { users: any[] }) {
                                                     <button onClick={() => openDeleteModal(user)} className="text-red-600 hover:text-red-900">Delete</button>
                                                 </td>
                                             </tr>
-                                        ))}
+                                        )) : (
+                                            <tr>
+                                                <td colSpan={4} className="px-6 py-12 text-center text-sm text-gray-500">
+                                                    No users match your search or filter.
+                                                </td>
+                                            </tr>
+                                        )}
                                     </tbody>
                                 </table>
                             </div>
+
+                            <AdminPagination
+                                currentPage={table.currentPage}
+                                totalPages={table.totalPages}
+                                totalItems={table.totalItems}
+                                startIndex={table.startIndex}
+                                endIndex={table.endIndex}
+                                perPage={table.perPage}
+                                onPageChange={table.setPage}
+                                onPerPageChange={table.setPerPage}
+                            />
                         </div>
                     </div>
                 </div>

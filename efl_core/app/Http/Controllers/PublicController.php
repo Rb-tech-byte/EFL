@@ -85,10 +85,16 @@ class PublicController extends Controller
             'phone' => 'required|string|max:50',
             'entry_level' => 'required|string|max:255',
             'course' => 'nullable|string|max:255',
+            'custom_course' => 'nullable|string|max:255|required_if:course,Other|required_if:course,Other Programs',
             'intake_date' => 'required|string|max:255',
             'source' => 'nullable|string|max:255',
             'consent' => 'required',
         ]);
+
+        $resolvedCourse = \App\Support\ApplicationDocumentHandler::resolveCourse(
+            $validated['course'] ?? null,
+            $validated['custom_course'] ?? null
+        );
 
         $userId = Auth::id();
 
@@ -102,7 +108,7 @@ class PublicController extends Controller
             'dial_code' => $validated['dial_code'],
             'phone' => $validated['phone'],
             'entry_level' => $validated['entry_level'],
-            'course' => $validated['course'] ?? null,
+            'course' => $resolvedCourse,
             'intake_date' => $validated['intake_date'],
             'source' => $validated['source'] ?? 'Website Direct',
             'status' => 'pending',
@@ -123,12 +129,14 @@ class PublicController extends Controller
                           "Nationality: " . $validated['nationality'] . "\n" .
                           "Residence: " . $validated['country_of_residence'] . "\n" .
                           "Entry Level: " . $validated['entry_level'] . "\n" .
-                          "Course: " . ($validated['course'] ?? 'Not specified') . "\n" .
+                          "Course: " . ($resolvedCourse ?? 'Not specified') . "\n" .
                           "Intake Date: " . $validated['intake_date'] . "\n" .
                           "Source: " . ($validated['source'] ?? 'Website Direct'),
                 'is_read' => false,
             ]);
         }
+
+        \App\Services\LsaNotificationService::sendEnquiryConfirmation($enquiry);
 
         return redirect()->back()->with('success', 'Thank you! Your enquiry has been submitted successfully.');
     }
@@ -145,10 +153,20 @@ class PublicController extends Controller
             'phone' => 'required|string|max:50',
             'entry_level' => 'required|string|max:255',
             'course' => 'nullable|string|max:255',
+            'custom_course' => 'nullable|string|max:255|required_if:course,Other|required_if:course,Other Programs',
             'intake_date' => 'required|string|max:255',
             'source' => 'nullable|string|max:255',
             'consent' => 'required',
         ]);
+
+        $resolvedCourse = \App\Support\ApplicationDocumentHandler::resolveCourse(
+            $validated['course'] ?? null,
+            $validated['custom_course'] ?? null
+        );
+        $validated['course'] = $resolvedCourse;
+        if (!empty(trim((string) ($validated['custom_course'] ?? '')))) {
+            $validated['custom_course'] = trim((string) $validated['custom_course']);
+        }
 
         /** @var \App\Models\User|null $user */
         $user = Auth::user();
@@ -173,7 +191,7 @@ class PublicController extends Controller
             }
         }
 
-        \App\Models\Application::create([
+        $application = \App\Models\Application::create([
             'user_id' => $user->id,
             'program_id' => null,
             'status' => 'submitted',
@@ -181,6 +199,8 @@ class PublicController extends Controller
             'notes' => 'Quick Application from Sidebar Widget',
             'data' => $validated,
         ]);
+
+        \App\Services\LsaNotificationService::sendApplicationSubmitted($application);
 
         return redirect()->back()->with('success', 'Application submitted successfully!');
     }
@@ -278,6 +298,8 @@ class PublicController extends Controller
             'appointment',
             route('student.appointments')
         );
+
+        \App\Services\LsaNotificationService::sendAppointmentNotification($appointment, 'booked');
 
         return redirect()->back()->with('success', 'Your consultation session with an education advisor has been booked successfully! Our team will confirm your meeting details shortly.');
     }
