@@ -31,82 +31,85 @@ export default function Welcome({ auth, universities, scholarships, hero, stats,
     }, [sliderImages.length]);
 
     const quickLinks = [
-        { name: 'Universities', href: route('universities.index'), Icon: BuildingLibraryIcon, count: (counts?.universities > 0 ? counts.universities : universities?.length) + '+' },
-        { name: 'Programs', href: route('programs.index'), Icon: AcademicCapIcon, count: (counts?.programs > 0 ? counts.programs : '500') + '+' },
-        { name: 'Scholarships', href: route('scholarships'), Icon: BanknotesIcon, count: (counts?.scholarships > 0 ? counts.scholarships : scholarships?.length || '10') + '+' },
-        { name: 'Expert Advice', href: route('appointments.index'), Icon: ChatBubbleLeftRightIcon, count: 'Free' },
+        { name: 'Universities', href: route('universities.index'), Icon: BuildingLibraryIcon, subtext: (counts?.universities > 0 ? counts.universities : universities?.length) + '+ Open' },
+        { name: 'Programs', href: route('programs.index'), Icon: AcademicCapIcon, subtext: (counts?.programs > 0 ? counts.programs : '500') + '+ Open' },
+        { name: 'Scholarships', href: route('scholarships'), Icon: BanknotesIcon, subtext: (counts?.scholarships > 0 ? counts.scholarships : scholarships?.length || '10') + '+ Open' },
+        { name: 'Expert Advice', href: route('appointments.index'), Icon: ChatBubbleLeftRightIcon, subtext: 'Free Consultation' },
     ];
 
     return (
         <PublicLayout>
             <Head title="Global Education Redefined" />
 
-            {/* Premium Hero Slider Section - Reduced Height */}
-            <section className="relative h-[45vh] w-full overflow-hidden bg-slate-900">
+            {/* Hero Slider Section — Full Visibility Without Clipping */}
+            <section className="relative w-full overflow-hidden bg-[#04170c] py-12 md:py-16 lg:py-20">
                 {sliderImages.map((img: string, idx: number) => (
                     <div
                         key={idx}
                         className={`absolute inset-0 transition-all duration-1000 ease-in-out transform ${idx === currentSlide ? 'opacity-100 scale-100' : 'opacity-0 scale-110'
                             }`}
                     >
-                        {img && <img src={img} alt="Education" className="w-full h-full object-cover opacity-60" />}
-                        <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent"></div>
+                        {img && <img src={img} alt="Education" className="w-full h-full object-cover opacity-55" />}
+                        <div className="absolute inset-0 bg-gradient-to-r from-[#04170c]/90 via-[#072614]/70 to-[#04170c]/45"></div>
                     </div>
                 ))}
 
-                <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-                        <div className="max-w-3xl">
-                            {/* Announcement Badge */}
-                            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-700/60 border border-secondary-400/40 backdrop-blur-md mb-6 animate-fade-in text-secondary-300">
-                                <span className="flex h-2 w-2 rounded-full bg-secondary-400 animate-ping"></span>
-                                <span className="text-xs font-bold uppercase tracking-widest">{hero.announcement || 'Announcement'}</span>
-                            </div>
+                <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                    <div className="max-w-3xl">
+                        {/* Announcement Badge */}
+                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#006828]/80 border border-secondary-400/50 backdrop-blur-md mb-5 animate-fade-in text-secondary-300">
+                            <span className="flex h-2 w-2 rounded-full bg-secondary-400 animate-ping"></span>
+                            <span className="text-xs font-bold uppercase tracking-widest">{hero.announcement || 'Announcement'}</span>
+                        </div>
 
-                            <h1 className="text-4xl md:text-6xl font-display font-bold text-white mb-4 leading-tight animate-slide-up" dangerouslySetInnerHTML={{ __html: sanitizeHtml(hero.title) }}></h1>
-                            <p className="text-lg text-slate-200 mb-8 max-w-2xl leading-relaxed animate-slide-up delay-100" dangerouslySetInnerHTML={{ __html: sanitizeHtml(hero.subtitle) }}></p>
+                        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold text-white mb-4 leading-tight animate-slide-up" dangerouslySetInnerHTML={{ __html: sanitizeHtml(hero.title) }}></h1>
+                        <p className="text-base md:text-lg text-slate-100 mb-7 max-w-2xl leading-relaxed animate-slide-up delay-100" dangerouslySetInnerHTML={{ __html: sanitizeHtml(hero.subtitle) }}></p>
 
-                            <div className="flex flex-col sm:flex-row gap-5 animate-slide-up delay-200">
-                                <Link href={route('register')} className="px-10 py-4 bg-secondary-400 text-navy-950 font-black text-xs uppercase tracking-[0.2em] rounded-2xl shadow-2xl shadow-secondary-500/30 hover:bg-secondary-300 hover:scale-105 transition-all text-center">
-                                    Apply Now
-                                </Link>
-                                <Link href={route('universities.index')} className="px-10 py-4 bg-primary-600/80 backdrop-blur-md border border-white/20 text-white font-black text-xs uppercase tracking-[0.2em] rounded-2xl hover:bg-primary-600 transition-all text-center">
-                                    Explore Institutes
-                                </Link>
-                            </div>
+                        <div className="flex flex-col sm:flex-row gap-4 animate-slide-up delay-200 pb-4">
+                            <Link href={route('register')} className="px-8 py-3.5 bg-secondary-400 text-navy-950 font-black text-xs uppercase tracking-[0.2em] rounded-2xl shadow-xl shadow-secondary-500/30 hover:bg-secondary-300 hover:scale-[1.02] transition-all text-center">
+                                Apply Now
+                            </Link>
+                            <Link href={route('universities.index')} className="px-8 py-3.5 bg-primary-600/90 backdrop-blur-md border border-white/25 text-white font-black text-xs uppercase tracking-[0.2em] rounded-2xl hover:bg-primary-600 transition-all text-center">
+                                Explore Institutes
+                            </Link>
                         </div>
                     </div>
                 </div>
 
                 {/* Slider Indicators */}
-                <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-3">
-                    {sliderImages.map((img: string, idx: number) => (
-                        <button
-                            key={idx}
-                            onClick={() => setCurrentSlide(idx)}
-                            className={`h-1.5 rounded-full transition-all duration-300 ${idx === currentSlide ? 'w-8 bg-secondary-400' : 'w-4 bg-white/30 hover:bg-white/50'}`}
-                        />
-                    ))}
-                </div>
+                {sliderImages.length > 1 && (
+                    <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex gap-2.5">
+                        {sliderImages.map((img: string, idx: number) => (
+                            <button
+                                key={idx}
+                                onClick={() => setCurrentSlide(idx)}
+                                aria-label={`Slide ${idx + 1}`}
+                                className={`h-1.5 rounded-full transition-all duration-300 ${idx === currentSlide ? 'w-8 bg-secondary-400' : 'w-4 bg-white/35 hover:bg-white/60'}`}
+                            />
+                        ))}
+                    </div>
+                )}
             </section>
 
-            {/* Quick Navigation Grid - Minimize Scrolling */}
-            <section className="relative -mt-20 z-20 px-4">
+            {/* Compact Quick Navigation Bar — Sits Cleanly Below Hero With Zero Overlap */}
+            <section className="relative z-20 bg-slate-50 border-b border-slate-200/80 py-5 px-4">
                 <div className="max-w-7xl mx-auto">
-                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
+                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
                         {quickLinks.map((link: any, idx: number) => {
                             const IconComponent = link.Icon;
                             return (
                                 <Link
                                     key={idx}
                                     href={link.href}
-                                    className="bg-white/95 backdrop-blur-xl p-5 md:p-8 rounded-[2rem] shadow-[0_20px_50px_rgba(4,23,12,0.08)] border border-slate-100 hover:border-primary-200 hover:scale-[1.02] transition-all group flex flex-col items-center text-center md:items-start md:text-left"
+                                    className="bg-white px-4 py-3.5 md:px-5 md:py-4 rounded-2xl shadow-sm border border-slate-200/80 hover:border-primary-400 hover:shadow-md hover:-translate-y-0.5 transition-all group flex items-center gap-3.5 text-left"
                                 >
-                                    <div className="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-primary-50 border border-primary-100 text-primary-700 flex items-center justify-center mb-4 md:mb-6 group-hover:bg-primary-600 group-hover:text-white transition-colors">
-                                        <IconComponent className="w-6 h-6 md:w-7 md:h-7" />
+                                    <div className="w-11 h-11 rounded-xl bg-primary-50 border border-primary-100 text-primary-700 flex items-center justify-center flex-shrink-0 group-hover:bg-primary-600 group-hover:text-white transition-colors">
+                                        <IconComponent className="w-5 h-5" />
                                     </div>
-                                    <h3 className="text-sm md:text-xl font-black text-slate-900 uppercase tracking-widest">{link.name}</h3>
-                                    <p className="text-[10px] md:text-xs font-bold text-primary-600 mt-2 uppercase tracking-widest">{link.count} Open</p>
+                                    <div className="min-w-0">
+                                        <h3 className="text-xs md:text-sm font-black text-slate-900 uppercase tracking-wider truncate">{link.name}</h3>
+                                        <p className="text-[10px] md:text-xs font-bold text-primary-600 mt-0.5 uppercase tracking-wider truncate">{link.subtext}</p>
+                                    </div>
                                 </Link>
                             );
                         })}
