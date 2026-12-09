@@ -132,7 +132,7 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                         
                         {/* Brand Logo */}
                         <div className="flex-shrink-0 flex items-center">
-                            <Link href="/" className="flex items-center gap-3 group">
+                            <Link href={resolveHref('/')} className="flex items-center gap-3 group">
                                 <div className="w-11 h-11 shadow-xl group-hover:scale-105 transition-transform flex-shrink-0">
                                     {siteLogo ? (
                                         <img src={siteLogo} alt={siteName} className="w-full h-full object-contain rounded-xl bg-white p-0.5 ring-1 ring-white/20" />
@@ -178,7 +178,7 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                                 {academicsOpen && (
                                     <div className="absolute top-[85%] left-0 w-72 bg-[#072614] rounded-2xl shadow-[0_25px_70px_rgba(4,23,12,0.9)] border border-white/15 border-t-2 border-t-secondary-400 p-3 z-50 animate-fade-in space-y-1">
                                         <Link
-                                            href="/universities"
+                                            href={resolveHref('/universities')}
                                             className="flex flex-col p-3 rounded-xl hover:bg-[#114a29] text-slate-100 hover:text-white transition-all text-xs font-bold"
                                         >
                                             <div className="text-white">Universities</div>
@@ -186,7 +186,7 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                                         </Link>
 
                                         <Link
-                                            href="/programs"
+                                            href={resolveHref('/programs')}
                                             className="flex flex-col p-3 rounded-xl hover:bg-[#114a29] text-slate-100 hover:text-white transition-all text-xs font-bold"
                                         >
                                             <div className="text-white">Degree Programs</div>
@@ -194,7 +194,7 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                                         </Link>
 
                                         <Link
-                                            href="/scholarships"
+                                            href={resolveHref('/scholarships')}
                                             className="flex flex-col p-3 rounded-xl hover:bg-[#114a29] text-slate-100 hover:text-white transition-all text-xs font-bold"
                                         >
                                             <div className="text-white">Scholarships</div>
@@ -202,7 +202,7 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                                         </Link>
 
                                         <Link
-                                            href="/short-courses"
+                                            href={resolveHref('/short-courses')}
                                             className="flex flex-col p-3 rounded-xl hover:bg-[#114a29] text-slate-100 hover:text-white transition-all text-xs font-bold"
                                         >
                                             <div className="text-white">Short Courses</div>
@@ -305,7 +305,7 @@ export default function PublicLayout({ children }: PropsWithChildren) {
 
                             {/* Book Shop Link */}
                             <Link
-                                href="/shop"
+                                href={resolveHref('/shop')}
                                 className="px-3 py-2 text-xs font-black uppercase tracking-wider text-gray-300 hover:text-white transition-colors rounded-xl hover:bg-white/5"
                             >
                                 Shop
@@ -313,7 +313,7 @@ export default function PublicLayout({ children }: PropsWithChildren) {
 
                             {/* Ask an Advisor Highlight Button */}
                             <Link
-                                href="/appointments"
+                                href={resolveHref('/appointments')}
                                 className="px-3.5 py-1.5 text-xs font-bold text-secondary-400 hover:text-secondary-300 bg-secondary-400/10 hover:bg-secondary-400/20 border border-secondary-400/30 rounded-xl transition-all flex items-center gap-1.5 shadow-xs"
                             >
                                 <span>Ask Advisor</span>
@@ -324,7 +324,7 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                         <div className="hidden md:flex items-center space-x-3 xl:space-x-4">
                             {/* Shopping Cart */}
                             <Link
-                                href="/cart"
+                                href={resolveHref('/cart')}
                                 className="relative p-2 transition-all rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-white shadow-sm"
                                 title="Shopping Cart"
                             >
@@ -342,7 +342,7 @@ export default function PublicLayout({ children }: PropsWithChildren) {
 
                             {auth.user ? (
                                 <Link
-                                    href="/dashboard"
+                                    href={resolveHref('/dashboard')}
                                     className="px-4 py-2 bg-primary-600 hover:bg-primary-500 text-white text-xs font-black uppercase tracking-wider rounded-xl shadow-lg shadow-primary-500/20 transition-all active:scale-95"
                                 >
                                     Dashboard
@@ -350,13 +350,13 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                             ) : (
                                 <div className="flex items-center gap-2.5">
                                     <Link
-                                        href="/login"
+                                        href={resolveHref('/login')}
                                         className="text-xs font-black uppercase tracking-wider text-gray-300 hover:text-white px-2.5 py-1.5 transition-colors"
                                     >
                                         Login
                                     </Link>
                                     <Link
-                                        href="/register"
+                                        href={resolveHref('/register')}
                                         className="px-4 py-2 bg-secondary-400 text-navy-950 hover:bg-secondary-300 text-xs font-black uppercase tracking-wider rounded-xl shadow-md shadow-secondary-500/20 transition-all active:scale-95"
                                     >
                                         Join Now

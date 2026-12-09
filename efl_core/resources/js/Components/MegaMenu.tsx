@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { useState, useRef } from 'react';
 
 interface MenuLink {
@@ -30,8 +30,18 @@ interface MegaMenuProps {
 }
 
 export default function MegaMenu({ scrolled, menuItems = [], dark = false }: MegaMenuProps) {
+    const { basePath = '' } = usePage().props as any;
     const [activeMenu, setActiveMenu] = useState<string | null>(null);
     const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+    const resolveHref = (href?: string) => {
+        const clean = (href || '/').trim();
+        if (/^(https?:\/\/|mailto:|tel:|#)/i.test(clean)) return clean;
+        const normalized = clean.startsWith('/') ? clean : `/${clean}`;
+        return basePath && !normalized.startsWith(`${basePath}/`) && normalized !== basePath
+            ? `${basePath}${normalized}`
+            : normalized;
+    };
 
     const handleMouseEnter = (name: string) => {
         if (timeoutRef.current) clearTimeout(timeoutRef.current);
@@ -84,7 +94,7 @@ export default function MegaMenu({ scrolled, menuItems = [], dark = false }: Meg
                                             {col.links && col.links.map((link) => (
                                                 <li key={link.id}>
                                                     <Link
-                                                        href={link.href}
+                                                        href={resolveHref(link.href)}
                                                         className="text-slate-100 hover:text-secondary-300 text-sm font-bold transition-all flex items-center group gap-3"
                                                     >
                                                         <span className="w-1.5 h-1.5 rounded-full bg-secondary-400/50 group-hover:bg-secondary-400 group-hover:scale-150 transition-all"></span>
@@ -103,7 +113,7 @@ export default function MegaMenu({ scrolled, menuItems = [], dark = false }: Meg
                                             <h5 className="font-black text-white text-lg leading-tight mb-2">Academic Excellence awaits.</h5>
                                             <p className="text-xs text-slate-200 leading-relaxed">Book a free consultation session with our senior counselors.</p>
                                         </div>
-                                        <Link href="/appointments" className="mt-6 px-4 py-2 bg-secondary-400 hover:bg-secondary-300 text-navy-950 text-xs font-black uppercase tracking-wider rounded-xl shadow-md flex items-center gap-2 transition-all">
+                                        <Link href={resolveHref('/appointments')} className="mt-6 px-4 py-2 bg-secondary-400 hover:bg-secondary-300 text-navy-950 text-xs font-black uppercase tracking-wider rounded-xl shadow-md flex items-center gap-2 transition-all">
                                             Book Now <span>→</span>
                                         </Link>
                                     </div>

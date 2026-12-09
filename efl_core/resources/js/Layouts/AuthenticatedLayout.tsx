@@ -6,9 +6,17 @@ import FloatingSidebar from '@/Components/FloatingSidebar';
 import NotificationBell from '@/Components/NotificationBell';
 
 export default function AuthenticatedLayout({ header, children }: any) {
-    const { auth } = usePage().props as any;
+    const { auth, basePath = '' } = usePage().props as any;
     const user = auth.user;
     const [sidebarOpen, setSidebarOpen] = useState(false);
+
+    const resolveHref = (href: string) => {
+        if (/^(https?:\/\/|mailto:|tel:|#)/i.test(href)) return href;
+        const normalized = href.startsWith('/') ? href : `/${href}`;
+        return basePath && !normalized.startsWith(`${basePath}/`) && normalized !== basePath
+            ? `${basePath}${normalized}`
+            : normalized;
+    };
 
     const getNavItems = (role: string) => {
         const common = [
@@ -98,7 +106,7 @@ export default function AuthenticatedLayout({ header, children }: any) {
             {/* Sidebar */}
             <aside className={`fixed inset-y-0 left-0 z-50 w-64 bg-[#072614] text-white border-t-[3px] border-t-secondary-500 border-r border-white/10 transform transition-transform duration-300 ease-in-out md:translate-x-0 md:static md:inset-auto ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
                 <div className="flex items-center justify-center h-20 border-b border-white/10">
-                    <Link href="/" className="flex items-center gap-3 group">
+                    <Link href={resolveHref('/')} className="flex items-center gap-3 group">
                         <div className="w-10 h-10 shadow-lg group-hover:scale-110 transition-transform">
                             <ApplicationLogo className="w-full h-full rounded-xl" />
                         </div>
@@ -133,7 +141,7 @@ export default function AuthenticatedLayout({ header, children }: any) {
                                         {item.submenu.map((subItem: any) => (
                                             <Link
                                                 key={subItem.name}
-                                                href={subItem.href}
+                                                href={resolveHref(subItem.href)}
                                                 className="block px-4 py-2 text-sm text-slate-300 hover:text-secondary-400 hover:bg-primary-800/40 rounded-lg transition-colors"
                                             >
                                                 {subItem.name}
@@ -143,8 +151,8 @@ export default function AuthenticatedLayout({ header, children }: any) {
                                 </div>
                             ) : (
                                 <Link
-                                    href={item.href}
-                                    className={`flex items-center space-x-3 px-4 py-3 rounded-xl transition-all duration-200 group ${typeof window !== 'undefined' && window.location.pathname === item.href
+                                    href={resolveHref(item.href)}
+                                    className={`flex items-center space-x-3 px-4 py-3 rounded-xl transition-all duration-200 group ${typeof window !== 'undefined' && window.location.pathname === resolveHref(item.href)
                                         ? 'bg-primary-600 text-white shadow-lg shadow-primary-600/30 border-l-4 border-secondary-400'
                                         : 'text-slate-300 hover:bg-primary-800/60 hover:text-white'
                                         }`}
@@ -185,7 +193,7 @@ export default function AuthenticatedLayout({ header, children }: any) {
                     <div className="flex items-center space-x-4">
                         {/* Shopping Cart */}
                         <Link
-                            href="/cart"
+                            href={resolveHref('/cart')}
                             className="relative p-2 text-gray-400 hover:text-primary-600 transition-colors rounded-full hover:bg-gray-100"
                         >
                             {auth.cartCount > 0 && (
