@@ -21,7 +21,7 @@ export default function AuthorBooksIndex({ books }: any) {
                     </div>
                     <Link
                         href={route('author.books.create')}
-                        className="inline-flex items-center px-8 py-4 bg-indigo-600 text-white font-black rounded-2xl hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-600/20 gap-3 group"
+                        className="inline-flex items-center px-8 py-4 bg-primary-600 text-white font-black rounded-2xl hover:bg-primary-700 transition-all shadow-lg shadow-indigo-600/20 gap-3 group"
                     >
                         <span className="bg-white/20 p-1 rounded-lg group-hover:rotate-90 transition-transform">
                             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -62,17 +62,17 @@ export default function AuthorBooksIndex({ books }: any) {
 
                                     <div className="p-6 flex-1 flex flex-col justify-between">
                                         <div className="grid grid-cols-3 gap-4 mb-6">
-                                            <div className="bg-gray-50 rounded-2xl p-3 text-center border border-gray-100 group-hover:border-indigo-100 group-hover:bg-indigo-50/30 transition-colors">
+                                            <div className="bg-gray-50 rounded-2xl p-3 text-center border border-gray-100 group-hover:border-primary-100 group-hover:bg-primary-50/30 transition-colors">
                                                 <p className="text-[9px] font-black text-gray-400 uppercase tracking-tighter mb-1">Sales</p>
                                                 <p className="text-sm font-black text-gray-900">{book.downloads}</p>
                                             </div>
-                                            <div className="bg-gray-50 rounded-2xl p-3 text-center border border-gray-100 group-hover:border-indigo-100 group-hover:bg-indigo-50/30 transition-colors">
+                                            <div className="bg-gray-50 rounded-2xl p-3 text-center border border-gray-100 group-hover:border-primary-100 group-hover:bg-primary-50/30 transition-colors">
                                                 <p className="text-[9px] font-black text-gray-400 uppercase tracking-tighter mb-1">Rating</p>
                                                 <p className="text-sm font-black text-gray-900">{book.average_rating ? Number(book.average_rating).toFixed(1) : '-'}</p>
                                             </div>
-                                            <div className="bg-gray-50 rounded-2xl p-3 text-center border border-gray-100 group-hover:border-indigo-100 group-hover:bg-indigo-50/30 transition-colors">
+                                            <div className="bg-gray-50 rounded-2xl p-3 text-center border border-gray-100 group-hover:border-primary-100 group-hover:bg-primary-50/30 transition-colors">
                                                 <p className="text-[9px] font-black text-gray-400 uppercase tracking-tighter mb-1">Price</p>
-                                                <p className="text-sm font-black text-indigo-600">{book.formatted_price}</p>
+                                                <p className="text-sm font-black text-primary-600">{book.formatted_price}</p>
                                             </div>
                                         </div>
 
@@ -88,7 +88,7 @@ export default function AuthorBooksIndex({ books }: any) {
                                                 className="w-12 h-12 bg-white border border-gray-200 rounded-2xl flex items-center justify-center hover:bg-gray-50 transition-colors group/btn"
                                                 title="Analytics"
                                             >
-                                                <svg className="w-5 h-5 text-gray-400 group-hover/btn:text-indigo-600 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <svg className="w-5 h-5 text-gray-400 group-hover/btn:text-primary-600 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                                                 </svg>
                                             </Link>
@@ -116,9 +116,9 @@ export default function AuthorBooksIndex({ books }: any) {
                                         href={link.url || '#'}
                                         preserveState
                                         className={`w-12 h-12 flex items-center justify-center rounded-2xl text-xs font-black transition-all border ${link.active
-                                            ? 'bg-indigo-600 border-indigo-600 text-white shadow-lg shadow-indigo-600/30'
+                                            ? 'bg-primary-600 border-primary-600 text-white shadow-lg shadow-indigo-600/30'
                                             : link.url
-                                                ? 'bg-white border-gray-200 text-gray-600 hover:border-indigo-200 hover:text-indigo-600'
+                                                ? 'bg-white border-gray-200 text-gray-600 hover:border-primary-200 hover:text-primary-600'
                                                 : 'bg-gray-100 border-transparent text-gray-300 cursor-not-allowed text-[10px]'
                                             }`}
                                         dangerouslySetInnerHTML={{ __html: link.label }}
@@ -135,13 +135,13 @@ export default function AuthorBooksIndex({ books }: any) {
                             <p className="text-gray-500 mb-10 max-w-md mx-auto font-medium">Create your first publication and share your knowledge with thousands of students worldwide.</p>
                             <Link
                                 href={route('author.books.create')}
-                                className="inline-flex items-center px-10 py-4 bg-indigo-600 text-white font-black rounded-2xl hover:bg-indigo-700 transition-all shadow-xl shadow-indigo-600/20 gap-3"
+                                className="inline-flex items-center px-10 py-4 bg-primary-600 text-white font-black rounded-2xl hover:bg-primary-700 transition-all shadow-xl shadow-indigo-600/20 gap-3"
                             >
                                 Get Started Now
                             </Link>
                         </div>
-                        <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-50 rounded-full blur-3xl opacity-50 -mr-32 -mt-32"></div>
-                        <div className="absolute bottom-0 left-0 w-64 h-64 bg-indigo-50 rounded-full blur-3xl opacity-50 -ml-32 -mb-32"></div>
+                        <div className="absolute top-0 right-0 w-64 h-64 bg-primary-50 rounded-full blur-3xl opacity-50 -mr-32 -mt-32"></div>
+                        <div className="absolute bottom-0 left-0 w-64 h-64 bg-primary-50 rounded-full blur-3xl opacity-50 -ml-32 -mb-32"></div>
                     </div>
                 )}
             </div>

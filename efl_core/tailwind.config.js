@@ -18,46 +18,46 @@ export default {
             },
             colors: {
                 primary: {
-                    50: '#eff6ff',
-                    100: '#dbeafe',
-                    200: '#bfdbfe',
-                    300: '#93c5fd',
-                    400: '#3b82f6',
-                    500: '#1d56d8',
-                    600: '#003da5', // Signature LSA Royal Blue
-                    700: '#002d7a', // LSA Deep Navy
-                    800: '#002361',
-                    900: '#0b1633', // LSA Midnight Navy
-                    950: '#060e24',
+                    50: '#eefaf2',
+                    100: '#d8f8e0', // Official Liberty Soft Mint
+                    200: '#b3edc4',
+                    300: '#7adba0',
+                    400: '#35bd6c',
+                    500: '#108c42',
+                    600: '#006828', // Official Liberty Forest Green
+                    700: '#005020', // Official Liberty Deep Forest
+                    800: '#0a3d1f',
+                    900: '#072614', // Official Deep Evergreen
+                    950: '#04170c',
                 },
                 secondary: {
                     50: '#fffbeb',
                     100: '#fef3c7',
                     200: '#fde68a',
-                    300: '#fcd34d',
-                    400: '#fbbf24', // LSA Gold Light
-                    500: '#f59e0b', // Signature LSA Academic Gold
-                    600: '#d97706',
-                    700: '#b45309',
-                    800: '#92400e',
-                    900: '#78350f',
-                    950: '#451a03',
+                    300: '#f9d26b',
+                    400: '#f5b82e', // Liberty Light Metallic Gold
+                    500: '#e09800', // Official Liberty Metallic Gold
+                    600: '#c07f00',
+                    700: '#996200',
+                    800: '#7a4d04',
+                    900: '#643f09',
+                    950: '#3a2202',
                 },
                 accent: {
-                    400: '#fbbf24',
-                    500: '#f59e0b',
-                    600: '#d97706',
+                    400: '#f5b82e',
+                    500: '#e09800',
+                    600: '#c07f00',
                 },
                 navy: {
-                    800: '#11224d',
-                    900: '#0b1633',
-                    950: '#060e24',
+                    800: '#0d3b21',
+                    900: '#072614',
+                    950: '#04170c',
                 },
             },
             boxShadow: {
-                'glass': '0 4px 30px rgba(6, 14, 36, 0.12)',
-                'glow': '0 0 24px rgba(0, 61, 165, 0.35)',
-                'gold-glow': '0 0 20px rgba(245, 158, 11, 0.35)',
+                'glass': '0 4px 30px rgba(4, 23, 12, 0.14)',
+                'glow': '0 0 24px rgba(0, 104, 40, 0.35)',
+                'gold-glow': '0 0 20px rgba(224, 152, 0, 0.35)',
             },
             animation: {
                 'float': 'float 6s ease-in-out infinite',

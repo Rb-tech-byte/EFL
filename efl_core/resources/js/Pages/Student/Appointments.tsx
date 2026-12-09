@@ -38,7 +38,7 @@ export default function StudentAppointments({ appointments, consultants }: { app
             accessor: 'consultant.name',
             render: (row: any) => (
                 <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-700 font-bold text-xs">
+                    <div className="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center text-primary-700 font-bold text-xs">
                         {row.consultant?.name?.charAt(0) || '?'}
                     </div>
                     <span className="font-medium">{row.consultant?.name || 'Technical Support'}</span>
@@ -63,7 +63,7 @@ export default function StudentAppointments({ appointments, consultants }: { app
                 <a
                     href={row.meeting_link}
                     target="_blank"
-                    className="inline-flex items-center gap-1 text-indigo-600 hover:text-indigo-800 font-bold"
+                    className="inline-flex items-center gap-1 text-primary-600 hover:text-primary-800 font-bold"
                 >
                     Join Meeting ↗
                 </a>
@@ -139,7 +139,7 @@ export default function StudentAppointments({ appointments, consultants }: { app
                                         <span className="font-bold text-slate-900">85%</span>
                                     </div>
                                     <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-                                        <div className="bg-indigo-600 h-full w-[85%] rounded-full"></div>
+                                        <div className="bg-primary-600 h-full w-[85%] rounded-full"></div>
                                     </div>
                                 </div>
                             </div>
@@ -160,7 +160,7 @@ export default function StudentAppointments({ appointments, consultants }: { app
                             <InputLabel htmlFor="consultant_id" value="Preferred Consultant (Optional)" />
                             <select
                                 id="consultant_id"
-                                className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-xl shadow-sm h-12"
+                                className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-xl shadow-sm h-12"
                                 value={data.consultant_id}
                                 onChange={(e) => setData('consultant_id', e.target.value)}
                             >
@@ -206,14 +206,14 @@ export default function StudentAppointments({ appointments, consultants }: { app
                                 <button
                                     type="button"
                                     onClick={() => setData('type', 'virtual')}
-                                    className={`py-3 rounded-xl border-2 transition-all ${data.type === 'virtual' ? 'border-indigo-600 bg-indigo-50 text-indigo-700 font-bold' : 'border-gray-100 hover:border-gray-200 text-gray-500'}`}
+                                    className={`py-3 rounded-xl border-2 transition-all ${data.type === 'virtual' ? 'border-primary-600 bg-primary-50 text-primary-700 font-bold' : 'border-gray-100 hover:border-gray-200 text-gray-500'}`}
                                 >
                                     Virtual Zoom
                                 </button>
                                 <button
                                     type="button"
                                     onClick={() => setData('type', 'in-person')}
-                                    className={`py-3 rounded-xl border-2 transition-all ${data.type === 'in-person' ? 'border-indigo-600 bg-indigo-50 text-indigo-700 font-bold' : 'border-gray-100 hover:border-gray-200 text-gray-500'}`}
+                                    className={`py-3 rounded-xl border-2 transition-all ${data.type === 'in-person' ? 'border-primary-600 bg-primary-50 text-primary-700 font-bold' : 'border-gray-100 hover:border-gray-200 text-gray-500'}`}
                                 >
                                     In-Person
                                 </button>
@@ -224,7 +224,7 @@ export default function StudentAppointments({ appointments, consultants }: { app
                             <InputLabel htmlFor="notes" value="What would you like to discuss?" />
                             <textarea
                                 id="notes"
-                                className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-xl shadow-sm"
+                                className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-xl shadow-sm"
                                 rows={3}
                                 placeholder="E.g. Visa assistance, University selection for Spring 2026..."
                                 value={data.notes}

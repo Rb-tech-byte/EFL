@@ -16,7 +16,7 @@ export default function AuthorDashboard({ stats, recentBooks, recentSales, recen
 
             <div className="max-w-7xl mx-auto space-y-8 px-4 py-8">
                 {/* Welcome Header */}
-                <div className="relative overflow-hidden bg-indigo-900 rounded-3xl p-8 text-white shadow-2xl">
+                <div className="relative overflow-hidden bg-[#072614] rounded-3xl p-8 text-white shadow-2xl">
                     <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
                         <div>
                             <h1 className="text-3xl font-extrabold mb-2">Welcome back, {auth.user.name.split(' ')[0]}!</h1>
@@ -61,7 +61,7 @@ export default function AuthorDashboard({ stats, recentBooks, recentSales, recen
                         <Card className="overflow-hidden border-none shadow-xl">
                             <div className="p-6 border-b border-gray-100 flex items-center justify-between bg-white">
                                 <h2 className="text-xl font-black text-gray-900">Live Sales</h2>
-                                <Link href="/author/earnings" className="text-sm font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
+                                <Link href="/author/earnings" className="text-sm font-bold text-primary-600 hover:text-primary-800 flex items-center gap-1">
                                     Full Report
                                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M9 5l7 7-7 7" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" /></svg>
                                 </Link>
@@ -83,7 +83,7 @@ export default function AuthorDashboard({ stats, recentBooks, recentSales, recen
                                             </div>
                                         </div>
                                         <div className="text-right">
-                                            <p className="text-lg font-black text-indigo-600">+${sale.earnings}</p>
+                                            <p className="text-lg font-black text-primary-600">+${sale.earnings}</p>
                                             <p className="text-[10px] text-green-500 font-bold uppercase tracking-wider">Net Profit</p>
                                         </div>
                                     </div>
@@ -105,7 +105,7 @@ export default function AuthorDashboard({ stats, recentBooks, recentSales, recen
                                     <Link
                                         key={book.id}
                                         href={route('author.books.edit', book.id)}
-                                        className="flex items-center gap-4 p-4 rounded-3xl bg-gray-50/50 border border-transparent hover:border-indigo-100 hover:bg-white hover:shadow-lg transition-all"
+                                        className="flex items-center gap-4 p-4 rounded-3xl bg-gray-50/50 border border-transparent hover:border-primary-100 hover:bg-white hover:shadow-lg transition-all"
                                     >
                                         <div className="w-16 h-20 rounded-xl overflow-hidden shadow-sm flex-shrink-0 bg-white">
                                             {book.cover_image ? (
@@ -146,7 +146,7 @@ export default function AuthorDashboard({ stats, recentBooks, recentSales, recen
                                 <p className="text-xs text-indigo-100 opacity-80 leading-relaxed">
                                     Your profile is almost complete! Add more details to build trust with your readers.
                                 </p>
-                                <Link href="/author/profile" className="block text-center py-3 bg-white text-indigo-600 rounded-2xl font-black text-sm hover:bg-indigo-50 transition-colors">
+                                <Link href="/author/profile" className="block text-center py-3 bg-white text-primary-600 rounded-2xl font-black text-sm hover:bg-primary-50 transition-colors">
                                     Complete Profile
                                 </Link>
                             </div>
@@ -162,7 +162,7 @@ export default function AuthorDashboard({ stats, recentBooks, recentSales, recen
                                     <div key={review.id} className="p-6">
                                         <div className="flex items-center justify-between mb-4">
                                             <div className="flex items-center gap-3">
-                                                <div className="w-10 h-10 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-700 font-black text-xs">
+                                                <div className="w-10 h-10 rounded-2xl bg-primary-50 border border-primary-100 flex items-center justify-center text-primary-700 font-black text-xs">
                                                     {review.user_name.charAt(0)}
                                                 </div>
                                                 <div>
@@ -178,7 +178,7 @@ export default function AuthorDashboard({ stats, recentBooks, recentSales, recen
                                                 ))}
                                             </div>
                                         </div>
-                                        <p className="text-[11px] text-indigo-600 font-black uppercase mb-2 tracking-wide truncate">{review.book_title}</p>
+                                        <p className="text-[11px] text-primary-600 font-black uppercase mb-2 tracking-wide truncate">{review.book_title}</p>
                                         <p className="text-xs text-gray-600 leading-relaxed italic bg-gray-50 p-3 rounded-2xl ring-1 ring-gray-100">
                                             "{review.review}"
                                         </p>

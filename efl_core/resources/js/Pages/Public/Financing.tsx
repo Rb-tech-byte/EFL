@@ -30,7 +30,7 @@ export default function Financing() {
             <Head title="Tuition & Financing - Payment Plans & Student Funding" />
 
             <div className="bg-slate-900 text-white pt-20 pb-28 relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-indigo-900/40 via-slate-900 to-slate-950"></div>
+                <div className="absolute inset-0 bg-gradient-to-br from-[#006828]/40 via-slate-900 to-slate-950"></div>
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
                     <span className="px-4 py-1.5 rounded-full bg-emerald-500/20 text-emerald-300 font-black text-xs uppercase tracking-widest border border-emerald-500/30 inline-block mb-4">
                         Financial Guidance & Funding
@@ -63,7 +63,7 @@ export default function Financing() {
                     ))}
                 </div>
 
-                <div className="bg-gradient-to-r from-emerald-950 via-slate-900 to-indigo-950 rounded-3xl p-10 text-white flex flex-col md:flex-row justify-between items-center gap-8 shadow-2xl border border-white/10">
+                <div className="bg-gradient-to-r from-emerald-950 via-slate-900 to-[#04170c] rounded-3xl p-10 text-white flex flex-col md:flex-row justify-between items-center gap-8 shadow-2xl border border-white/10">
                     <div>
                         <h3 className="text-2xl md:text-3xl font-black mb-2">Explore Scholarship Grants</h3>
                         <p className="text-slate-300 text-sm">Check active scholarship funds and fee reduction criteria across our partner university directory.</p>

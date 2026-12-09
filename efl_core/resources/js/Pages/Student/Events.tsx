@@ -93,7 +93,7 @@ export default function StudentEvents({
 
     const getTypeColor = (type: string) => {
         switch (type) {
-            case 'webinar': return 'bg-indigo-100 text-indigo-800 border-indigo-200';
+            case 'webinar': return 'bg-indigo-100 text-indigo-800 border-primary-200';
             case 'workshop': return 'bg-amber-100 text-amber-800 border-amber-200';
             case 'campus_tour': return 'bg-purple-100 text-purple-800 border-purple-200';
             default: return 'bg-slate-100 text-slate-800 border-slate-200';
@@ -107,7 +107,7 @@ export default function StudentEvents({
             <div className="max-w-7xl mx-auto space-y-8 px-4 sm:px-6 lg:px-8 py-8">
 
                 {/* Hero Header Banner */}
-                <div className="bg-gradient-to-r from-[#002d7a] via-[#003da5] to-indigo-900 rounded-3xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden">
+                <div className="bg-gradient-to-r from-[#005020] via-[#006828] to-indigo-900 rounded-3xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden">
                     <div className="absolute inset-0 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px] opacity-10"></div>
                     <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
                         <div>
@@ -117,7 +117,7 @@ export default function StudentEvents({
                             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
                                 Student Workshops & Virtual Fairs
                             </h2>
-                            <p className="text-blue-100/80 text-xs sm:text-sm mt-1.5 max-w-xl leading-relaxed">
+                            <p className="text-primary-100/80 text-xs sm:text-sm mt-1.5 max-w-xl leading-relaxed">
                                 Attend live masterclasses with university admissions officers, mock visa interview coaches, and scholarship reviewers.
                             </p>
                         </div>
@@ -126,11 +126,11 @@ export default function StudentEvents({
                         <div className="flex gap-4">
                             <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/10 text-center min-w-[120px]">
                                 <div className="text-2xl font-black text-amber-300">{events.total}</div>
-                                <div className="text-[11px] font-bold text-blue-100 uppercase tracking-wider">Upcoming</div>
+                                <div className="text-[11px] font-bold text-primary-100 uppercase tracking-wider">Upcoming</div>
                             </div>
                             <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/10 text-center min-w-[120px]">
                                 <div className="text-2xl font-black text-green-300">{myRegistrationsCount}</div>
-                                <div className="text-[11px] font-bold text-blue-100 uppercase tracking-wider">My RSVPs</div>
+                                <div className="text-[11px] font-bold text-primary-100 uppercase tracking-wider">My RSVPs</div>
                             </div>
                         </div>
                     </div>
@@ -151,7 +151,7 @@ export default function StudentEvents({
                         <button
                             onClick={() => setActiveTab('all')}
                             className={`px-4 py-2 rounded-xl text-xs font-bold transition ${activeTab === 'all'
-                                ? 'bg-indigo-600 text-white shadow-xs'
+                                ? 'bg-primary-600 text-white shadow-xs'
                                 : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200'
                                 }`}
                         >
@@ -169,7 +169,7 @@ export default function StudentEvents({
                         <button
                             onClick={() => setActiveTab('webinar')}
                             className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${activeTab === 'webinar'
-                                ? 'bg-indigo-600 text-white shadow-xs'
+                                ? 'bg-primary-600 text-white shadow-xs'
                                 : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200'
                                 }`}
                         >
@@ -178,7 +178,7 @@ export default function StudentEvents({
                         <button
                             onClick={() => setActiveTab('workshop')}
                             className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${activeTab === 'workshop'
-                                ? 'bg-indigo-600 text-white shadow-xs'
+                                ? 'bg-primary-600 text-white shadow-xs'
                                 : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200'
                                 }`}
                         >
@@ -187,7 +187,7 @@ export default function StudentEvents({
                         <button
                             onClick={() => setActiveTab('campus_tour')}
                             className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${activeTab === 'campus_tour'
-                                ? 'bg-indigo-600 text-white shadow-xs'
+                                ? 'bg-primary-600 text-white shadow-xs'
                                 : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200'
                                 }`}
                         >
@@ -202,7 +202,7 @@ export default function StudentEvents({
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             placeholder="Search masterclasses..."
-                            className="w-full pl-9 pr-3 py-2 rounded-xl border-slate-200 text-xs focus:ring-indigo-500 focus:border-indigo-500"
+                            className="w-full pl-9 pr-3 py-2 rounded-xl border-slate-200 text-xs focus:ring-primary-500 focus:border-primary-500"
                         />
                         
                     </div>
@@ -216,7 +216,7 @@ export default function StudentEvents({
                         <p className="text-xs text-slate-500 mb-6">There are currently no events matching your filter criteria.</p>
                         <button
                             onClick={() => { setActiveTab('all'); setSearch(''); }}
-                            className="px-5 py-2.5 bg-indigo-600 text-white text-xs font-bold rounded-xl shadow-xs hover:bg-indigo-700 transition"
+                            className="px-5 py-2.5 bg-primary-600 text-white text-xs font-bold rounded-xl shadow-xs hover:bg-primary-700 transition"
                         >
                             Reset Filters
                         </button>
@@ -247,14 +247,14 @@ export default function StudentEvents({
                                                     <span>✓</span> Confirmed RSVP
                                                 </span>
                                             ) : (
-                                                <span className="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-full">
+                                                <span className="text-[10px] font-bold text-primary-600 bg-primary-50 px-2.5 py-0.5 rounded-full">
                                                     Free Access
                                                 </span>
                                             )}
                                         </div>
 
                                         <div>
-                                            <h3 className="text-base font-bold text-slate-900 leading-snug hover:text-indigo-600 transition-colors">
+                                            <h3 className="text-base font-bold text-slate-900 leading-snug hover:text-primary-600 transition-colors">
                                                 {event.title}
                                             </h3>
                                             <p className="text-xs text-slate-500 mt-2 leading-relaxed line-clamp-3">
@@ -312,7 +312,7 @@ export default function StudentEvents({
                                                 <button
                                                     onClick={() => handleRegister(event.id)}
                                                     disabled={loadingId === event.id}
-                                                    className="w-full py-2.5 px-4 bg-[#003da5] hover:bg-indigo-900 text-white font-bold text-xs rounded-xl text-center shadow-xs transition disabled:opacity-50"
+                                                    className="w-full py-2.5 px-4 bg-[#006828] hover:bg-[#072614] text-white font-bold text-xs rounded-xl text-center shadow-xs transition disabled:opacity-50"
                                                 >
                                                     {loadingId === event.id ?'Registering...' :'RSVP / Register Now'}
                                                 </button>
@@ -335,7 +335,7 @@ export default function StudentEvents({
                                     href={link.url}
                                     dangerouslySetInnerHTML={{ __html: link.label }}
                                     className={`px-4 py-2 rounded-xl text-xs font-bold transition ${link.active
-                                        ? 'bg-indigo-600 text-white shadow-xs'
+                                        ? 'bg-primary-600 text-white shadow-xs'
                                         : 'bg-white text-slate-700 hover:bg-slate-50 border border-slate-200'
                                         }`}
                                 />

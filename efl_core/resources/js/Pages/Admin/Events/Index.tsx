@@ -101,7 +101,7 @@ export default function EventIndex({ events }: { events: any }) {
                                 <div className="flex gap-3 justify-end">
                                     <button
                                         onClick={() => openEditModal(row)}
-                                        className="text-indigo-600 hover:text-indigo-900 font-semibold"
+                                        className="text-primary-600 hover:text-primary-900 font-semibold"
                                     >
                                         Edit
                                     </button>
@@ -141,7 +141,7 @@ export default function EventIndex({ events }: { events: any }) {
                             <InputLabel htmlFor="description" value="Description" />
                             <textarea
                                 id="description"
-                                className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                                className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-md shadow-sm"
                                 rows={3}
                                 value={data.description}
                                 onChange={(e) => setData('description', e.target.value)}
@@ -181,7 +181,7 @@ export default function EventIndex({ events }: { events: any }) {
                                 <InputLabel htmlFor="type" value="Event Type" />
                                 <select
                                     id="type"
-                                    className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                                    className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-md shadow-sm"
                                     value={data.type}
                                     onChange={(e) => setData('type', e.target.value)}
                                     required
@@ -198,7 +198,7 @@ export default function EventIndex({ events }: { events: any }) {
                                 <InputLabel htmlFor="is_public" value="Visibility" />
                                 <select
                                     id="is_public"
-                                    className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                                    className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-md shadow-sm"
                                     value={data.is_public ? '1' : '0'}
                                     onChange={(e) => setData('is_public', e.target.value === '1')}
                                     required

@@ -11,7 +11,7 @@ export default function AuthorBookShow({ book }: any) {
                 <div className="mb-8">
                     <Link
                         href={route('author.books.index')}
-                        className="text-[10px] font-black uppercase text-indigo-600 tracking-widest flex items-center gap-2 hover:text-indigo-800 transition-colors"
+                        className="text-[10px] font-black uppercase text-primary-600 tracking-widest flex items-center gap-2 hover:text-primary-800 transition-colors"
                     >
                         ← Return to Library
                     </Link>
@@ -29,7 +29,7 @@ export default function AuthorBookShow({ book }: any) {
                             </div>
 
                             <h1 className="text-3xl font-black text-gray-900 mb-2">{book.title}</h1>
-                            <p className="text-indigo-600 font-black uppercase tracking-widest text-[10px] mb-8">{book.category?.name || 'General'}</p>
+                            <p className="text-primary-600 font-black uppercase tracking-widest text-[10px] mb-8">{book.category?.name || 'General'}</p>
 
                             <div className="grid grid-cols-2 gap-4 pt-8 border-t border-gray-100">
                                 <div>
@@ -74,7 +74,7 @@ export default function AuthorBookShow({ book }: any) {
                             </Card>
                             <Card className="p-6 border-none shadow-sm rounded-3xl">
                                 <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Retail Price</p>
-                                <p className="text-3xl font-black text-indigo-600">{book.price > 0 ? `$${book.price}` : 'FREE'}</p>
+                                <p className="text-3xl font-black text-primary-600">{book.price > 0 ? `$${book.price}` : 'FREE'}</p>
                             </Card>
                         </div>
 

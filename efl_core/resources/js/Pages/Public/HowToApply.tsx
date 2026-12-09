@@ -38,9 +38,9 @@ export default function HowToApply() {
             <Head title="How to Apply - Admissions Process & Roadmap" />
 
             <div className="bg-slate-900 text-white pt-20 pb-28 relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-indigo-900/40 via-slate-900 to-slate-950"></div>
+                <div className="absolute inset-0 bg-gradient-to-br from-[#006828]/40 via-slate-900 to-slate-950"></div>
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-                    <span className="px-4 py-1.5 rounded-full bg-indigo-500/20 text-indigo-300 font-black text-xs uppercase tracking-widest border border-indigo-500/30 inline-block mb-4">
+                    <span className="px-4 py-1.5 rounded-full bg-primary-500/20 text-indigo-300 font-black text-xs uppercase tracking-widest border border-primary-500/30 inline-block mb-4">
                         Step-by-Step Admissions Roadmap
                     </span>
                     <h1 className="text-4xl md:text-6xl font-black tracking-tight mb-6">
@@ -65,14 +65,14 @@ export default function HowToApply() {
                                         {step.number}
                                     </span>
                                 </div>
-                                <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-indigo-600 transition-colors">
+                                <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-primary-600 transition-colors">
                                     {step.title}
                                 </h3>
                                 <p className="text-slate-600 text-sm leading-relaxed mb-6 font-medium">
                                     {step.desc}
                                 </p>
                             </div>
-                            <Link href={step.link} className="text-xs font-black uppercase tracking-wider text-indigo-600 hover:text-indigo-800 transition-colors flex items-center gap-1.5 pt-4 border-t border-slate-100">
+                            <Link href={step.link} className="text-xs font-black uppercase tracking-wider text-primary-600 hover:text-primary-800 transition-colors flex items-center gap-1.5 pt-4 border-t border-slate-100">
                                 {step.linkText}
                             </Link>
                         </div>
@@ -80,7 +80,7 @@ export default function HowToApply() {
                 </div>
 
                 {/* Free Counseling CTA */}
-                <div className="mt-16 bg-gradient-to-r from-indigo-900 via-slate-900 to-indigo-950 rounded-3xl p-10 md:p-14 text-white flex flex-col md:flex-row justify-between items-center gap-8 shadow-2xl border border-white/10">
+                <div className="mt-16 bg-gradient-to-r from-indigo-900 via-slate-900 to-[#04170c] rounded-3xl p-10 md:p-14 text-white flex flex-col md:flex-row justify-between items-center gap-8 shadow-2xl border border-white/10">
                     <div className="max-w-xl">
                         <span className="text-xs font-black text-amber-400 uppercase tracking-widest mb-2 block">Personalized Support</span>
                         <h2 className="text-2xl md:text-4xl font-black mb-3">Need guidance with your documents?</h2>

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # ==============================================================================
-# Liberty Study Abroad (LSA) ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Automated Production Deployment Script
+# Liberty Study Abroad (LSA) ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Automated Production Deployment Script
 # ==============================================================================
 # Fetches latest codebase from Git, configures efl_core/.env, installs Composer
 # packages, syncs/builds frontend assets + icons, runs DB migrations + full
@@ -70,7 +70,7 @@ IMPORT_SQL_FILE="${IMPORT_SQL_FILE:-}"
 
 usage() {
     cat << 'USAGE'
-Liberty Study Abroad ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Automated Deployment Script
+Liberty Study Abroad ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Automated Deployment Script
 
 Options:
   --repo=URL              Git repository URL (default: https://github.com/Rb-tech-byte/EFL.git)
@@ -170,7 +170,7 @@ detect_composer() {
 
 COMPOSER_BIN="$(detect_composer || true)"
 if [ -z "$COMPOSER_BIN" ]; then
-    log "Composer not found in PATH ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â downloading composer.phar locally"
+    log "Composer not found in PATH ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â downloading composer.phar locally"
     curl -fsSL https://getcomposer.org/installer -o "${PROJECT_ROOT}/composer-setup.php"
     "$PHP_BIN" "${PROJECT_ROOT}/composer-setup.php" --install-dir="${PROJECT_ROOT}" --filename=composer.phar --quiet
     rm -f "${PROJECT_ROOT}/composer-setup.php"
@@ -376,6 +376,10 @@ for asset in favicon.svg favicon.ico apple-touch-icon.png site.webmanifest robot
 done
 if [ -d "${EF_CORE}/public/icons" ]; then
     cp -a "${EF_CORE}/public/icons/." "${PROJECT_ROOT}/icons/"
+fi
+if [ -d "${EF_CORE}/public/images" ]; then
+    mkdir -p "${PROJECT_ROOT}/images"
+    cp -a "${EF_CORE}/public/images/." "${PROJECT_ROOT}/images/"
 fi
 
 # ------------------------------------------------------------------------------

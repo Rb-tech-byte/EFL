@@ -1,12 +1,11 @@
 {
-    "name": "Liberty Study Abroad",
-    "short_name": "LSA",
-    "description": "Global university admissions, scholarships, student visa guidance, and academic resources by Liberty Study Abroad.",
+    "name": "Liberty Study Abroad Consultancy",
+    "short_name": "Liberty",
+    "description": "Dream, Plan, Study, Achieve — Direct University Admissions, Scholarships & International Student Visa Guidance.",
     "start_url": "/",
-    "scope": "/",
     "display": "standalone",
-    "background_color": "#0f172a",
-    "theme_color": "#003da5",
+    "background_color": "#072614",
+    "theme_color": "#006828",
     "icons": [
         {
             "src": "/icons/icon-192.png",
@@ -19,7 +18,11 @@
             "sizes": "512x512",
             "type": "image/png",
             "purpose": "any maskable"
+        },
+        {
+            "src": "/favicon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml"
         }
     ]
 }
-

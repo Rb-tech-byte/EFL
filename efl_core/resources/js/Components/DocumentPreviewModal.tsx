@@ -55,7 +55,7 @@ export default function DocumentPreviewModal({ show, onClose, title, fileUrl }: 
                             download
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-bold transition shadow-sm"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary-600 hover:bg-primary-700 text-white rounded-lg text-xs font-bold transition shadow-sm"
                         >
                             <span>Download</span>
                         </a>
@@ -109,7 +109,7 @@ export default function DocumentPreviewModal({ show, onClose, title, fileUrl }: 
                                 download
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-lg transition"
+                                className="px-5 py-2.5 bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold rounded-xl shadow-lg transition"
                             >
                                 Download & View File
                             </a>

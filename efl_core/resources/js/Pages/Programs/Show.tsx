@@ -27,12 +27,12 @@ export default function ProgramShow({ program, relatedPrograms }: { program: Pro
             <Head title={program.title} />
 
             {/* Hero Section */}
-            <div className="bg-[#0a1045] pt-32 pb-16 text-white">
+            <div className="bg-[#005020] pt-32 pb-16 text-white">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
                         <div className="lg:col-span-2">
                             <div className="flex items-center gap-4 mb-4">
-                                <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${program.level === 'Undergraduate' ? 'bg-blue-500 text-white' :
+                                <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${program.level === 'Undergraduate' ? 'bg-primary-600 text-white' :
                                     program.level === 'Graduate' ? 'bg-purple-500 text-white' : 'bg-gray-500 text-white'
                                     }`}>
                                     {program.level}
@@ -70,7 +70,7 @@ export default function ProgramShow({ program, relatedPrograms }: { program: Pro
                                 <Link href={route('application.create', { program_id: program.id })} className="block w-full bg-blue-600 text-white text-center py-3 rounded-lg font-bold hover:bg-blue-700 transition-colors mb-4">
                                     Apply Now
                                 </Link>
-                                <Link href="/contact" className="block w-full bg-white text-[#0a1045] text-center py-3 rounded-lg font-bold hover:bg-gray-100 transition-colors">
+                                <Link href="/contact" className="block w-full bg-white text-[#005020] text-center py-3 rounded-lg font-bold hover:bg-gray-100 transition-colors">
                                     Request Information
                                 </Link>
                             </div>
@@ -114,7 +114,7 @@ export default function ProgramShow({ program, relatedPrograms }: { program: Pro
                             <div className="space-y-4">
                                 {relatedPrograms.length > 0 ? relatedPrograms.map((rp) => (
                                     <Link key={rp.id} href={route('programs.show', rp.slug)} className="block bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-gray-100">
-                                        <div className="text-xs font-semibold text-blue-600 mb-1 uppercase">{rp.level}</div>
+                                        <div className="text-xs font-semibold text-primary-600 mb-1 uppercase">{rp.level}</div>
                                         <h4 className="font-bold text-gray-900 mb-2">{rp.title}</h4>
                                         <div className="text-xs text-gray-500">
                                             {rp.duration}

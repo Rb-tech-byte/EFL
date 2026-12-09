@@ -28,7 +28,7 @@ export default function Deadlines() {
         {
             season: 'Summer & Short Courses Intake (May / June)',
             badge: 'Accelerated / Research',
-            color: 'border-indigo-500 bg-indigo-500/10 text-indigo-400',
+            color: 'border-primary-500 bg-primary-500/10 text-indigo-400',
             deadlines: [
                 { label: 'Application Submission', date: 'March 15, 2026' },
                 { label: 'Document & Visa Submission', date: 'April 15, 2026' },
@@ -43,7 +43,7 @@ export default function Deadlines() {
             <Head title="Admission Deadlines & Intake Calendar" />
 
             <div className="bg-slate-900 text-white pt-20 pb-28 relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-indigo-900/40 via-slate-900 to-slate-950"></div>
+                <div className="absolute inset-0 bg-gradient-to-br from-[#006828]/40 via-slate-900 to-slate-950"></div>
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
                     <span className="px-4 py-1.5 rounded-full bg-amber-500/20 text-amber-300 font-black text-xs uppercase tracking-widest border border-amber-500/30 inline-block mb-4">
                         Academic Calendar
@@ -73,7 +73,7 @@ export default function Deadlines() {
                                     {intake.deadlines.map((d, dIdx) => (
                                         <div key={dIdx} className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 flex justify-between items-center gap-2">
                                             <span className="text-xs font-semibold text-slate-700">{d.label}</span>
-                                            <span className="text-xs font-black text-indigo-700 flex-shrink-0">{d.date}</span>
+                                            <span className="text-xs font-black text-primary-700 flex-shrink-0">{d.date}</span>
                                         </div>
                                     ))}
                                 </div>
@@ -82,7 +82,7 @@ export default function Deadlines() {
                             <div className="mt-8 pt-6 border-t border-slate-100">
                                 <Link
                                     href="/programs"
-                                    className="w-full block text-center py-3 bg-slate-900 hover:bg-indigo-600 text-white text-xs font-black uppercase tracking-wider rounded-xl transition-all shadow-md"
+                                    className="w-full block text-center py-3 bg-slate-900 hover:bg-primary-600 text-white text-xs font-black uppercase tracking-wider rounded-xl transition-all shadow-md"
                                 >
                                     Apply For This Intake →
                                 </Link>

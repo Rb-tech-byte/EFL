@@ -34,7 +34,7 @@ export default function Contact() {
             <Head title="Contact Us - Global Admissions & Student Support" />
 
             {/* Hero Header */}
-            <div className="bg-gradient-to-br from-[#002d7a] via-[#003da5] to-indigo-950 text-white pt-36 pb-20 relative overflow-hidden">
+            <div className="bg-gradient-to-br from-[#005020] via-[#006828] to-[#04170c] text-white pt-36 pb-20 relative overflow-hidden">
                 <div className="absolute inset-0 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px] opacity-10"></div>
                 <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
                     <span className="px-3.5 py-1 rounded-full bg-white/10 text-secondary-300 text-xs font-bold uppercase tracking-wider mb-4 inline-block">
@@ -43,7 +43,7 @@ export default function Contact() {
                     <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
                         Contact <span className="text-amber-400">Liberty Study Abroad</span>
                     </h1>
-                    <p className="text-blue-100 text-sm md:text-base max-w-xl mx-auto">
+                    <p className="text-primary-100 text-sm md:text-base max-w-xl mx-auto">
                         Have questions about admissions, partner universities, or application deadlines? Our team is here to help.
                     </p>
                 </div>
@@ -146,7 +146,7 @@ export default function Contact() {
                                             id="subject"
                                             value={data.subject}
                                             onChange={(e) => setData('subject', e.target.value)}
-                                            className="mt-1 block w-full border-slate-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-xl shadow-sm text-sm"
+                                            className="mt-1 block w-full border-slate-300 focus:border-primary-500 focus:ring-primary-500 rounded-xl shadow-sm text-sm"
                                         >
                                             <option value="General Inquiry">General Inquiry</option>
                                             <option value="University Admission">University Admission Help</option>
@@ -165,14 +165,14 @@ export default function Contact() {
                                         rows={4}
                                         value={data.message}
                                         onChange={(e) => setData('message', e.target.value)}
-                                        className="mt-1 block w-full border-slate-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-xl shadow-sm text-sm"
+                                        className="mt-1 block w-full border-slate-300 focus:border-primary-500 focus:ring-primary-500 rounded-xl shadow-sm text-sm"
                                         placeholder="How can our admissions and advisory team help you?"
                                         required
                                     />
                                     <InputError message={errors.message} className="mt-1" />
                                 </div>
 
-                                <PrimaryButton disabled={processing} className="px-8 py-3.5 bg-[#003da5] hover:bg-primary-800 rounded-xl font-bold text-xs">
+                                <PrimaryButton disabled={processing} className="px-8 py-3.5 bg-[#006828] hover:bg-primary-800 rounded-xl font-bold text-xs">
                                     {processing ? 'Sending...' : 'Send Message'}
                                 </PrimaryButton>
                             </form>

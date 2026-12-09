@@ -35,7 +35,7 @@ export default function PanelSettings({ settings }: { settings: any }) {
                                             id="admin_theme"
                                             value={data.admin_theme}
                                             onChange={(e) => setData('admin_theme', e.target.value)}
-                                            className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                                            className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-md shadow-sm"
                                         >
                                             <option value="light">Light</option>
                                             <option value="dark">Dark</option>
@@ -66,7 +66,7 @@ export default function PanelSettings({ settings }: { settings: any }) {
                                             type="checkbox"
                                             checked={data.enable_maintenance}
                                             onChange={(e) => setData('enable_maintenance', e.target.checked)}
-                                            className="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500"
+                                            className="rounded border-gray-300 text-primary-600 shadow-sm focus:ring-primary-500"
                                         />
                                         <label htmlFor="enable_maintenance" className="ml-2 text-sm text-gray-700">
                                             Enable Maintenance Mode Notice
@@ -80,7 +80,7 @@ export default function PanelSettings({ settings }: { settings: any }) {
                                             rows={3}
                                             value={data.maintenance_message}
                                             onChange={(e) => setData('maintenance_message', e.target.value)}
-                                            className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                                            className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-md shadow-sm"
                                             placeholder="We are currently performing scheduled maintenance. Please check back shortly."
                                         />
                                         <InputError message={errors.maintenance_message} className="mt-2" />

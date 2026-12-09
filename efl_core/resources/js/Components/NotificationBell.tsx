@@ -177,7 +177,7 @@ export default function NotificationBell() {
                         fetchNotifications(true);
                     }
                 }}
-                className="relative p-2.5 text-gray-500 hover:text-indigo-600 hover:bg-indigo-50/60 rounded-full transition-all duration-200 focus:outline-none"
+                className="relative p-2.5 text-gray-500 hover:text-primary-600 hover:bg-primary-50/60 rounded-full transition-all duration-200 focus:outline-none"
                 title="Notifications & Updates"
             >
                 {unreadCount > 0 && (
@@ -198,7 +198,7 @@ export default function NotificationBell() {
                 <div className="absolute right-0 mt-3 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200/90 z-50 overflow-hidden animate-fade-in">
                     
                     {/* Header */}
-                    <div className="p-4 bg-[#0b1633] text-white flex justify-between items-center">
+                    <div className="p-4 bg-[#072614] text-white flex justify-between items-center">
                         <div className="flex items-center gap-2">
                             <h4 className="font-bold text-sm">Notifications</h4>
                             {unreadCount > 0 && (
@@ -262,7 +262,7 @@ export default function NotificationBell() {
                                     </button>
 
                                     {!n.is_read && (
-                                        <span className="w-2 h-2 rounded-full bg-indigo-600 flex-shrink-0 self-center"></span>
+                                        <span className="w-2 h-2 rounded-full bg-primary-600 flex-shrink-0 self-center"></span>
                                     )}
                                 </div>
                             ))

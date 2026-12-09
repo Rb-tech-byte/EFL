@@ -97,7 +97,7 @@ export default function EventShow({ event }: { event: any }) {
                                         </h4>
                                         <div className="flex gap-2">
                                             {['Link', 'Twi', 'Fac'].map(s => (
-                                                <button key={s} className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-xs font-bold hover:border-blue-600 hover:text-blue-600 transition-all">
+                                                <button key={s} className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-xs font-bold hover:border-blue-600 hover:text-primary-600 transition-all">
                                                     {s}
                                                 </button>
                                             ))}
@@ -173,7 +173,7 @@ export default function EventShow({ event }: { event: any }) {
                             </div>
 
                             {/* Help Box */}
-                            <div className="bg-indigo-900 rounded-[2rem] p-8 text-white">
+                            <div className="bg-[#072614] rounded-[2rem] p-8 text-white">
                                 <h4 className="font-bold text-xl mb-3">Need Help?</h4>
                                 <p className="text-indigo-200 text-sm leading-relaxed mb-6">
                                     If you have trouble registering or accessing the event, contact our support team.

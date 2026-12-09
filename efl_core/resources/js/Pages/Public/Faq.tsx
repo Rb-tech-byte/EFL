@@ -69,7 +69,7 @@ export default function Faq() {
             <Head title="Help Center & FAQs" />
 
             {/* Hero */}
-            <div className="bg-gradient-to-br from-[#002d7a] via-[#003da5] to-indigo-950 text-white pt-36 pb-20 relative overflow-hidden">
+            <div className="bg-gradient-to-br from-[#005020] via-[#006828] to-[#04170c] text-white pt-36 pb-20 relative overflow-hidden">
                 <div className="absolute inset-0 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px] opacity-10"></div>
                 <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
                     <span className="px-3.5 py-1 rounded-full bg-white/10 text-secondary-300 text-xs font-bold uppercase tracking-wider mb-4 inline-block">
@@ -78,7 +78,7 @@ export default function Faq() {
                     <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
                         Frequently Asked <span className="text-amber-400">Questions</span>
                     </h1>
-                    <p className="text-blue-100 text-sm md:text-base max-w-xl mx-auto mb-8">
+                    <p className="text-primary-100 text-sm md:text-base max-w-xl mx-auto mb-8">
                         Everything you need to know about university admissions, visa processing, scholarships, and studying abroad.
                     </p>
 
@@ -109,7 +109,7 @@ export default function Faq() {
                                 key={c.id}
                                 onClick={() => setActiveCategory(c.id)}
                                 className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${activeCategory === c.id
-                                    ? 'bg-indigo-600 text-white shadow-md'
+                                    ? 'bg-primary-600 text-white shadow-md'
                                     : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
                                     }`}
                             >
@@ -123,7 +123,7 @@ export default function Faq() {
                         {filteredFaqs.length === 0 ? (
                             <div className="text-center py-16 bg-white rounded-3xl p-8 border border-slate-200">
                                 <p className="text-slate-500 text-sm">No answers matched your query. Need direct help?</p>
-                                <Link href="/appointments" className="mt-4 inline-block px-5 py-2.5 bg-indigo-600 text-white text-xs font-bold rounded-xl">
+                                <Link href="/appointments" className="mt-4 inline-block px-5 py-2.5 bg-primary-600 text-white text-xs font-bold rounded-xl">
                                     Ask an Advisor
                                 </Link>
                             </div>
@@ -141,7 +141,7 @@ export default function Faq() {
                                             className="w-full px-6 py-5 text-left flex justify-between items-center gap-4 hover:bg-slate-50/50 transition-colors"
                                         >
                                             <span className="font-bold text-slate-900 text-sm md:text-base">{faq.q}</span>
-                                            <span className={`w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center font-bold text-sm text-slate-600 transition-transform ${isOpen ? 'rotate-180 bg-indigo-50 text-indigo-600' : ''}`}>
+                                            <span className={`w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center font-bold text-sm text-slate-600 transition-transform ${isOpen ? 'rotate-180 bg-primary-50 text-primary-600' : ''}`}>
                                                 ⌄
                                             </span>
                                         </button>
@@ -157,13 +157,13 @@ export default function Faq() {
                     </div>
 
                     {/* Bottom CTA Card */}
-                    <div className="mt-16 bg-white rounded-3xl p-8 border border-indigo-100 shadow-sm text-center space-y-4">
+                    <div className="mt-16 bg-white rounded-3xl p-8 border border-primary-100 shadow-sm text-center space-y-4">
                         <h3 className="text-xl font-bold text-slate-900">Still have questions?</h3>
                         <p className="text-slate-600 text-xs max-w-md mx-auto">
                             Our team of certified education counselors is available for 1-on-1 consultations to answer your specific case.
                         </p>
                         <div className="flex justify-center gap-3 pt-2">
-                            <Link href="/appointments" className="px-6 py-3 bg-[#003da5] text-white text-xs font-bold rounded-xl shadow-md hover:bg-primary-800 transition">
+                            <Link href="/appointments" className="px-6 py-3 bg-[#006828] text-white text-xs font-bold rounded-xl shadow-md hover:bg-primary-800 transition">
                                 Book Free Consultation
                             </Link>
                             <Link href="/contact" className="px-6 py-3 bg-slate-100 text-slate-800 text-xs font-bold rounded-xl hover:bg-slate-200 transition">

@@ -6,7 +6,7 @@ const variants = {
     yellow: 'bg-yellow-50 text-yellow-700 border border-yellow-100',
     green: 'bg-green-50 text-green-700 border border-green-100',
     blue: 'bg-blue-50 text-blue-700 border border-blue-100',
-    indigo: 'bg-indigo-50 text-indigo-700 border border-indigo-100',
+    indigo: 'bg-primary-50 text-primary-700 border border-primary-100',
     purple: 'bg-purple-50 text-purple-700 border border-purple-100',
     pink: 'bg-pink-50 text-pink-700 border border-pink-100',
     orange: 'bg-orange-50 text-orange-700 border border-orange-100',

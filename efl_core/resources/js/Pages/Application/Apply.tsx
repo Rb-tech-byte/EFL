@@ -328,7 +328,7 @@ export default function Apply({ program, application, auth }: any) {
                                         <button
                                             type="button"
                                             onClick={() => setDocModal({ show: true, title: 'Passport Document', url: data.data.passport_path })}
-                                            className="px-3 py-1.5 bg-indigo-50 border border-indigo-200 text-indigo-700 font-bold text-xs rounded hover:bg-indigo-100 transition cursor-pointer"
+                                            className="px-3 py-1.5 bg-primary-50 border border-primary-200 text-primary-700 font-bold text-xs rounded hover:bg-indigo-100 transition cursor-pointer"
                                         >
                                             Preview Document
                                         </button>
@@ -344,7 +344,7 @@ export default function Apply({ program, application, auth }: any) {
                                         <button
                                             type="button"
                                             onClick={() => setDocModal({ show: true, title: 'Academic Transcripts', url: data.data.transcript_path })}
-                                            className="px-3 py-1.5 bg-indigo-50 border border-indigo-200 text-indigo-700 font-bold text-xs rounded hover:bg-indigo-100 transition cursor-pointer"
+                                            className="px-3 py-1.5 bg-primary-50 border border-primary-200 text-primary-700 font-bold text-xs rounded hover:bg-indigo-100 transition cursor-pointer"
                                         >
                                             Preview Document
                                         </button>
@@ -360,7 +360,7 @@ export default function Apply({ program, application, auth }: any) {
                                         <button
                                             type="button"
                                             onClick={() => setDocModal({ show: true, title: 'English Test Result', url: data.data.english_test_path })}
-                                            className="px-3 py-1.5 bg-indigo-50 border border-indigo-200 text-indigo-700 font-bold text-xs rounded hover:bg-indigo-100 transition cursor-pointer"
+                                            className="px-3 py-1.5 bg-primary-50 border border-primary-200 text-primary-700 font-bold text-xs rounded hover:bg-indigo-100 transition cursor-pointer"
                                         >
                                             Preview Document
                                         </button>
@@ -413,7 +413,7 @@ export default function Apply({ program, application, auth }: any) {
                                             <button
                                                 type="button"
                                                 onClick={() => setDocModal({ show: true, title: 'Passport Document', url: data.data.passport_path })}
-                                                className="px-3 py-1 bg-indigo-50 border border-indigo-200 text-indigo-700 font-bold text-xs rounded cursor-pointer"
+                                                className="px-3 py-1 bg-primary-50 border border-primary-200 text-primary-700 font-bold text-xs rounded cursor-pointer"
                                             >
                                                 Preview
                                             </button>
@@ -425,7 +425,7 @@ export default function Apply({ program, application, auth }: any) {
                                             <button
                                                 type="button"
                                                 onClick={() => setDocModal({ show: true, title: 'Academic Transcripts', url: data.data.transcript_path })}
-                                                className="px-3 py-1 bg-indigo-50 border border-indigo-200 text-indigo-700 font-bold text-xs rounded cursor-pointer"
+                                                className="px-3 py-1 bg-primary-50 border border-primary-200 text-primary-700 font-bold text-xs rounded cursor-pointer"
                                             >
                                                 Preview
                                             </button>
@@ -437,7 +437,7 @@ export default function Apply({ program, application, auth }: any) {
                                             <button
                                                 type="button"
                                                 onClick={() => setDocModal({ show: true, title: 'English Test Result', url: data.data.english_test_path })}
-                                                className="px-3 py-1 bg-indigo-50 border border-indigo-200 text-indigo-700 font-bold text-xs rounded cursor-pointer"
+                                                className="px-3 py-1 bg-primary-50 border border-primary-200 text-primary-700 font-bold text-xs rounded cursor-pointer"
                                             >
                                                 Preview
                                             </button>

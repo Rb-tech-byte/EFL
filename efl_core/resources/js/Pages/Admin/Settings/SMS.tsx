@@ -32,7 +32,7 @@ export default function SMSSettings({ settings }: { settings: any }) {
                                         id="sms_provider"
                                         value={data.sms_provider}
                                         onChange={(e) => setData('sms_provider', e.target.value)}
-                                        className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                                        className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-md shadow-sm"
                                     >
                                         <option value="twilio">Twilio</option>
                                         <option value="nexmo">Nexmo</option>

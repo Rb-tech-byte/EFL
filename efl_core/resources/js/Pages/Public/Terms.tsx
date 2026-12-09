@@ -7,7 +7,7 @@ export default function Terms() {
         <PublicLayout>
             <Head title="Terms of Service" />
 
-            <div className="bg-gradient-to-br from-[#002d7a] via-[#003da5] to-indigo-950 text-white pt-36 pb-16">
+            <div className="bg-gradient-to-br from-[#005020] via-[#006828] to-[#04170c] text-white pt-36 pb-16">
                 <div className="max-w-4xl mx-auto px-4 text-center">
                     <span className="px-3.5 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-bold uppercase tracking-wider mb-4 inline-block">
                         Platform Agreement
@@ -15,7 +15,7 @@ export default function Terms() {
                     <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
                         Terms of <span className="text-amber-400">Service</span>
                     </h1>
-                    <p className="text-blue-100 text-sm max-w-xl mx-auto">
+                    <p className="text-primary-100 text-sm max-w-xl mx-auto">
                         Please review the terms and admissions guidelines governing your use of Liberty Study Abroad services.
                     </p>
                 </div>
@@ -55,7 +55,7 @@ export default function Terms() {
 
                         <div className="pt-6 border-t border-slate-100 flex justify-between items-center text-xs text-slate-500">
                             <span>© {new Date().getFullYear()} Liberty Study Abroad.</span>
-                            <Link href="/privacy" className="text-indigo-600 font-bold hover:underline">
+                            <Link href="/privacy" className="text-primary-600 font-bold hover:underline">
                                 Privacy Policy →
                             </Link>
                         </div>

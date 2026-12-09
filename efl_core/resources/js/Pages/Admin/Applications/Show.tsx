@@ -58,7 +58,7 @@ export default function Show({ application }: any) {
                     <button
                         type="button"
                         onClick={() => setDocModal({ show: true, title, url: path })}
-                        className="no-print px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs rounded-lg border border-indigo-200 transition cursor-pointer flex items-center gap-1"
+                        className="no-print px-3 py-1.5 bg-primary-50 hover:bg-indigo-100 text-primary-700 font-bold text-xs rounded-lg border border-primary-200 transition cursor-pointer flex items-center gap-1"
                     >
                         Preview Document
                     </button>
@@ -88,7 +88,7 @@ export default function Show({ application }: any) {
             <div className="flex justify-between items-center">
                 <h2 className="font-semibold text-xl text-gray-800 leading-tight">Application Details</h2>
                 <div className="flex items-center gap-3">
-                    <Link href={route('admin.applications.edit', application.id)} className="no-print bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-indigo-700 transition">
+                    <Link href={route('admin.applications.edit', application.id)} className="no-print bg-primary-600 text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-primary-700 transition">
                         Edit / Feed Missing Details
                     </Link>
                     <button onClick={handlePrint} className="no-print bg-gray-800 text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-gray-700">
@@ -125,11 +125,11 @@ export default function Show({ application }: any) {
                 <div className="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
 
                     {/* Official Branded Print Banner (Appears on Print Output) */}
-                    <div className="print-header-banner flex justify-between items-center pb-4 mb-2 border-b-2 border-[#003da5] bg-white p-6 rounded-2xl shadow-sm">
+                    <div className="print-header-banner flex justify-between items-center pb-4 mb-2 border-b-2 border-[#006828] bg-white p-6 rounded-2xl shadow-sm">
                         <div className="flex items-center gap-4">
                             <ApplicationLogo className="w-14 h-14" />
                             <div>
-                                <h1 className="text-2xl font-black tracking-tight text-[#003da5]">LIBERTY STUDY ABROAD</h1>
+                                <h1 className="text-2xl font-black tracking-tight text-[#006828]">LIBERTY STUDY ABROAD</h1>
                                 <p className="text-xs font-bold text-red-600 uppercase tracking-widest">Official Student Application File</p>
                             </div>
                         </div>
@@ -173,8 +173,8 @@ export default function Show({ application }: any) {
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         {/* Column 1: Applicant & Program Info */}
                         <div className="md:col-span-1 space-y-6">
-                            <div className="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6 border-l-4 border-[#003da5]">
-                                <h4 className="font-bold text-sm uppercase tracking-wider text-[#003da5] border-b pb-2 mb-4">Applicant Profile</h4>
+                            <div className="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6 border-l-4 border-[#006828]">
+                                <h4 className="font-bold text-sm uppercase tracking-wider text-[#006828] border-b pb-2 mb-4">Applicant Profile</h4>
                                 <div className="space-y-2 text-sm">
                                     <p><span className="font-semibold text-gray-700">Full Name:</span> {appData.first_name || appData.last_name ? `${appData.first_name || ''} ${appData.last_name || ''}` : application.user?.name}</p>
                                     <p><span className="font-semibold text-gray-700">User Account:</span> {application.user?.name}</p>
@@ -202,15 +202,15 @@ export default function Show({ application }: any) {
 
                         {/* Column 2: Application Data & Attachments */}
                         <div className="md:col-span-2 space-y-6">
-                            <div className="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6 border-l-4 border-indigo-600">
-                                <h4 className="font-bold text-sm uppercase tracking-wider text-indigo-700 border-b pb-2 mb-4">Academic History</h4>
+                            <div className="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6 border-l-4 border-primary-600">
+                                <h4 className="font-bold text-sm uppercase tracking-wider text-primary-700 border-b pb-2 mb-4">Academic History</h4>
                                 <div className="grid grid-cols-2 gap-4 text-sm">
                                     <div><span className="font-semibold text-gray-700">Institution:</span> {appData.prev_institution || 'N/A'}</div>
                                     <div><span className="font-semibold text-gray-700">Qualification:</span> {appData.prev_qualification || 'N/A'}</div>
                                     <div><span className="font-semibold text-gray-700">Completion Year:</span> {appData.completion_year || 'N/A'}</div>
                                     <div>
                                         <span className="font-semibold text-gray-700">GPA / Grade / Marks:</span>{' '}
-                                        <span className="font-bold text-indigo-900 bg-indigo-50 px-2.5 py-0.5 rounded border border-indigo-200">
+                                        <span className="font-bold text-indigo-900 bg-primary-50 px-2.5 py-0.5 rounded border border-primary-200">
                                             {appData.gpa || 'N/A'} {appData.max_scale && appData.max_scale !== 'N/A' ? `(Scale: ${appData.max_scale})` : ''}
                                         </span>
                                     </div>
@@ -225,7 +225,7 @@ export default function Show({ application }: any) {
 
                             <div className="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
                                 <h4 className="font-bold text-sm uppercase tracking-wider text-gray-800 border-b pb-2 mb-4">Statement of Purpose</h4>
-                                <div className="p-4 bg-blue-50/40 rounded-r-xl border-l-4 border-[#003da5]">
+                                <div className="p-4 bg-blue-50/40 rounded-r-xl border-l-4 border-[#006828]">
                                     <p className="text-sm text-gray-800 whitespace-pre-wrap leading-relaxed">{appData.statement || 'No statement provided.'}</p>
                                 </div>
                             </div>

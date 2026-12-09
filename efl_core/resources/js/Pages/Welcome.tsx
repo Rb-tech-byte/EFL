@@ -100,7 +100,7 @@ export default function Welcome({ auth, universities, scholarships, hero, stats,
                                 <Link
                                     key={idx}
                                     href={link.href}
-                                    className="bg-white/95 backdrop-blur-xl p-5 md:p-8 rounded-[2rem] shadow-[0_20px_50px_rgba(6,14,36,0.08)] border border-slate-100 hover:border-primary-200 hover:scale-[1.02] transition-all group flex flex-col items-center text-center md:items-start md:text-left"
+                                    className="bg-white/95 backdrop-blur-xl p-5 md:p-8 rounded-[2rem] shadow-[0_20px_50px_rgba(4,23,12,0.08)] border border-slate-100 hover:border-primary-200 hover:scale-[1.02] transition-all group flex flex-col items-center text-center md:items-start md:text-left"
                                 >
                                     <div className="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-primary-50 border border-primary-100 text-primary-700 flex items-center justify-center mb-4 md:mb-6 group-hover:bg-primary-600 group-hover:text-white transition-colors">
                                         <IconComponent className="w-6 h-6 md:w-7 md:h-7" />
@@ -174,7 +174,7 @@ export default function Welcome({ auth, universities, scholarships, hero, stats,
                 {/* Modern Mesh Background */}
                 <div className="absolute inset-0">
                     <div className="absolute top-0 left-1/4 w-[300px] md:w-[600px] h-[300px] md:h-[600px] bg-primary-600/20 blur-[100px] md:blur-[150px] rounded-full animate-pulse"></div>
-                    <div className="absolute bottom-0 right-1/4 w-[300px] md:w-[600px] h-[300px] md:h-[600px] bg-indigo-600/10 blur-[100px] md:blur-[150px] rounded-full"></div>
+                    <div className="absolute bottom-0 right-1/4 w-[300px] md:w-[600px] h-[300px] md:h-[600px] bg-primary-600/10 blur-[100px] md:blur-[150px] rounded-full"></div>
                 </div>
 
                 <div className="max-w-7xl mx-auto px-6 relative z-10">

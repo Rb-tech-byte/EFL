@@ -7,7 +7,7 @@ export default function Privacy() {
         <PublicLayout>
             <Head title="Privacy Policy" />
 
-            <div className="bg-gradient-to-br from-[#002d7a] via-[#003da5] to-indigo-950 text-white pt-36 pb-16">
+            <div className="bg-gradient-to-br from-[#005020] via-[#006828] to-[#04170c] text-white pt-36 pb-16">
                 <div className="max-w-4xl mx-auto px-4 text-center">
                     <span className="px-3.5 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-bold uppercase tracking-wider mb-4 inline-block">
                         Legal & Data Protection
@@ -15,7 +15,7 @@ export default function Privacy() {
                     <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
                         Privacy <span className="text-amber-400">Policy</span>
                     </h1>
-                    <p className="text-blue-100 text-sm max-w-xl mx-auto">
+                    <p className="text-primary-100 text-sm max-w-xl mx-auto">
                         Last Updated: January 2026 • We value your trust and are committed to protecting your personal information and student data.
                     </p>
                 </div>
@@ -59,13 +59,13 @@ export default function Privacy() {
                         <section className="space-y-3">
                             <h2 className="text-xl font-bold text-slate-900">4. Your Rights</h2>
                             <p>
-                                You have the right to access, update, or request the deletion of your personal account data at any time through your Student Profile settings or by contacting our Data Protection Officer at <a href="mailto:privacy@libertystudyabroad.com" className="text-indigo-600 font-bold hover:underline">privacy@libertystudyabroad.com</a>.
+                                You have the right to access, update, or request the deletion of your personal account data at any time through your Student Profile settings or by contacting our Data Protection Officer at <a href="mailto:privacy@libertystudyabroad.com" className="text-primary-600 font-bold hover:underline">privacy@libertystudyabroad.com</a>.
                             </p>
                         </section>
 
                         <div className="pt-6 border-t border-slate-100 flex justify-between items-center text-xs text-slate-500">
                             <span>Liberty Study Abroad</span>
-                            <Link href="/terms" className="text-indigo-600 font-bold hover:underline">
+                            <Link href="/terms" className="text-primary-600 font-bold hover:underline">
                                 Terms of Service →
                             </Link>
                         </div>

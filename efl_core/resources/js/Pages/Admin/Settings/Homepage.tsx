@@ -120,7 +120,7 @@ export default function HomepageSettings({ settings }: { settings: any }) {
                                                         type="file"
                                                         id="hero_background_file"
                                                         onChange={(e) => setData('hero_background_file', e.target.files ? e.target.files[0] : null)}
-                                                        className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100"
+                                                        className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary-50 file:text-primary-700 hover:file:bg-indigo-100"
                                                         accept="image/*"
                                                     />
                                                     <p className="text-xs text-gray-500 mt-2">Uploading will override URL</p>
@@ -162,7 +162,7 @@ export default function HomepageSettings({ settings }: { settings: any }) {
                                                 id="cta_subtitle"
                                                 value={data.cta_subtitle}
                                                 onChange={(e) => setData('cta_subtitle', e.target.value)}
-                                                className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                                                className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-md shadow-sm"
                                                 rows={3}
                                             />
                                             <InputError message={errors.cta_subtitle} className="mt-2" />
@@ -189,7 +189,7 @@ export default function HomepageSettings({ settings }: { settings: any }) {
                                                 id="features_subtitle"
                                                 value={data.features_subtitle}
                                                 onChange={(e) => setData('features_subtitle', e.target.value)}
-                                                className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                                                className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-md shadow-sm"
                                                 rows={3}
                                             />
                                             <InputError message={errors.features_subtitle} className="mt-2" />
@@ -200,7 +200,7 @@ export default function HomepageSettings({ settings }: { settings: any }) {
                                                 id="features_images"
                                                 value={data.features_images}
                                                 onChange={(e) => setData('features_images', e.target.value)}
-                                                className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                                                className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-md shadow-sm"
                                                 rows={3}
                                                 placeholder="https://image1.jpg, https://image2.jpg"
                                             />
@@ -217,7 +217,7 @@ export default function HomepageSettings({ settings }: { settings: any }) {
                                             type="checkbox"
                                             checked={data.featured_section_enabled}
                                             onChange={(e) => setData('featured_section_enabled', e.target.checked)}
-                                            className="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500"
+                                            className="rounded border-gray-300 text-primary-600 shadow-sm focus:ring-primary-500"
                                         />
                                         <label htmlFor="featured_section_enabled" className="ml-2 text-sm text-gray-700">
                                             Enable Featured Items Section
@@ -230,7 +230,7 @@ export default function HomepageSettings({ settings }: { settings: any }) {
                                             type="checkbox"
                                             checked={data.testimonials_enabled}
                                             onChange={(e) => setData('testimonials_enabled', e.target.checked)}
-                                            className="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500"
+                                            className="rounded border-gray-300 text-primary-600 shadow-sm focus:ring-primary-500"
                                         />
                                         <label htmlFor="testimonials_enabled" className="ml-2 text-sm text-gray-700">
                                             Enable Testimonials Section

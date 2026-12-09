@@ -144,14 +144,14 @@ export default function AdminBooksIndex({ books, authors, categories }: any) {
                                             <div className="flex items-center justify-end gap-3">
                                                 <button
                                                     onClick={() => togglePublish(book.id, book.status)}
-                                                    className={`px-3 py-1 rounded-lg text-xs font-bold transition-colors ${book.status === 'published' ? 'bg-amber-100 text-amber-700 hover:bg-amber-200' : 'bg-indigo-100 text-indigo-700 hover:bg-indigo-200'
+                                                    className={`px-3 py-1 rounded-lg text-xs font-bold transition-colors ${book.status === 'published' ? 'bg-amber-100 text-amber-700 hover:bg-amber-200' : 'bg-indigo-100 text-primary-700 hover:bg-indigo-200'
                                                         }`}
                                                 >
                                                     {book.status === 'published' ? 'Unpublish' : 'Publish'}
                                                 </button>
                                                 <button
                                                     onClick={() => openEditModal(book)}
-                                                    className="text-indigo-600 hover:text-indigo-900 text-sm font-bold"
+                                                    className="text-primary-600 hover:text-primary-900 text-sm font-bold"
                                                 >
                                                     Edit
                                                 </button>
@@ -199,7 +199,7 @@ export default function AdminBooksIndex({ books, authors, categories }: any) {
                                 <InputLabel htmlFor="author_id" value="Author" />
                                 <select
                                     id="author_id"
-                                    className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-xl shadow-sm h-12"
+                                    className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-xl shadow-sm h-12"
                                     value={data.author_id}
                                     onChange={(e) => setData('author_id', e.target.value)}
                                     required
@@ -215,7 +215,7 @@ export default function AdminBooksIndex({ books, authors, categories }: any) {
                                 <InputLabel htmlFor="category_id" value="Category" />
                                 <select
                                     id="category_id"
-                                    className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-xl shadow-sm h-12"
+                                    className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-xl shadow-sm h-12"
                                     value={data.category_id}
                                     onChange={(e) => setData('category_id', e.target.value)}
                                     required
@@ -245,7 +245,7 @@ export default function AdminBooksIndex({ books, authors, categories }: any) {
                                 <InputLabel htmlFor="type" value="Content Type" />
                                 <select
                                     id="type"
-                                    className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-xl shadow-sm h-12"
+                                    className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-xl shadow-sm h-12"
                                     value={data.type}
                                     onChange={(e) => setData('type', e.target.value)}
                                     required
@@ -279,7 +279,7 @@ export default function AdminBooksIndex({ books, authors, categories }: any) {
                                             checked={data.is_free}
                                             onChange={(e) => setData('is_free', e.target.checked)}
                                         />
-                                        <div className={`w-10 h-6 rounded-full transition-colors ${data.is_free ? 'bg-indigo-600' : 'bg-gray-200'}`}></div>
+                                        <div className={`w-10 h-6 rounded-full transition-colors ${data.is_free ? 'bg-primary-600' : 'bg-gray-200'}`}></div>
                                         <div className={`absolute top-1 left-1 bg-white w-4 h-4 rounded-full transition-transform ${data.is_free ? 'translate-x-4' : ''}`}></div>
                                     </div>
                                     <span className="text-sm font-bold text-gray-700 group-hover:text-gray-900 transition-colors">Mark as Free</span>
@@ -292,7 +292,7 @@ export default function AdminBooksIndex({ books, authors, categories }: any) {
                                 <InputLabel htmlFor="status" value="Publishing Status" />
                                 <select
                                     id="status"
-                                    className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-xl shadow-sm h-12"
+                                    className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-xl shadow-sm h-12"
                                     value={data.status}
                                     onChange={(e) => setData('status', e.target.value)}
                                     required
@@ -331,7 +331,7 @@ export default function AdminBooksIndex({ books, authors, categories }: any) {
 
                     <div className="mt-10 flex justify-end gap-3 border-t pt-6">
                         <SecondaryButton onClick={() => setShowModal(false)} className="px-6">Cancel</SecondaryButton>
-                        <PrimaryButton disabled={processing} className="px-8 bg-indigo-600 hover:bg-indigo-700">
+                        <PrimaryButton disabled={processing} className="px-8 bg-primary-600 hover:bg-primary-700">
                             {editingBook ? 'Update Details' : 'Save Book'}
                         </PrimaryButton>
                     </div>

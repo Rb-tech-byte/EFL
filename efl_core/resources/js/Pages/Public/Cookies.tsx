@@ -19,7 +19,7 @@ export default function Cookies() {
         <PublicLayout>
             <Head title="Cookie Settings & Policy" />
 
-            <div className="bg-gradient-to-br from-[#002d7a] via-[#003da5] to-indigo-950 text-white pt-36 pb-16">
+            <div className="bg-gradient-to-br from-[#005020] via-[#006828] to-[#04170c] text-white pt-36 pb-16">
                 <div className="max-w-4xl mx-auto px-4 text-center">
                     <span className="px-3.5 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-bold uppercase tracking-wider mb-4 inline-block">
                         Preference Center
@@ -27,7 +27,7 @@ export default function Cookies() {
                     <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
                         Cookie <span className="text-amber-400">Settings & Policy</span>
                     </h1>
-                    <p className="text-blue-100 text-sm max-w-xl mx-auto">
+                    <p className="text-primary-100 text-sm max-w-xl mx-auto">
                         Manage your cookie preferences and learn how we use cookies to provide a seamless admission and learning experience.
                     </p>
                 </div>
@@ -69,7 +69,7 @@ export default function Cookies() {
                                     type="checkbox"
                                     checked={preferences.analytics}
                                     onChange={(e) => setPreferences({ ...preferences, analytics: e.target.checked })}
-                                    className="w-5 h-5 text-indigo-600 rounded focus:ring-indigo-500 mt-1 cursor-pointer"
+                                    className="w-5 h-5 text-primary-600 rounded focus:ring-primary-500 mt-1 cursor-pointer"
                                 />
                             </div>
 
@@ -85,7 +85,7 @@ export default function Cookies() {
                                     type="checkbox"
                                     checked={preferences.marketing}
                                     onChange={(e) => setPreferences({ ...preferences, marketing: e.target.checked })}
-                                    className="w-5 h-5 text-indigo-600 rounded focus:ring-indigo-500 mt-1 cursor-pointer"
+                                    className="w-5 h-5 text-primary-600 rounded focus:ring-primary-500 mt-1 cursor-pointer"
                                 />
                             </div>
                         </div>
@@ -93,7 +93,7 @@ export default function Cookies() {
                         <div className="flex justify-end pt-4 border-t border-slate-100">
                             <button
                                 onClick={handleSave}
-                                className="px-8 py-3 bg-[#003da5] hover:bg-indigo-900 text-white font-bold text-xs rounded-xl shadow-md transition"
+                                className="px-8 py-3 bg-[#006828] hover:bg-[#072614] text-white font-bold text-xs rounded-xl shadow-md transition"
                             >
                                 Save Cookie Preferences
                             </button>

@@ -30,9 +30,9 @@ export default function Visa() {
             <Head title="Visa & Immigration - Student Visa Guidance" />
 
             <div className="bg-slate-900 text-white pt-20 pb-28 relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-indigo-900/40 via-slate-900 to-slate-950"></div>
+                <div className="absolute inset-0 bg-gradient-to-br from-[#006828]/40 via-slate-900 to-slate-950"></div>
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-                    <span className="px-4 py-1.5 rounded-full bg-indigo-500/20 text-indigo-300 font-black text-xs uppercase tracking-widest border border-indigo-500/30 inline-block mb-4">
+                    <span className="px-4 py-1.5 rounded-full bg-primary-500/20 text-indigo-300 font-black text-xs uppercase tracking-widest border border-primary-500/30 inline-block mb-4">
                         Immigration & Travel Assistance
                     </span>
                     <h1 className="text-4xl md:text-6xl font-black tracking-tight mb-6">
@@ -63,7 +63,7 @@ export default function Visa() {
                     ))}
                 </div>
 
-                <div className="bg-gradient-to-r from-slate-900 to-indigo-950 rounded-3xl p-10 text-white flex flex-col md:flex-row justify-between items-center gap-8 shadow-2xl border border-white/10">
+                <div className="bg-gradient-to-r from-slate-900 to-[#04170c] rounded-3xl p-10 text-white flex flex-col md:flex-row justify-between items-center gap-8 shadow-2xl border border-white/10">
                     <div>
                         <h3 className="text-2xl md:text-3xl font-black mb-2">Book 1-on-1 Visa Coaching</h3>
                         <p className="text-slate-300 text-sm">Have our certified immigration advisors review your financial sponsor documents before submission.</p>

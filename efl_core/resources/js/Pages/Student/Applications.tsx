@@ -85,7 +85,7 @@ export default function Applications({ applications }: any) {
                                                 <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-2">
                                                     <Link
                                                         href={app.program_id ? route('application.create', { program_id: app.program_id }) : route('application.edit', app.id)}
-                                                        className="inline-flex items-center px-3 py-1.5 bg-indigo-50 border border-indigo-200 text-indigo-700 hover:bg-indigo-100 rounded-md text-xs font-bold transition shadow-sm"
+                                                        className="inline-flex items-center px-3 py-1.5 bg-primary-50 border border-primary-200 text-primary-700 hover:bg-indigo-100 rounded-md text-xs font-bold transition shadow-sm"
                                                     >
                                                         Edit / Continue
                                                     </Link>
@@ -141,7 +141,7 @@ export default function Applications({ applications }: any) {
                                                         <button
                                                             type="button"
                                                             onClick={() => setDocModal({ show: true, title: 'Passport Document', url: previewApp.data.passport_path || previewApp.data.passport_file_path })}
-                                                            className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs rounded-md border border-indigo-200 transition cursor-pointer flex items-center gap-1"
+                                                            className="px-3 py-1.5 bg-primary-50 hover:bg-indigo-100 text-primary-700 font-bold text-xs rounded-md border border-primary-200 transition cursor-pointer flex items-center gap-1"
                                                         >
                                                             Preview Document
                                                         </button>
@@ -154,7 +154,7 @@ export default function Applications({ applications }: any) {
                                                         <button
                                                             type="button"
                                                             onClick={() => setDocModal({ show: true, title: 'Academic Transcripts', url: previewApp.data.transcript_path || previewApp.data.transcript_file_path })}
-                                                            className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs rounded-md border border-indigo-200 transition cursor-pointer flex items-center gap-1"
+                                                            className="px-3 py-1.5 bg-primary-50 hover:bg-indigo-100 text-primary-700 font-bold text-xs rounded-md border border-primary-200 transition cursor-pointer flex items-center gap-1"
                                                         >
                                                             Preview Document
                                                         </button>
@@ -167,7 +167,7 @@ export default function Applications({ applications }: any) {
                                                         <button
                                                             type="button"
                                                             onClick={() => setDocModal({ show: true, title: 'English Test Result', url: previewApp.data.english_test_path || previewApp.data.english_test_file_path })}
-                                                            className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs rounded-md border border-indigo-200 transition cursor-pointer flex items-center gap-1"
+                                                            className="px-3 py-1.5 bg-primary-50 hover:bg-indigo-100 text-primary-700 font-bold text-xs rounded-md border border-primary-200 transition cursor-pointer flex items-center gap-1"
                                                         >
                                                             Preview Document
                                                         </button>

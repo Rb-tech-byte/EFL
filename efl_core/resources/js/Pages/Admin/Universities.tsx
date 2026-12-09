@@ -255,7 +255,7 @@ export default function Universities({ universities }: { universities: Universit
                                                         {uni.logo ? (
                                                             <img src={uni.logo} alt={uni.name} className="h-10 w-10 rounded-full mr-3 object-cover" />
                                                         ) : (
-                                                            <div className="h-10 w-10 rounded-full mr-3 bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold">
+                                                            <div className="h-10 w-10 rounded-full mr-3 bg-indigo-100 flex items-center justify-center text-primary-600 font-bold">
                                                                 {uni.name.charAt(0)}
                                                             </div>
                                                         )}
@@ -293,7 +293,7 @@ export default function Universities({ universities }: { universities: Universit
                         <div className="relative w-full max-w-6xl bg-white rounded-lg shadow-2xl">
                             <form onSubmit={submit} className="flex flex-col max-h-[90vh]">
                                 {/* Header */}
-                                <div className="bg-indigo-600 px-6 py-6">
+                                <div className="bg-primary-600 px-6 py-6">
                                     <div className="flex items-center justify-between">
                                         <h2 className="text-2xl font-bold text-white">
                                             {editingUni ?'Edit University' :'Add New University'}
@@ -325,13 +325,13 @@ export default function Universities({ universities }: { universities: Universit
                                                 type="button"
                                                 onClick={() => setActiveTab(tab.id)}
                                                 className={`group relative min-w-0 flex-1 overflow-hidden py-4 px-4 text-center text-sm font-medium hover:bg-gray-100 focus:z-10 transition-colors ${activeTab === tab.id
-                                                    ? 'text-indigo-600'
+                                                    ? 'text-primary-600'
                                                     : 'text-gray-500 hover:text-gray-700'
                                                     }`}
                                             >
                                                 <span className="whitespace-nowrap">{tab.label}</span>
                                                 {activeTab === tab.id && (
-                                                    <span className="absolute inset-x-0 bottom-0 h-0.5 bg-indigo-600" />
+                                                    <span className="absolute inset-x-0 bottom-0 h-0.5 bg-primary-600" />
                                                 )}
                                             </button>
                                         ))}
@@ -387,7 +387,7 @@ export default function Universities({ universities }: { universities: Universit
                                                             id="university_type"
                                                             value={data.university_type}
                                                             onChange={(e) => setData('university_type', e.target.value)}
-                                                            className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                                                            className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-md shadow-sm"
                                                         >
                                                             <option value="Public">Public</option>
                                                             <option value="Private">Private</option>
@@ -439,7 +439,7 @@ export default function Universities({ universities }: { universities: Universit
                                                         id="description"
                                                         value={data.description}
                                                         onChange={(e) => setData('description', e.target.value)}
-                                                        className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                                                        className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-md shadow-sm"
                                                         rows={4}
                                                         placeholder="Brief overview of the university (2-3 sentences)"
                                                     />
@@ -553,7 +553,7 @@ export default function Universities({ universities }: { universities: Universit
                                                                     file:mr-4 file:py-2 file:px-4
                                                                     file:rounded-full file:border-0
                                                                     file:text-sm file:font-semibold
-                                                                    file:bg-indigo-50 file:text-indigo-700
+                                                                    file:bg-primary-50 file:text-primary-700
                                                                     hover:file:bg-indigo-100"
                                                                     accept="image/*"
                                                                 />
@@ -595,7 +595,7 @@ export default function Universities({ universities }: { universities: Universit
                                                                     file:mr-4 file:py-2 file:px-4
                                                                     file:rounded-full file:border-0
                                                                     file:text-sm file:font-semibold
-                                                                    file:bg-indigo-50 file:text-indigo-700
+                                                                    file:bg-primary-50 file:text-primary-700
                                                                     hover:file:bg-indigo-100"
                                                                     accept="image/*"
                                                                 />
@@ -673,7 +673,7 @@ export default function Universities({ universities }: { universities: Universit
                                                             setActiveTab(tabs[currentIndex - 1].id);
                                                         }
                                                     }}
-                                                    className="text-indigo-600 hover:text-indigo-700 font-medium"
+                                                    className="text-primary-600 hover:text-primary-700 font-medium"
                                                 >
                                                     ← Previous
                                                 </button>

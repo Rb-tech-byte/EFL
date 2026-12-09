@@ -118,7 +118,7 @@ export default function Users({ users }: { users: any[] }) {
                                                     </span>
                                                 </td>
                                                 <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                                                    <button onClick={() => openEditModal(user)} className="text-indigo-600 hover:text-indigo-900 mr-4">Edit</button>
+                                                    <button onClick={() => openEditModal(user)} className="text-primary-600 hover:text-primary-900 mr-4">Edit</button>
                                                     <button onClick={() => openDeleteModal(user)} className="text-red-600 hover:text-red-900">Delete</button>
                                                 </td>
                                             </tr>
@@ -169,7 +169,7 @@ export default function Users({ users }: { users: any[] }) {
                             id="role"
                             value={data.role}
                             onChange={(e) => setData('role', e.target.value)}
-                            className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                            className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-md shadow-sm"
                         >
                             <option value="student">Student</option>
                             <option value="staff">Staff</option>

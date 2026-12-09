@@ -181,7 +181,7 @@ export default function MenuIndex({ menuItems }: { menuItems: MenuItem[] }) {
                                                 type="checkbox"
                                                 checked={menuItemForm.data.is_active}
                                                 onChange={(e) => menuItemForm.setData('is_active', e.target.checked)}
-                                                className="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500"
+                                                className="rounded border-gray-300 text-primary-600 shadow-sm focus:ring-primary-500"
                                             />
                                             <span className="ml-2 text-sm text-gray-600">Active</span>
                                         </label>
@@ -273,7 +273,7 @@ export default function MenuIndex({ menuItems }: { menuItems: MenuItem[] }) {
                                                                     setSelectedColumn(column.id);
                                                                     linkForm.setData('menu_column_id', column.id);
                                                                 }}
-                                                                className="text-xs text-blue-600 hover:text-blue-800"
+                                                                className="text-xs text-primary-600 hover:text-blue-800"
                                                             >
                                                                 + Link
                                                             </button>

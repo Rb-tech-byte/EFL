@@ -130,7 +130,7 @@ export default function Programs({ programs, universities }: { programs: any[], 
                                                     </span>
                                                 </td>
                                                 <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                                                    <button onClick={() => openEditModal(prog)} className="text-indigo-600 hover:text-indigo-900 mr-4">Edit</button>
+                                                    <button onClick={() => openEditModal(prog)} className="text-primary-600 hover:text-primary-900 mr-4">Edit</button>
                                                     <button onClick={() => openDeleteModal(prog)} className="text-red-600 hover:text-red-900">Delete</button>
                                                 </td>
                                             </tr>
@@ -157,7 +157,7 @@ export default function Programs({ programs, universities }: { programs: any[], 
                                 id="university_id"
                                 value={data.university_id}
                                 onChange={(e) => setData('university_id', e.target.value)}
-                                className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                                className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-md shadow-sm"
                             >
                                 <option value="">Select University</option>
                                 {universities.map(u => (
@@ -185,7 +185,7 @@ export default function Programs({ programs, universities }: { programs: any[], 
                                 id="level"
                                 value={data.level}
                                 onChange={(e) => setData('level', e.target.value)}
-                                className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                                className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-md shadow-sm"
                             >
                                 <option value="Undergraduate">Undergraduate</option>
                                 <option value="Graduate">Graduate</option>
@@ -237,7 +237,7 @@ export default function Programs({ programs, universities }: { programs: any[], 
                                 id="requirements"
                                 value={data.requirements}
                                 onChange={(e) => setData('requirements', e.target.value)}
-                                className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm h-32"
+                                className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-md shadow-sm h-32"
                                 placeholder="High School Diploma&#10;IELTS 6.5&#10;Math Level 2"
                             ></textarea>
                             <InputError message={errors.requirements} className="mt-2" />
@@ -249,7 +249,7 @@ export default function Programs({ programs, universities }: { programs: any[], 
                                 type="checkbox"
                                 checked={data.is_active}
                                 onChange={(e) => setData('is_active', e.target.checked)}
-                                className="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500"
+                                className="rounded border-gray-300 text-primary-600 shadow-sm focus:ring-primary-500"
                             />
                             <label htmlFor="is_active" className="ml-2 block text-sm text-gray-900">
                                 Active Program

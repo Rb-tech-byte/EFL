@@ -116,7 +116,7 @@ export default function Applications({ applications }: { applications: any[] }) 
                                                 <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                                                     <Link href={route('admin.applications.show', app.id)} className="text-primary-600 hover:text-primary-900 mr-4">View</Link>
                                                     <Link href={route('admin.applications.edit', app.id)} className="text-green-600 hover:text-green-900 mr-4">Edit</Link>
-                                                    <button onClick={() => openEditModal(app)} className="text-indigo-600 hover:text-indigo-900 mr-4">Quick Status</button>
+                                                    <button onClick={() => openEditModal(app)} className="text-primary-600 hover:text-primary-900 mr-4">Quick Status</button>
                                                     <button onClick={() => openDeleteModal(app)} className="text-red-600 hover:text-red-900">Delete</button>
                                                 </td>
                                             </tr>

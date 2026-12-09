@@ -82,7 +82,7 @@ export default function AppointmentIndex({ appointments, students, consultants }
                 <div>
                     <div className="font-bold text-gray-900">{row.user?.name || 'Guest Student'}</div>
                     <div className="text-xs text-gray-500">{row.user?.email}</div>
-                    {row.phone && <div className="text-[11px] text-indigo-600 font-semibold">{row.phone}</div>}
+                    {row.phone && <div className="text-[11px] text-primary-600 font-semibold">{row.phone}</div>}
                 </div>
             )
         },
@@ -102,7 +102,7 @@ export default function AppointmentIndex({ appointments, students, consultants }
             render: (row: any) => (
                 <div>
                     <div className="font-medium text-xs text-gray-900">{row.date}</div>
-                    <div className="text-xs text-indigo-600 font-bold">{row.time}</div>
+                    <div className="text-xs text-primary-600 font-bold">{row.time}</div>
                     <span className="text-[10px] uppercase font-bold text-gray-400">{row.communication_channel || row.type}</span>
                 </div>
             )
@@ -134,7 +134,7 @@ export default function AppointmentIndex({ appointments, students, consultants }
                     href={row.meeting_link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-bold text-indigo-600 hover:underline"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-primary-600 hover:underline"
                 >
                     Join ↗
                 </a>
@@ -169,7 +169,7 @@ export default function AppointmentIndex({ appointments, students, consultants }
                                 <div className="flex gap-3 justify-end text-sm">
                                     <button
                                         onClick={() => openEditModal(row)}
-                                        className="text-indigo-600 hover:text-indigo-900 font-semibold cursor-pointer"
+                                        className="text-primary-600 hover:text-primary-900 font-semibold cursor-pointer"
                                     >
                                         Edit / Assign
                                     </button>
@@ -203,7 +203,7 @@ export default function AppointmentIndex({ appointments, students, consultants }
                             <InputLabel htmlFor="user_id" value="Student / User" />
                             <select
                                 id="user_id"
-                                className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-lg shadow-sm text-sm"
+                                className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-lg shadow-sm text-sm"
                                 value={data.user_id}
                                 onChange={(e) => setData('user_id', e.target.value)}
                                 required
@@ -220,7 +220,7 @@ export default function AppointmentIndex({ appointments, students, consultants }
                             <InputLabel htmlFor="consultant_id" value="Assigned Advisor / Counselor" />
                             <select
                                 id="consultant_id"
-                                className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-lg shadow-sm text-sm font-semibold"
+                                className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-lg shadow-sm text-sm font-semibold"
                                 value={data.consultant_id}
                                 onChange={(e) => setData('consultant_id', e.target.value)}
                             >
@@ -236,7 +236,7 @@ export default function AppointmentIndex({ appointments, students, consultants }
                             <InputLabel htmlFor="topic" value="Consultation Topic" />
                             <select
                                 id="topic"
-                                className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-lg shadow-sm text-sm"
+                                className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-lg shadow-sm text-sm"
                                 value={data.topic}
                                 onChange={(e) => setData('topic', e.target.value)}
                             >
@@ -291,7 +291,7 @@ export default function AppointmentIndex({ appointments, students, consultants }
                             <InputLabel htmlFor="communication_channel" value="Mode / Channel" />
                             <select
                                 id="communication_channel"
-                                className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-lg shadow-sm text-sm"
+                                className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-lg shadow-sm text-sm"
                                 value={data.communication_channel}
                                 onChange={(e) => setData('communication_channel', e.target.value)}
                             >
@@ -307,7 +307,7 @@ export default function AppointmentIndex({ appointments, students, consultants }
                             <InputLabel htmlFor="status" value="Appointment Status" />
                             <select
                                 id="status"
-                                className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-lg shadow-sm text-sm font-semibold"
+                                className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-lg shadow-sm text-sm font-semibold"
                                 value={data.status}
                                 onChange={(e) => setData('status', e.target.value)}
                                 required
@@ -339,7 +339,7 @@ export default function AppointmentIndex({ appointments, students, consultants }
                         <textarea
                             id="notes"
                             rows={3}
-                            className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-lg shadow-sm text-sm"
+                            className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-lg shadow-sm text-sm"
                             value={data.notes}
                             onChange={(e) => setData('notes', e.target.value)}
                             placeholder="Internal guidance notes or applicant questions..."

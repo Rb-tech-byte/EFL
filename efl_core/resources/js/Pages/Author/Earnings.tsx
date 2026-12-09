@@ -45,7 +45,7 @@ export default function AuthorEarnings({ stats, transactions, monthlyData }: any
                                 <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Available to Withdraw</p>
                                 <h4 className="text-2xl font-black text-gray-900">${(stats.total_earnings - stats.pending_earnings).toFixed(2)}</h4>
                             </div>
-                            <button className="mt-4 text-[10px] font-black text-white bg-indigo-600 py-2 rounded-xl uppercase tracking-widest hover:bg-indigo-700 transition-colors">Withdraw</button>
+                            <button className="mt-4 text-[10px] font-black text-white bg-primary-600 py-2 rounded-xl uppercase tracking-widest hover:bg-primary-700 transition-colors">Withdraw</button>
                         </div>
                     </div>
                 </div>
@@ -57,7 +57,7 @@ export default function AuthorEarnings({ stats, transactions, monthlyData }: any
                             <h2 className="text-xl font-black text-gray-900">Revenue Performance</h2>
                             <div className="flex gap-2">
                                 <span className="flex items-center gap-2 text-[10px] font-bold text-gray-400 uppercase">
-                                    <span className="w-2 h-2 bg-indigo-600 rounded-full"></span> This Period
+                                    <span className="w-2 h-2 bg-primary-600 rounded-full"></span> This Period
                                 </span>
                             </div>
                         </div>
@@ -66,7 +66,7 @@ export default function AuthorEarnings({ stats, transactions, monthlyData }: any
                                 <div key={d.month} className="flex-1 flex flex-col items-center gap-4 group h-full justify-end">
                                     <div className="w-full relative flex items-end justify-center h-full">
                                         <div
-                                            className="w-full max-w-[40px] bg-indigo-50 group-hover:bg-indigo-100 rounded-2xl transition-all duration-500 absolute bottom-0"
+                                            className="w-full max-w-[40px] bg-primary-50 group-hover:bg-indigo-100 rounded-2xl transition-all duration-500 absolute bottom-0"
                                             style={{ height: '100%' }}
                                         ></div>
                                         <div
@@ -138,7 +138,7 @@ export default function AuthorEarnings({ stats, transactions, monthlyData }: any
                             </thead>
                             <tbody className="divide-y divide-gray-50">
                                 {transactions.data.length > 0 ? transactions.data.map((tx: any) => (
-                                    <tr key={tx.id} className="hover:bg-indigo-50/10 transition-colors">
+                                    <tr key={tx.id} className="hover:bg-primary-50/10 transition-colors">
                                         <td className="px-8 py-6">
                                             <div className="flex items-center gap-3">
                                                 <div className={`w-2 h-2 rounded-full ${tx.status === 'completed' ? 'bg-green-500' : 'bg-amber-500'}`}></div>
@@ -176,7 +176,7 @@ export default function AuthorEarnings({ stats, transactions, monthlyData }: any
                                     key={index}
                                     href={link.url || '#'}
                                     preserveState
-                                    className={`px-4 py-2 text-[10px] font-black rounded-xl transition-all ${link.active ? 'bg-gray-900 text-white shadow-lg' : 'bg-white text-gray-600 border border-gray-100 hover:border-indigo-200'
+                                    className={`px-4 py-2 text-[10px] font-black rounded-xl transition-all ${link.active ? 'bg-gray-900 text-white shadow-lg' : 'bg-white text-gray-600 border border-gray-100 hover:border-primary-200'
                                         }`}
                                     dangerouslySetInnerHTML={{ __html: link.label }}
                                 />

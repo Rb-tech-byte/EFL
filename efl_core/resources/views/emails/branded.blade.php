@@ -26,16 +26,16 @@
                 <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;width:100%;background-color:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e2e8f0;">
                     <!-- Top Brand Gold Accent -->
                     <tr>
-                        <td style="height:4px;background-color:#f59e0b;font-size:0;line-height:0;">&nbsp;</td>
+                        <td style="height:4px;background-color:#e09800;font-size:0;line-height:0;">&nbsp;</td>
                     </tr>
                     <!-- Header -->
                     <tr>
-                        <td style="background-color:#0b1633;padding:28px 36px;text-align:left;">
+                        <td style="background-color:#072614;padding:28px 36px;text-align:left;">
                             <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
                                 <tr>
                                     <td style="vertical-align:middle;">
-                                        <span style="display:inline-block;padding:6px 12px;background-color:#003da5;border-radius:8px;color:#ffffff;font-weight:800;font-size:14px;letter-spacing:2px;">LSA</span>
-                                        <span style="margin-left:10px;color:#ffffff;font-size:18px;font-weight:700;letter-spacing:0.3px;">Liberty Study Abroad</span>
+                                        <span style="display:inline-block;padding:6px 12px;background-color:#006828;border-radius:8px;color:#ffffff;font-weight:800;font-size:14px;letter-spacing:2px;">LIBERTY</span>
+                                        <span style="margin-left:10px;color:#ffffff;font-size:17px;font-weight:700;letter-spacing:0.3px;">Study Abroad Consultancy</span>
                                     </td>
                                 </tr>
                             </table>
@@ -46,12 +46,12 @@
                     <tr>
                         <td style="padding:36px 36px 28px 36px;">
                             @if(!empty($eyebrow))
-                            <p style="margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#003da5;">
+                            <p style="margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#006828;">
                                 {{ $eyebrow }}
                             </p>
                             @endif
 
-                            <h1 style="margin:0 0 16px 0;font-size:22px;line-height:1.3;font-weight:700;color:#0b1633;">
+                            <h1 style="margin:0 0 16px 0;font-size:22px;line-height:1.3;font-weight:700;color:#072614;">
                                 {{ $heading }}
                             </h1>
 
@@ -64,7 +64,7 @@
                             @if(!empty($actionUrl) && !empty($actionText))
                             <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:26px 0 18px 0;">
                                 <tr>
-                                    <td align="center" style="border-radius:10px;background-color:#003da5;">
+                                    <td align="center" style="border-radius:10px;background-color:#006828;">
                                         <a href="{{ $actionUrl }}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:13px 26px;font-size:14px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:10px;">
                                             {{ $actionText }}
                                         </a>
@@ -86,9 +86,9 @@
                         <td style="background-color:#f8fafc;padding:22px 36px;border-top:1px solid #e2e8f0;font-size:12px;line-height:1.6;color:#64748b;">
                             <p style="margin:0 0 6px 0;font-weight:600;color:#334155;">Liberty Study Abroad — Global Admissions &amp; Advisory</p>
                             <p style="margin:0 0 6px 0;">
-                                Website: <a href="https://libertystudyabroad.com" style="color:#003da5;text-decoration:none;">libertystudyabroad.com</a>
+                                Website: <a href="https://libertystudyabroad.com" style="color:#006828;text-decoration:none;">libertystudyabroad.com</a>
                                 &nbsp;|&nbsp;
-                                Support: <a href="mailto:hello@libertystudyabroad.com" style="color:#003da5;text-decoration:none;">hello@libertystudyabroad.com</a>
+                                Support: <a href="mailto:hello@libertystudyabroad.com" style="color:#006828;text-decoration:none;">hello@libertystudyabroad.com</a>
                             </p>
                             <p style="margin:0;color:#94a3b8;">
                                 This transactional message was sent by Liberty Study Abroad. To manage communication preferences, contact <a href="mailto:unsubscribe@libertystudyabroad.com" style="color:#64748b;">unsubscribe@libertystudyabroad.com</a>.

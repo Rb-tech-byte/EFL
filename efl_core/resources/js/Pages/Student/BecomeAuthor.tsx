@@ -67,7 +67,7 @@ export default function BecomeAuthor() {
                             <InputLabel htmlFor="bio" value="Author Bio" />
                             <textarea
                                 id="bio"
-                                className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-xl shadow-sm h-32"
+                                className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-xl shadow-sm h-32"
                                 value={data.bio}
                                 onChange={(e) => setData('bio', e.target.value)}
                                 placeholder="Tell us about yourself and your expertise..."

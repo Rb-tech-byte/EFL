@@ -28,9 +28,9 @@ export default function ProgramsIndex({ programs, destinations, universitiesList
                 <div className="absolute bottom-10 right-10 w-96 h-96 bg-pink-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
 
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-                    <h1 className="text-4xl md:text-6xl font-display font-bold text-[#0a1045] mb-8 leading-tight">
+                    <h1 className="text-4xl md:text-6xl font-display font-bold text-[#005020] mb-8 leading-tight">
                         Select Any Subject For <br />
-                        <span className="text-[#0a1045]">Degree From Any University.</span>
+                        <span className="text-[#005020]">Degree From Any University.</span>
                     </h1>
 
                     {/* Filter Card */}
@@ -38,7 +38,7 @@ export default function ProgramsIndex({ programs, destinations, universitiesList
                         {/* Tabs */}
                         <div className="flex justify-center mb-6 space-x-2 bg-white inline-flex rounded-full p-1 shadow-sm">
                             <Link href="/universities" className="px-6 py-2 rounded-full text-gray-600 font-medium hover:bg-gray-50 transition">Universities</Link>
-                            <span className="px-6 py-2 bg-purple-100 text-[#0a1045] font-bold rounded-full">Subjects</span>
+                            <span className="px-6 py-2 bg-purple-100 text-[#005020] font-bold rounded-full">Subjects</span>
                             <Link href="/scholarships" className="px-6 py-2 rounded-full text-gray-600 font-medium hover:bg-gray-50 transition">Scholarships</Link>
                         </div>
 
@@ -83,7 +83,7 @@ export default function ProgramsIndex({ programs, destinations, universitiesList
                                 </select>
                             </div>
                             <div className="md:col-span-2">
-                                <button type="submit" disabled={processing} className="w-full bg-[#0a1045] hover:bg-blue-900 text-white font-bold py-3 px-6 rounded-lg transition-colors">
+                                <button type="submit" disabled={processing} className="w-full bg-[#005020] hover:bg-blue-900 text-white font-bold py-3 px-6 rounded-lg transition-colors">
                                     Search
                                 </button>
                             </div>
@@ -184,7 +184,7 @@ export default function ProgramsIndex({ programs, destinations, universitiesList
                                         key={key}
                                         href={link.url || '#'}
                                         className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${link.active
-                                            ? 'bg-[#0a1045] text-white'
+                                            ? 'bg-[#005020] text-white'
                                             : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                                             } ${!link.url && 'opacity-50 cursor-not-allowed'}`}
                                         dangerouslySetInnerHTML={{ __html: link.label }}

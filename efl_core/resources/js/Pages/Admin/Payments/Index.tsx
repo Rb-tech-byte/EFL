@@ -112,7 +112,7 @@ export default function PaymentIndex({ payments, stats }: { payments: any, stats
         {
             name: 'Transactions',
             value: stats.successful_count,
-            icon: <CheckCircleIcon className="w-6 h-6 text-blue-600" />,
+            icon: <CheckCircleIcon className="w-6 h-6 text-primary-600" />,
             bgColor: 'bg-blue-50',
             textColor: 'text-blue-700',
             label: 'Successful payments'

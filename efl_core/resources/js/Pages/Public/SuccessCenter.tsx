@@ -7,7 +7,7 @@ export default function SuccessCenter() {
         <PublicLayout>
             <Head title="Student Success Center" />
 
-            <div className="bg-gradient-to-br from-[#060e24] via-[#0b1633] to-[#003da5] text-white pt-36 pb-20 relative overflow-hidden">
+            <div className="bg-gradient-to-br from-[#04170c] via-[#072614] to-[#006828] text-white pt-36 pb-20 relative overflow-hidden">
                 <div className="absolute inset-0 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px] opacity-10"></div>
                 <div className="max-w-5xl mx-auto px-4 text-center relative z-10">
                     <span className="px-3.5 py-1 rounded-full bg-white/10 border border-secondary-400/30 text-secondary-300 text-xs font-bold uppercase tracking-wider mb-4 inline-block">

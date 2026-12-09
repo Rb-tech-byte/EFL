@@ -346,7 +346,7 @@ export default function FloatingSidebar() {
                             {/* Captcha System */}
                             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
                                 <div className="flex items-center gap-2 bg-gray-100 dark:bg-gray-800 p-2 rounded-xl border border-gray-300 dark:border-gray-700">
-                                    <span className="font-mono text-xl font-bold tracking-widest text-indigo-700 dark:text-indigo-400 bg-white dark:bg-gray-900 px-4 py-1.5 rounded-lg select-none line-through decoration-red-500 decoration-2">
+                                    <span className="font-mono text-xl font-bold tracking-widest text-primary-700 dark:text-indigo-400 bg-white dark:bg-gray-900 px-4 py-1.5 rounded-lg select-none line-through decoration-red-500 decoration-2">
                                         {enquireCaptcha}
                                     </span>
                                     <button

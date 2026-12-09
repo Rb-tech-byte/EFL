@@ -19,7 +19,7 @@ export default function AdminOrdersIndex({ orders, stats }: any) {
                     </div>
                     <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
                         <p className="text-sm font-medium text-gray-600 mb-1">Total Orders</p>
-                        <h3 className="text-3xl font-bold text-blue-600">{stats.total_orders}</h3>
+                        <h3 className="text-3xl font-bold text-primary-600">{stats.total_orders}</h3>
                     </div>
                 </div>
 

@@ -81,8 +81,8 @@ export default function Edit({ application, users, programs }: any) {
                     <form onSubmit={submit} className="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6 sm:p-8 space-y-8">
 
                         {/* Top Card: Status & Program */}
-                        <div className="bg-indigo-50/50 p-6 rounded-2xl border border-indigo-100 space-y-4">
-                            <h3 className="font-bold text-lg text-indigo-900 border-b border-indigo-100 pb-2">1. Application Status & Program Assignment</h3>
+                        <div className="bg-primary-50/50 p-6 rounded-2xl border border-primary-100 space-y-4">
+                            <h3 className="font-bold text-lg text-indigo-900 border-b border-primary-100 pb-2">1. Application Status & Program Assignment</h3>
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                                 <div>
                                     <InputLabel htmlFor="applicant" value="Applicant (User)" />
@@ -100,7 +100,7 @@ export default function Edit({ application, users, programs }: any) {
                                         id="program_id"
                                         value={data.program_id}
                                         onChange={(e) => setData('program_id', e.target.value)}
-                                        className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-lg shadow-sm text-sm"
+                                        className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-lg shadow-sm text-sm"
                                     >
                                         <option value="">Direct / Quick Application (No specific program)</option>
                                         {programs.map((prog: any) => (
@@ -116,7 +116,7 @@ export default function Edit({ application, users, programs }: any) {
                                         id="status"
                                         value={data.status}
                                         onChange={(e) => setData('status', e.target.value)}
-                                        className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-lg shadow-sm text-sm font-semibold"
+                                        className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-lg shadow-sm text-sm font-semibold"
                                     >
                                         <option value="draft">Draft</option>
                                         <option value="submitted">Submitted</option>
@@ -225,7 +225,7 @@ export default function Edit({ application, users, programs }: any) {
                             <textarea
                                 value={data.data.statement}
                                 onChange={e => updateNestedField('statement', e.target.value)}
-                                className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-lg shadow-sm h-32"
+                                className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-lg shadow-sm h-32"
                                 placeholder="Student's statement of purpose or counselor summary..."
                             />
                         </div>
@@ -244,7 +244,7 @@ export default function Edit({ application, users, programs }: any) {
                                             <button
                                                 type="button"
                                                 onClick={() => setDocModal({ show: true, title: 'Passport Document', url: data.data.passport_path })}
-                                                className="text-xs font-bold text-indigo-600 hover:underline cursor-pointer"
+                                                className="text-xs font-bold text-primary-600 hover:underline cursor-pointer"
                                             >
                                                 Preview
                                             </button>
@@ -264,7 +264,7 @@ export default function Edit({ application, users, programs }: any) {
                                             <button
                                                 type="button"
                                                 onClick={() => setDocModal({ show: true, title: 'Academic Transcripts', url: data.data.transcript_path })}
-                                                className="text-xs font-bold text-indigo-600 hover:underline cursor-pointer"
+                                                className="text-xs font-bold text-primary-600 hover:underline cursor-pointer"
                                             >
                                                 Preview
                                             </button>
@@ -284,7 +284,7 @@ export default function Edit({ application, users, programs }: any) {
                                             <button
                                                 type="button"
                                                 onClick={() => setDocModal({ show: true, title: 'English Test Result', url: data.data.english_test_path })}
-                                                className="text-xs font-bold text-indigo-600 hover:underline cursor-pointer"
+                                                className="text-xs font-bold text-primary-600 hover:underline cursor-pointer"
                                             >
                                                 Preview
                                             </button>
@@ -302,7 +302,7 @@ export default function Edit({ application, users, programs }: any) {
                             <textarea
                                 value={data.notes}
                                 onChange={e => setData('notes', e.target.value)}
-                                className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-lg shadow-sm h-24 text-sm"
+                                className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-lg shadow-sm h-24 text-sm"
                                 placeholder="Internal staff/admin review notes..."
                             />
                         </div>

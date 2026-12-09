@@ -5,11 +5,12 @@
 @tailwind utilities;
 
 :root {
-    --lsa-royal: #003da5;
-    --lsa-navy: #002d7a;
-    --lsa-midnight: #0b1633;
-    --lsa-gold: #f59e0b;
-    --lsa-gold-light: #fbbf24;
+    --lsa-green: #006828;
+    --lsa-forest: #005020;
+    --lsa-evergreen: #072614;
+    --lsa-mint: #d8f8e0;
+    --lsa-gold: #e09800;
+    --lsa-gold-light: #f5b82e;
 }
 
 @layer base {

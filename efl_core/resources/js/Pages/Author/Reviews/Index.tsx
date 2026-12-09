@@ -19,7 +19,7 @@ export default function AuthorReviewsIndex({ reviews }: any) {
                             <Card key={review.id} className="p-8 border-none shadow-xl rounded-[2.5rem] bg-white group hover:shadow-2xl transition-all duration-500">
                                 <div className="flex justify-between items-start mb-6">
                                     <div className="flex gap-4">
-                                        <div className="w-12 h-12 bg-indigo-50 rounded-2xl flex items-center justify-center text-indigo-600 font-black text-xl">
+                                        <div className="w-12 h-12 bg-primary-50 rounded-2xl flex items-center justify-center text-primary-600 font-black text-xl">
                                             {review.user_name.charAt(0)}
                                         </div>
                                         <div>
@@ -46,7 +46,7 @@ export default function AuthorReviewsIndex({ reviews }: any) {
                                 </div>
 
                                 <div className="mt-8 flex items-center justify-between">
-                                    <button className="text-[10px] font-black text-indigo-600 uppercase tracking-widest hover:text-indigo-800 transition-colors">
+                                    <button className="text-[10px] font-black text-primary-600 uppercase tracking-widest hover:text-primary-800 transition-colors">
                                         Public Response (Upcoming)
                                     </button>
                                     <button className="w-10 h-10 bg-gray-100 rounded-xl flex items-center justify-center hover:bg-red-50 hover:text-red-500 transition-all text-gray-400">
@@ -77,9 +77,9 @@ export default function AuthorReviewsIndex({ reviews }: any) {
                                 href={link.url || '#'}
                                 preserveState
                                 className={`w-12 h-12 flex items-center justify-center rounded-2xl text-xs font-black transition-all border ${link.active
-                                        ? 'bg-indigo-600 border-indigo-600 text-white shadow-lg shadow-indigo-600/30'
+                                        ? 'bg-primary-600 border-primary-600 text-white shadow-lg shadow-indigo-600/30'
                                         : link.url
-                                            ? 'bg-white border-gray-200 text-gray-600 hover:border-indigo-200 hover:text-indigo-600'
+                                            ? 'bg-white border-gray-200 text-gray-600 hover:border-primary-200 hover:text-primary-600'
                                             : 'bg-gray-100 border-transparent text-gray-300 cursor-not-allowed text-[10px]'
                                     }`}
                                 dangerouslySetInnerHTML={{ __html: link.label }}

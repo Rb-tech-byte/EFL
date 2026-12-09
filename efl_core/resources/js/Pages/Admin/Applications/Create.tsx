@@ -34,7 +34,7 @@ export default function Create({ users, programs }: any) {
                                     id="user_id"
                                     value={data.user_id}
                                     onChange={(e) => setData('user_id', e.target.value)}
-                                    className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                                    className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-md shadow-sm"
                                 >
                                     <option value="">Select User</option>
                                     {users.map((user: any) => (
@@ -50,7 +50,7 @@ export default function Create({ users, programs }: any) {
                                     id="program_id"
                                     value={data.program_id}
                                     onChange={(e) => setData('program_id', e.target.value)}
-                                    className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                                    className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-md shadow-sm"
                                 >
                                     <option value="">Select Program</option>
                                     {programs.map((prog: any) => (
@@ -66,7 +66,7 @@ export default function Create({ users, programs }: any) {
                                     id="status"
                                     value={data.status}
                                     onChange={(e) => setData('status', e.target.value)}
-                                    className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                                    className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-md shadow-sm"
                                 >
                                     <option value="draft">Draft</option>
                                     <option value="submitted">Submitted</option>

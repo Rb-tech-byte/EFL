@@ -94,7 +94,7 @@ export default function PaymentSettings({ settings }: { settings: any }) {
                                                 id="pesapal_environment"
                                                 value={data.pesapal_environment}
                                                 onChange={(e) => setData('pesapal_environment', e.target.value)}
-                                                className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                                                className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-md shadow-sm"
                                             >
                                                 <option value="sandbox">Sandbox (Testing)</option>
                                                 <option value="live">Live (Production)</option>
@@ -115,7 +115,7 @@ export default function PaymentSettings({ settings }: { settings: any }) {
                                                 type="checkbox"
                                                 checked={data.offline_payment_enabled}
                                                 onChange={(e) => setData('offline_payment_enabled', e.target.checked)}
-                                                className="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500"
+                                                className="rounded border-gray-300 text-primary-600 shadow-sm focus:ring-primary-500"
                                             />
                                             <label htmlFor="offline_payment_enabled" className="ml-2 text-sm text-gray-700">
                                                 Enable Offline Payment

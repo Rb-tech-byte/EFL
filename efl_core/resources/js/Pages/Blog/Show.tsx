@@ -36,7 +36,7 @@ export default function PostShow({ post }: { post: any }) {
                                 <span className="px-4 py-1.5 bg-blue-600/90 backdrop-blur text-white rounded-full text-xs font-bold uppercase tracking-widest shadow-lg">
                                     {post.category || 'Insights'}
                                 </span>
-                                <div className="flex items-center text-blue-100 gap-2 text-sm font-medium">
+                                <div className="flex items-center text-primary-100 gap-2 text-sm font-medium">
                                     <IconCalendar />
                                     {new Date(post.created_at).toLocaleDateString(undefined, { dateStyle: 'long' })}
                                 </div>
@@ -69,7 +69,7 @@ export default function PostShow({ post }: { post: any }) {
                                 </p>
                                 <Link
                                     href="/contact"
-                                    className="w-full py-3 px-4 bg-white border border-slate-200 rounded-xl text-slate-700 font-bold text-sm hover:border-blue-600 hover:text-blue-600 transition-all flex items-center justify-center gap-2"
+                                    className="w-full py-3 px-4 bg-white border border-slate-200 rounded-xl text-slate-700 font-bold text-sm hover:border-blue-600 hover:text-primary-600 transition-all flex items-center justify-center gap-2"
                                 >
                                     <IconMail />
                                     Contact Team
@@ -85,7 +85,7 @@ export default function PostShow({ post }: { post: any }) {
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         aria-label="Share on Facebook"
-                                        className="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-600 hover:bg-blue-50 hover:text-blue-600 hover:border-blue-200 transition-all"
+                                        className="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-600 hover:bg-blue-50 hover:text-primary-600 hover:border-blue-200 transition-all"
                                     >
                                         <IconFacebook />
                                     </a>
@@ -124,7 +124,7 @@ export default function PostShow({ post }: { post: any }) {
                             <div className="prose prose-xl prose-slate max-w-none 
                                 prose-headings:font-display prose-headings:font-bold prose-headings:text-slate-900
                                 prose-p:text-slate-600 prose-p:leading-relaxed
-                                prose-a:text-blue-600 prose-a:no-underline hover:prose-a:underline
+                                prose-a:text-primary-600 prose-a:no-underline hover:prose-a:underline
                                 prose-img:rounded-[2rem] prose-img:shadow-2xl prose-img:shadow-slate-200/50"
                                 dangerouslySetInnerHTML={{ __html: sanitizeHtml(post.content) }}
                             />
@@ -140,7 +140,7 @@ export default function PostShow({ post }: { post: any }) {
                                 </div>
                                 <Link
                                     href="/blog"
-                                    className="text-slate-900 font-bold flex items-center gap-2 hover:text-blue-600 transition-all"
+                                    className="text-slate-900 font-bold flex items-center gap-2 hover:text-primary-600 transition-all"
                                 >
                                     ← Back to Blog
                                 </Link>

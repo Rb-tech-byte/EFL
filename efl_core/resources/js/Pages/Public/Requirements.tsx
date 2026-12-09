@@ -57,7 +57,7 @@ export default function Requirements() {
             <Head title="Admission Requirements - Academic & Language Criteria" />
 
             <div className="bg-slate-900 text-white pt-20 pb-28 relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-indigo-900/40 via-slate-900 to-slate-950"></div>
+                <div className="absolute inset-0 bg-gradient-to-br from-[#006828]/40 via-slate-900 to-slate-950"></div>
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
                     <span className="px-4 py-1.5 rounded-full bg-teal-500/20 text-teal-300 font-black text-xs uppercase tracking-widest border border-teal-500/30 inline-block mb-4">
                         Admission Standards
@@ -80,7 +80,7 @@ export default function Requirements() {
                                     <span className="text-xs font-black tracking-wider px-3 py-1.5 bg-primary-50 text-primary-700 rounded-xl border border-primary-100">
                                         {cat.code}
                                     </span>
-                                    <span className="px-3.5 py-1 bg-indigo-50 text-indigo-700 font-black text-xs uppercase tracking-wider rounded-full border border-indigo-100">
+                                    <span className="px-3.5 py-1 bg-primary-50 text-primary-700 font-black text-xs uppercase tracking-wider rounded-full border border-primary-100">
                                         {cat.badge}
                                     </span>
                                 </div>
@@ -99,7 +99,7 @@ export default function Requirements() {
 
                             <div className="mt-8 pt-6 border-t border-slate-100 flex justify-between items-center">
                                 <span className="text-xs text-slate-400 font-bold">Eligibility evaluation available</span>
-                                <Link href="/appointments" className="text-xs font-black uppercase tracking-wider text-indigo-600 hover:text-indigo-800 transition">
+                                <Link href="/appointments" className="text-xs font-black uppercase tracking-wider text-primary-600 hover:text-primary-800 transition">
                                     Check My Eligibility →
                                 </Link>
                             </div>

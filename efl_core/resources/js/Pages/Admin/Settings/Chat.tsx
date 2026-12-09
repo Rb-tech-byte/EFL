@@ -33,7 +33,7 @@ export default function ChatSettings({ settings }: { settings: any }) {
                                         type="checkbox"
                                         checked={data.chat_enabled}
                                         onChange={(e) => setData('chat_enabled', e.target.checked)}
-                                        className="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500"
+                                        className="rounded border-gray-300 text-primary-600 shadow-sm focus:ring-primary-500"
                                     />
                                     <label htmlFor="chat_enabled" className="ml-2 text-sm text-gray-700">
                                         Enable Real-time Chat

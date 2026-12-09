@@ -35,7 +35,7 @@ export default function StorageSettings({ settings }: { settings: any }) {
                                             id="storage_driver"
                                             value={data.storage_driver}
                                             onChange={(e) => setData('storage_driver', e.target.value)}
-                                            className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                                            className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-md shadow-sm"
                                         >
                                             <option value="public">Local Public Disk</option>
                                             <option value="local">Local Private Disk</option>

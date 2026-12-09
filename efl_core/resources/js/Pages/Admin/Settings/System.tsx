@@ -48,7 +48,7 @@ export default function SystemSettings({ settings }: { settings: any }) {
                                         id="site_description"
                                         value={data.site_description}
                                         onChange={(e) => setData('site_description', e.target.value)}
-                                        className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                                        className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-md shadow-sm"
                                         rows={3}
                                     />
                                     <InputError message={errors.site_description} className="mt-2" />
@@ -73,7 +73,7 @@ export default function SystemSettings({ settings }: { settings: any }) {
                                                 type="file"
                                                 id="site_logo_file"
                                                 onChange={(e) => setData('site_logo_file', e.target.files ? e.target.files[0] : null)}
-                                                className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100"
+                                                className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary-50 file:text-primary-700 hover:file:bg-indigo-100"
                                                 accept="image/*"
                                             />
                                             <p className="text-xs text-gray-500 mt-2">Uploading will override URL</p>
@@ -106,7 +106,7 @@ export default function SystemSettings({ settings }: { settings: any }) {
                                                 type="file"
                                                 id="site_favicon_file"
                                                 onChange={(e) => setData('site_favicon_file', e.target.files ? e.target.files[0] : null)}
-                                                className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100"
+                                                className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary-50 file:text-primary-700 hover:file:bg-indigo-100"
                                                 accept="image/*"
                                             />
                                             <p className="text-xs text-gray-500 mt-2">Uploading will override URL</p>
@@ -127,7 +127,7 @@ export default function SystemSettings({ settings }: { settings: any }) {
                                         id="timezone"
                                         value={data.timezone}
                                         onChange={(e) => setData('timezone', e.target.value)}
-                                        className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                                        className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-md shadow-sm"
                                     >
                                         <option value="UTC">UTC</option>
                                         <option value="Africa/Nairobi">Africa/Nairobi</option>
@@ -145,7 +145,7 @@ export default function SystemSettings({ settings }: { settings: any }) {
                                             id="date_format"
                                             value={data.date_format}
                                             onChange={(e) => setData('date_format', e.target.value)}
-                                            className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                                            className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-md shadow-sm"
                                         >
                                             <option value="Y-m-d">YYYY-MM-DD</option>
                                             <option value="d/m/Y">DD/MM/YYYY</option>
@@ -160,7 +160,7 @@ export default function SystemSettings({ settings }: { settings: any }) {
                                             id="time_format"
                                             value={data.time_format}
                                             onChange={(e) => setData('time_format', e.target.value)}
-                                            className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                                            className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-md shadow-sm"
                                         >
                                             <option value="H:i:s">24 Hour</option>
                                             <option value="h:i:s A">12 Hour</option>

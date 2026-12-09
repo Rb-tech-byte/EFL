@@ -8,7 +8,7 @@ export default function StudentPortal() {
             <Head title="Student Portal & Career Launchpad" />
 
             {/* Hero */}
-            <div className="bg-gradient-to-br from-[#002d7a] via-[#003da5] to-indigo-950 text-white pt-36 pb-20 relative overflow-hidden">
+            <div className="bg-gradient-to-br from-[#005020] via-[#006828] to-[#04170c] text-white pt-36 pb-20 relative overflow-hidden">
                 <div className="absolute inset-0 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px] opacity-10"></div>
                 <div className="max-w-5xl mx-auto px-4 text-center relative z-10">
                     <span className="px-3.5 py-1 rounded-full bg-white/10 text-secondary-300 text-xs font-bold uppercase tracking-wider mb-4 inline-block">
@@ -17,7 +17,7 @@ export default function StudentPortal() {
                     <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
                         Your Complete <span className="text-secondary-400">Student Portal</span>
                     </h1>
-                    <p className="text-blue-100 text-sm md:text-base max-w-2xl mx-auto mb-8">
+                    <p className="text-primary-100 text-sm md:text-base max-w-2xl mx-auto mb-8">
                         Track university applications, schedule advisor meetings, download textbooks from the digital library, and manage your student visa journey all in one place.
                     </p>
 

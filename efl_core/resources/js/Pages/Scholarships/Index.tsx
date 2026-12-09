@@ -70,7 +70,7 @@ export default function ScholarshipsIndex({ scholarships, destinations, filters 
                                 </select>
                             </div>
                             <div className="md:col-span-2">
-                                <button type="submit" disabled={processing} className="w-full bg-[#0a1045] hover:bg-blue-900 text-white font-bold py-3.5 px-6 rounded-full transition-colors shadow-lg">
+                                <button type="submit" disabled={processing} className="w-full bg-[#005020] hover:bg-blue-900 text-white font-bold py-3.5 px-6 rounded-full transition-colors shadow-lg">
                                     Search
                                 </button>
                             </div>
@@ -120,7 +120,7 @@ export default function ScholarshipsIndex({ scholarships, destinations, filters 
                                             </div>
                                         </div>
 
-                                        <Link href={`/scholarships`} className="inline-flex items-center text-[#0a1045] font-bold text-sm group-hover:translate-x-1 transition-transform">
+                                        <Link href={`/scholarships`} className="inline-flex items-center text-[#005020] font-bold text-sm group-hover:translate-x-1 transition-transform">
                                             More Details & Subject
                                             <span className="ml-2">→</span>
                                         </Link>

@@ -20,7 +20,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#003da5">
+    <meta name="theme-color" content="#006828">
     <meta name="application-name" content="{{ $siteName }}">
     <meta name="author" content="{{ $siteName }}">
     <meta name="robots" content="index, follow">

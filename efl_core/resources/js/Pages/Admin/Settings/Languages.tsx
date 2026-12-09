@@ -65,7 +65,7 @@ export default function LanguageSettings({ settings }: { settings: any }) {
                                         id="default_language"
                                         value={data.default_language}
                                         onChange={(e) => setData('default_language', e.target.value)}
-                                        className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                                        className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-md shadow-sm"
                                     >
                                         {LANGUAGE_OPTIONS.map((lang) => (
                                             <option key={lang.code} value={lang.code}>
@@ -88,7 +88,7 @@ export default function LanguageSettings({ settings }: { settings: any }) {
                                                     type="checkbox"
                                                     checked={data.available_languages.includes(lang.code)}
                                                     onChange={() => toggleLanguage(lang.code)}
-                                                    className="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500"
+                                                    className="rounded border-gray-300 text-primary-600 shadow-sm focus:ring-primary-500"
                                                 />
                                                 <span className="ml-2 text-sm text-gray-700">{lang.label}</span>
                                             </label>
@@ -103,7 +103,7 @@ export default function LanguageSettings({ settings }: { settings: any }) {
                                         type="checkbox"
                                         checked={data.rtl_enabled}
                                         onChange={(e) => setData('rtl_enabled', e.target.checked)}
-                                        className="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500"
+                                        className="rounded border-gray-300 text-primary-600 shadow-sm focus:ring-primary-500"
                                     />
                                     <label htmlFor="rtl_enabled" className="ml-2 text-sm text-gray-700">
                                         Enable Right-to-Left (RTL) Layout Support

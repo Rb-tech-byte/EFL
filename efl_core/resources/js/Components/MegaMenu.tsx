@@ -70,7 +70,7 @@ export default function MegaMenu({ scrolled, menuItems = [], dark = false }: Meg
                     {/* Mega Menu Dropdown */}
                     {item.columns && item.columns.length > 0 && (
                         <div
-                            className={`absolute top-[85%] left-0 w-[650px] bg-[#0b1633] rounded-3xl shadow-[0_30px_90px_rgba(6,14,36,0.9)] mt-2 p-10 border border-white/15 border-t-2 border-t-secondary-400 transition-all duration-300 origin-top z-50 transform ${activeMenu === item.name
+                            className={`absolute top-[85%] left-0 w-[650px] bg-[#072614] rounded-3xl shadow-[0_30px_90px_rgba(4,23,12,0.9)] mt-2 p-10 border border-white/15 border-t-2 border-t-secondary-400 transition-all duration-300 origin-top z-50 transform ${activeMenu === item.name
                                     ? 'opacity-100 translate-y-0 visible scale-100'
                                     : 'opacity-0 translate-y-4 invisible scale-95'
                                 }`}
@@ -97,7 +97,7 @@ export default function MegaMenu({ scrolled, menuItems = [], dark = false }: Meg
                                 ))}
 
                                 {item.columns.length >= 2 && (
-                                    <div className="col-span-1 p-6 rounded-2xl bg-[#11224d] border border-primary-500/40 flex flex-col justify-between items-start group hover:bg-[#162c63] transition-all">
+                                    <div className="col-span-1 p-6 rounded-2xl bg-[#0d3b21] border border-primary-500/40 flex flex-col justify-between items-start group hover:bg-[#13522e] transition-all">
                                         <div>
                                             <span className="text-[10px] font-black text-secondary-400 uppercase tracking-widest mb-3 block">Expert Advice</span>
                                             <h5 className="font-black text-white text-lg leading-tight mb-2">Academic Excellence awaits.</h5>

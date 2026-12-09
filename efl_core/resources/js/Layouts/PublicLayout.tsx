@@ -51,25 +51,28 @@ export default function PublicLayout({ children }: PropsWithChildren) {
     return (
         <div className="min-h-screen flex flex-col font-sans selection:bg-primary-200 selection:text-primary-900 bg-[#f8fafc]">
             {/* Navigation Bar */}
-            <nav className={`fixed top-0 w-full z-50 transition-all duration-300 bg-[#0b1633] border-t-[3px] border-t-secondary-500 border-b border-white/15 shadow-[0_20px_50px_rgba(6,14,36,0.45)] ${scrolled ? 'h-20' : 'h-22'}`}>
+            <nav className={`fixed top-0 w-full z-50 transition-all duration-300 bg-[#072614] border-t-[3px] border-t-secondary-500 border-b border-white/15 shadow-[0_20px_50px_rgba(4,23,12,0.45)] ${scrolled ? 'h-20' : 'h-22'}`}>
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
                     <div className="flex justify-between items-center h-full gap-4">
                         
                         {/* Brand Logo */}
                         <div className="flex-shrink-0 flex items-center">
                             <Link href="/" className="flex items-center gap-3 group">
-                                {siteLogo ? (
-                                    <img src={siteLogo} alt={siteName} className="h-10 w-auto object-contain" />
-                                ) : (
-                                    <div className="flex items-center gap-3">
-                                        <div className="w-10 h-10 shadow-2xl group-hover:scale-105 transition-transform">
-                                            <ApplicationLogo className="w-full h-full rounded-xl" />
-                                        </div>
-                                        <span className="text-xl font-black tracking-[0.2em] text-white uppercase">
-                                            LSA
-                                        </span>
-                                    </div>
-                                )}
+                                <div className="w-11 h-11 shadow-xl group-hover:scale-105 transition-transform flex-shrink-0">
+                                    {siteLogo ? (
+                                        <img src={siteLogo} alt={siteName} className="w-full h-full object-contain rounded-xl bg-white p-0.5 ring-1 ring-white/20" />
+                                    ) : (
+                                        <ApplicationLogo className="w-full h-full rounded-xl" />
+                                    )}
+                                </div>
+                                <div className="leading-tight">
+                                    <span className="block text-lg font-black tracking-[0.14em] text-white uppercase">
+                                        Liberty
+                                    </span>
+                                    <span className="block text-[9px] font-bold tracking-[0.2em] text-secondary-400 uppercase">
+                                        Study Abroad
+                                    </span>
+                                </div>
                             </Link>
                         </div>
 
@@ -98,10 +101,10 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                                 </button>
 
                                 {academicsOpen && (
-                                    <div className="absolute top-[85%] left-0 w-72 bg-[#0b1633] rounded-2xl shadow-[0_25px_70px_rgba(6,14,36,0.9)] border border-white/15 border-t-2 border-t-secondary-400 p-3 z-50 animate-fade-in space-y-1">
+                                    <div className="absolute top-[85%] left-0 w-72 bg-[#072614] rounded-2xl shadow-[0_25px_70px_rgba(4,23,12,0.9)] border border-white/15 border-t-2 border-t-secondary-400 p-3 z-50 animate-fade-in space-y-1">
                                         <Link
                                             href="/universities"
-                                            className="flex flex-col p-3 rounded-xl hover:bg-[#142758] text-slate-100 hover:text-white transition-all text-xs font-bold"
+                                            className="flex flex-col p-3 rounded-xl hover:bg-[#114a29] text-slate-100 hover:text-white transition-all text-xs font-bold"
                                         >
                                             <div className="text-white">Universities</div>
                                             <div className="text-[11px] text-slate-300 font-normal mt-0.5">Global Partner Institutions</div>
@@ -109,7 +112,7 @@ export default function PublicLayout({ children }: PropsWithChildren) {
 
                                         <Link
                                             href="/programs"
-                                            className="flex flex-col p-3 rounded-xl hover:bg-[#142758] text-slate-100 hover:text-white transition-all text-xs font-bold"
+                                            className="flex flex-col p-3 rounded-xl hover:bg-[#114a29] text-slate-100 hover:text-white transition-all text-xs font-bold"
                                         >
                                             <div className="text-white">Degree Programs</div>
                                             <div className="text-[11px] text-slate-300 font-normal mt-0.5">Bachelor, Masters &amp; PhDs</div>
@@ -117,7 +120,7 @@ export default function PublicLayout({ children }: PropsWithChildren) {
 
                                         <Link
                                             href="/scholarships"
-                                            className="flex flex-col p-3 rounded-xl hover:bg-[#142758] text-slate-100 hover:text-white transition-all text-xs font-bold"
+                                            className="flex flex-col p-3 rounded-xl hover:bg-[#114a29] text-slate-100 hover:text-white transition-all text-xs font-bold"
                                         >
                                             <div className="text-white">Scholarships</div>
                                             <div className="text-[11px] text-slate-300 font-normal mt-0.5">Tuition Grants &amp; Funding</div>
@@ -125,7 +128,7 @@ export default function PublicLayout({ children }: PropsWithChildren) {
 
                                         <Link
                                             href="/short-courses"
-                                            className="flex flex-col p-3 rounded-xl hover:bg-[#142758] text-slate-100 hover:text-white transition-all text-xs font-bold"
+                                            className="flex flex-col p-3 rounded-xl hover:bg-[#114a29] text-slate-100 hover:text-white transition-all text-xs font-bold"
                                         >
                                             <div className="text-white">Short Courses</div>
                                             <div className="text-[11px] text-slate-300 font-normal mt-0.5">Fast Certifications</div>
@@ -151,7 +154,7 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                                 </button>
 
                                 {resourcesOpen && (
-                                    <div className="absolute top-[85%] left-1/2 -translate-x-1/2 w-[620px] xl:w-[680px] bg-[#0b1633] rounded-3xl shadow-[0_30px_90px_rgba(6,14,36,0.9)] p-8 border border-white/15 border-t-2 border-t-secondary-400 z-50 animate-fade-in">
+                                    <div className="absolute top-[85%] left-1/2 -translate-x-1/2 w-[620px] xl:w-[680px] bg-[#072614] rounded-3xl shadow-[0_30px_90px_rgba(4,23,12,0.9)] p-8 border border-white/15 border-t-2 border-t-secondary-400 z-50 animate-fade-in">
                                         <div className="grid grid-cols-3 gap-6">
                                             
                                             {/* Column 1: Community */}
@@ -205,7 +208,7 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                                             </div>
 
                                             {/* Column 3: Expert Advice Sidecard */}
-                                            <div className="p-5 rounded-2xl bg-[#11224d] border border-primary-500/40 flex flex-col justify-between items-start group hover:bg-[#162c63] transition-all">
+                                            <div className="p-5 rounded-2xl bg-[#0d3b21] border border-primary-500/40 flex flex-col justify-between items-start group hover:bg-[#13522e] transition-all">
                                                 <div>
                                                     <span className="text-[10px] font-black text-secondary-400 uppercase tracking-widest mb-2 block">Expert Advice</span>
                                                     <h5 className="font-black text-white text-sm leading-snug mb-1.5">Academic Excellence awaits.</h5>
@@ -314,7 +317,7 @@ export default function PublicLayout({ children }: PropsWithChildren) {
             ></div>
 
             {/* Mobile Drawer Menu */}
-            <div className={`lg:hidden fixed inset-y-0 right-0 h-[100dvh] w-[320px] max-w-[88vw] bg-[#0b1633] z-[9999] shadow-[-25px_0_60px_rgba(6,14,36,0.9)] transition-transform duration-300 ease-in-out transform border-l border-white/15 border-t-[3px] border-t-secondary-500 ${mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
+            <div className={`lg:hidden fixed inset-y-0 right-0 h-[100dvh] w-[320px] max-w-[88vw] bg-[#072614] z-[9999] shadow-[-25px_0_60px_rgba(4,23,12,0.9)] transition-transform duration-300 ease-in-out transform border-l border-white/15 border-t-[3px] border-t-secondary-500 ${mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
                 <div className="flex flex-col h-full p-6 overflow-y-auto overscroll-contain">
                     <div className="flex justify-between items-center mb-6 border-b border-white/10 pb-4">
                         <div className="flex items-center gap-3">
@@ -428,7 +431,7 @@ export default function PublicLayout({ children }: PropsWithChildren) {
             </main>
 
             {/* Footer */}
-            <footer className="bg-[#0b1633] text-white pt-20 pb-10 border-t-[3px] border-secondary-500">
+            <footer className="bg-[#072614] text-white pt-20 pb-10 border-t-[3px] border-secondary-500">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
                         <div className="space-y-6">

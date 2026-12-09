@@ -96,7 +96,7 @@ export default function AdminAuthorsIndex({ authors, users }: any) {
                                     <tr key={author.id} className="hover:bg-gray-50 transition-colors">
                                         <td className="px-6 py-4">
                                             <div className="flex items-center gap-3">
-                                                <div className="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-700 font-bold border-2 border-white shadow-sm">
+                                                <div className="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center text-primary-700 font-bold border-2 border-white shadow-sm">
                                                     {author.name.charAt(0)}
                                                 </div>
                                                 <div>
@@ -135,7 +135,7 @@ export default function AdminAuthorsIndex({ authors, users }: any) {
                                                 )}
                                                 <button
                                                     onClick={() => openEditModal(author)}
-                                                    className="text-indigo-600 hover:text-indigo-900 text-sm font-bold"
+                                                    className="text-primary-600 hover:text-primary-900 text-sm font-bold"
                                                 >
                                                     Edit
                                                 </button>
@@ -171,7 +171,7 @@ export default function AdminAuthorsIndex({ authors, users }: any) {
                                 <InputLabel htmlFor="user_id" value="Select User (Role: Author)" />
                                 <select
                                     id="user_id"
-                                    className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-xl shadow-sm h-12"
+                                    className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-xl shadow-sm h-12"
                                     value={data.user_id}
                                     onChange={(e) => setData('user_id', e.target.value)}
                                     required
@@ -201,7 +201,7 @@ export default function AdminAuthorsIndex({ authors, users }: any) {
                             <InputLabel htmlFor="bio" value="Author Bio" />
                             <textarea
                                 id="bio"
-                                className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-xl shadow-sm"
+                                className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-xl shadow-sm"
                                 rows={4}
                                 value={data.bio}
                                 onChange={(e) => setData('bio', e.target.value)}
@@ -226,7 +226,7 @@ export default function AdminAuthorsIndex({ authors, users }: any) {
                                 <InputLabel htmlFor="status" value="Application Status" />
                                 <select
                                     id="status"
-                                    className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-xl shadow-sm h-12"
+                                    className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-xl shadow-sm h-12"
                                     value={data.status}
                                     onChange={(e) => setData('status', e.target.value)}
                                     required
@@ -242,7 +242,7 @@ export default function AdminAuthorsIndex({ authors, users }: any) {
 
                     <div className="mt-10 flex justify-end gap-3 border-t pt-6">
                         <SecondaryButton onClick={() => setShowModal(false)} className="px-6">Cancel</SecondaryButton>
-                        <PrimaryButton disabled={processing} className="px-8 bg-indigo-600 hover:bg-indigo-700">
+                        <PrimaryButton disabled={processing} className="px-8 bg-primary-600 hover:bg-primary-700">
                             {editingAuthor ? 'Update Profile' : 'Register Author'}
                         </PrimaryButton>
                     </div>

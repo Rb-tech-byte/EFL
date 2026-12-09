@@ -95,7 +95,7 @@ export default function AuthenticatedLayout({ header, children }: any) {
     return (
         <div className="min-h-screen bg-gray-50 flex">
             {/* Sidebar */}
-            <aside className={`fixed inset-y-0 left-0 z-50 w-64 bg-[#0b1633] text-white border-t-[3px] border-t-secondary-500 border-r border-white/10 transform transition-transform duration-300 ease-in-out md:translate-x-0 md:static md:inset-auto ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+            <aside className={`fixed inset-y-0 left-0 z-50 w-64 bg-[#072614] text-white border-t-[3px] border-t-secondary-500 border-r border-white/10 transform transition-transform duration-300 ease-in-out md:translate-x-0 md:static md:inset-auto ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
                 <div className="flex items-center justify-center h-20 border-b border-white/10">
                     <Link href="/" className="flex items-center gap-3 group">
                         <div className="w-10 h-10 shadow-lg group-hover:scale-110 transition-transform">

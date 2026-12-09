@@ -62,7 +62,7 @@ export default function LiveMeetSettings({ settings }: { settings: any }) {
                                             type="checkbox"
                                             checked={data.google_meet_enabled}
                                             onChange={(e) => setData('google_meet_enabled', e.target.checked)}
-                                            className="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500"
+                                            className="rounded border-gray-300 text-primary-600 shadow-sm focus:ring-primary-500"
                                         />
                                         <label htmlFor="google_meet_enabled" className="ml-2 text-sm text-gray-700">
                                             Enable Google Meet Integration
@@ -75,7 +75,7 @@ export default function LiveMeetSettings({ settings }: { settings: any }) {
                                             type="checkbox"
                                             checked={data.microsoft_teams_enabled}
                                             onChange={(e) => setData('microsoft_teams_enabled', e.target.checked)}
-                                            className="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500"
+                                            className="rounded border-gray-300 text-primary-600 shadow-sm focus:ring-primary-500"
                                         />
                                         <label htmlFor="microsoft_teams_enabled" className="ml-2 text-sm text-gray-700">
                                             Enable Microsoft Teams Integration

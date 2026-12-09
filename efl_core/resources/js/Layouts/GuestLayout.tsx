@@ -4,7 +4,7 @@ import ApplicationLogo from '@/Components/ApplicationLogo';
 
 export default function Guest({ children }: PropsWithChildren) {
     return (
-        <div className="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gradient-to-br from-[#060e24] via-[#0b1633] to-[#002d7a] border-t-4 border-t-secondary-500 relative overflow-hidden font-sans">
+        <div className="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gradient-to-br from-[#04170c] via-[#072614] to-[#005020] border-t-4 border-t-secondary-500 relative overflow-hidden font-sans">
             {/* Abstract Background Elements */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none">
                 <div className="absolute -top-[10%] -left-[10%] w-[40%] h-[40%] rounded-full bg-primary-600/35 blur-[120px] animate-pulse"></div>
@@ -27,15 +27,15 @@ export default function Guest({ children }: PropsWithChildren) {
 
             <div className="mb-10 relative z-10">
                 <Link href="/" className="flex flex-col items-center group">
-                    <div className="w-20 h-20 group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 ease-out">
-                        <ApplicationLogo className="w-full h-full shadow-[0_20px_50px_rgba(0,61,165,0.45)] rounded-[2rem]" />
+                    <div className="w-24 h-24 group-hover:scale-105 transition-all duration-300 ease-out">
+                        <ApplicationLogo variant="full" className="w-full h-full p-1.5 shadow-[0_20px_50px_rgba(0,104,40,0.45)] rounded-3xl" />
                     </div>
-                    <span className="mt-5 text-4xl font-black text-white tracking-[0.2em] uppercase">L S A</span>
-                    <span className="mt-1.5 text-[11px] font-bold text-secondary-400 tracking-[0.25em] uppercase">Liberty Study Abroad</span>
+                    <span className="mt-4 text-3xl font-black text-white tracking-[0.18em] uppercase">LIBERTY</span>
+                    <span className="mt-1 text-[11px] font-bold text-secondary-400 tracking-[0.22em] uppercase">Dream • Plan • Study • Achieve</span>
                 </Link>
             </div>
 
-            <div className="w-full sm:max-w-md px-10 py-12 bg-[#0b1633]/80 backdrop-blur-3xl border border-white/15 shadow-[0_30px_100px_rgba(0,0,0,0.55)] rounded-[2.5rem] relative z-10">
+            <div className="w-full sm:max-w-md px-10 py-12 bg-[#072614]/80 backdrop-blur-3xl border border-white/15 shadow-[0_30px_100px_rgba(0,0,0,0.55)] rounded-[2.5rem] relative z-10">
                 {children}
             </div>
 

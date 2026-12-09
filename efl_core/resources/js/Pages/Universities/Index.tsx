@@ -52,7 +52,7 @@ export default function UniversitiesIndex({ universities }: { universities: Univ
             <Head title="Universities - Explore Global Partner Institutions" />
 
             {/* Header Hero Section */}
-            <div className="bg-gradient-to-br from-[#002d7a] via-[#003da5] to-indigo-950 text-white pt-36 pb-20 relative overflow-hidden">
+            <div className="bg-gradient-to-br from-[#005020] via-[#006828] to-[#04170c] text-white pt-36 pb-20 relative overflow-hidden">
                 <div className="absolute inset-0 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px] opacity-10"></div>
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
                     <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-secondary-300 text-xs font-bold uppercase tracking-wider mb-6 border border-white/10">
@@ -61,7 +61,7 @@ export default function UniversitiesIndex({ universities }: { universities: Univ
                     <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4">
                         Explore Global <span className="text-amber-400">Partner Universities</span>
                     </h1>
-                    <p className="max-w-2xl mx-auto text-base md:text-lg text-blue-100/90 leading-relaxed">
+                    <p className="max-w-2xl mx-auto text-base md:text-lg text-primary-100/90 leading-relaxed">
                         Discover leading institutions across the UK, USA, Malaysia, Turkey, Mauritius, India, and beyond. Compare rankings, intake dates, and campus tour videos.
                     </p>
 
@@ -138,7 +138,7 @@ export default function UniversitiesIndex({ universities }: { universities: Univ
                             <p className="text-xs text-slate-500 mb-6">Try adjusting your search query or destination filter.</p>
                             <button
                                 onClick={() => { setSearch(''); setSelectedCountry('all'); setSelectedType('all'); }}
-                                className="px-5 py-2.5 bg-indigo-600 text-white text-xs font-bold rounded-xl shadow-md hover:bg-indigo-700 transition"
+                                className="px-5 py-2.5 bg-primary-600 text-white text-xs font-bold rounded-xl shadow-md hover:bg-primary-700 transition"
                             >
                                 Reset Filters
                             </button>
@@ -191,7 +191,7 @@ export default function UniversitiesIndex({ universities }: { universities: Univ
                                                     </div>
                                                 )}
                                                 <div>
-                                                    <h3 className="font-bold text-slate-900 text-base group-hover:text-indigo-600 transition-colors line-clamp-1">
+                                                    <h3 className="font-bold text-slate-900 text-base group-hover:text-primary-600 transition-colors line-clamp-1">
                                                         {uni.name}
                                                     </h3>
                                                     <span className="text-xs text-slate-500 font-medium">
@@ -211,7 +211,7 @@ export default function UniversitiesIndex({ universities }: { universities: Univ
                                             <span className="flex items-center gap-1">
                                                 {uni.student_count?.toLocaleString() || '16,000'}+ Students
                                             </span>
-                                            <span className="text-indigo-600 font-bold">
+                                            <span className="text-primary-600 font-bold">
                                                 Active Admissions ✓
                                             </span>
                                         </div>
@@ -220,13 +220,13 @@ export default function UniversitiesIndex({ universities }: { universities: Univ
                                         <div className="grid grid-cols-2 gap-2 pt-1">
                                             <Link
                                                 href={route('universities.show', uni.slug)}
-                                                className="py-2.5 px-3 bg-slate-900 hover:bg-indigo-600 text-white font-bold text-xs rounded-xl text-center transition shadow-sm"
+                                                className="py-2.5 px-3 bg-slate-900 hover:bg-primary-600 text-white font-bold text-xs rounded-xl text-center transition shadow-sm"
                                             >
                                                 View University →
                                             </Link>
                                             <Link
                                                 href={`/appointments?university=${encodeURIComponent(uni.name)}`}
-                                                className="py-2.5 px-3 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-bold text-xs rounded-xl text-center transition"
+                                                className="py-2.5 px-3 bg-primary-50 hover:bg-indigo-100 text-primary-700 border border-primary-200 font-bold text-xs rounded-xl text-center transition"
                                             >
                                                 Ask Advisor
                                             </Link>
@@ -247,7 +247,7 @@ export default function UniversitiesIndex({ universities }: { universities: Univ
                                         href={link.url}
                                         dangerouslySetInnerHTML={{ __html: link.label }}
                                         className={`px-4 py-2 rounded-xl text-xs font-bold transition shadow-xs ${link.active
-                                            ? 'bg-indigo-600 text-white'
+                                            ? 'bg-primary-600 text-white'
                                             : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
                                             }`}
                                     />

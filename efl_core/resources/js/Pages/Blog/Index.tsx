@@ -22,7 +22,7 @@ export default function BlogIndex({ posts }: any) {
                                     {post.image ? (
                                         <img src={post.image} alt={post.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
                                     ) : (
-                                        <div className="w-full h-full bg-gradient-to-br from-[#0b1633] to-[#003da5] flex items-center justify-center text-white/80 text-xs font-black uppercase tracking-widest">Article</div>
+                                        <div className="w-full h-full bg-gradient-to-br from-[#072614] to-[#006828] flex items-center justify-center text-white/80 text-xs font-black uppercase tracking-widest">Article</div>
                                     )}
                                 </div>
                                 <div className="p-8 flex-grow flex flex-col">

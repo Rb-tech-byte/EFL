@@ -36,7 +36,7 @@ export default function EmailSettings({ settings }: { settings: any }) {
                                         id="mail_driver"
                                         value={data.mail_driver}
                                         onChange={(e) => setData('mail_driver', e.target.value)}
-                                        className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                                        className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-md shadow-sm"
                                     >
                                         <option value="smtp">SMTP</option>
                                         <option value="sendmail">Sendmail</option>
@@ -101,7 +101,7 @@ export default function EmailSettings({ settings }: { settings: any }) {
                                         id="mail_encryption"
                                         value={data.mail_encryption}
                                         onChange={(e) => setData('mail_encryption', e.target.value)}
-                                        className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                                        className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-md shadow-sm"
                                     >
                                         <option value="tls">TLS</option>
                                         <option value="ssl">SSL</option>

@@ -152,7 +152,7 @@ export default function UniversityShow({ university, programs, relatedUniversiti
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
                         {/* Left Column */}
                         <div>
-                            <h1 className="text-5xl font-serif font-bold text-[#0a1045] mb-6 leading-tight">
+                            <h1 className="text-5xl font-serif font-bold text-[#005020] mb-6 leading-tight">
                                 {university.name}
                             </h1>
 
@@ -242,7 +242,7 @@ export default function UniversityShow({ university, programs, relatedUniversiti
                                                     e.stopPropagation();
                                                     setVideoModalOpen(true);
                                                 }}
-                                                className="w-20 h-20 rounded-full bg-white text-blue-600 flex items-center justify-center shadow-2xl hover:scale-110 hover:bg-blue-600 hover:text-white transition-all duration-300"
+                                                className="w-20 h-20 rounded-full bg-white text-primary-600 flex items-center justify-center shadow-2xl hover:scale-110 hover:bg-blue-600 hover:text-white transition-all duration-300"
                                             >
                                                 <svg className="w-8 h-8 ml-1 fill-current" viewBox="0 0 24 24">
                                                     <path d="M8 5v14l11-7z" />
@@ -264,13 +264,13 @@ export default function UniversityShow({ university, programs, relatedUniversiti
                             <div className="grid grid-cols-2 gap-4 mt-6">
                                 <Link
                                     href="/apply"
-                                    className="bg-[#0a1045] text-white text-center py-4 px-6 rounded-lg font-semibold hover:bg-blue-900 transition-colors shadow-sm"
+                                    className="bg-[#005020] text-white text-center py-4 px-6 rounded-lg font-semibold hover:bg-blue-900 transition-colors shadow-sm"
                                 >
                                     Apply Now
                                 </Link>
                                 <Link
                                     href={`/appointments?university=${encodeURIComponent(university.name)}`}
-                                    className="bg-white text-[#0a1045] text-center py-4 px-6 rounded-lg font-semibold border-2 border-[#0a1045] hover:bg-gray-50 transition-colors shadow-sm"
+                                    className="bg-white text-[#005020] text-center py-4 px-6 rounded-lg font-semibold border-2 border-[#005020] hover:bg-gray-50 transition-colors shadow-sm"
                                 >
                                     Ask an Advisor
                                 </Link>
@@ -289,7 +289,7 @@ export default function UniversityShow({ university, programs, relatedUniversiti
                                 key={tab.id}
                                 onClick={() => setActiveTab(tab.id)}
                                 className={`py-4 px-2 font-semibold text-sm border-b-2 transition-colors ${activeTab === tab.id
-                                    ? 'border-blue-600 text-blue-600'
+                                    ? 'border-blue-600 text-primary-600'
                                     : 'border-transparent text-gray-600 hover:text-gray-900'
                                     }`}
                             >
@@ -413,7 +413,7 @@ export default function UniversityShow({ university, programs, relatedUniversiti
                                                 <div className="flex-grow">
                                                     <h3 className="text-xl font-bold text-gray-900 mb-2">{story.title}</h3>
                                                     <p className="text-gray-600 mb-3 line-clamp-2">{story.description}</p>
-                                                    <Link href="#" className="text-blue-600 font-semibold text-sm hover:text-blue-700">
+                                                    <Link href="#" className="text-primary-600 font-semibold text-sm hover:text-blue-700">
                                                         Read more →
                                                     </Link>
                                                 </div>
@@ -458,12 +458,12 @@ export default function UniversityShow({ university, programs, relatedUniversiti
                                         {uni.logo ? (
                                             <img src={uni.logo} alt={uni.name} className="w-16 h-16 object-contain" />
                                         ) : (
-                                            <div className="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center text-2xl font-bold text-blue-600">
+                                            <div className="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center text-2xl font-bold text-primary-600">
                                                 {uni.name.charAt(0)}
                                             </div>
                                         )}
                                         <div>
-                                            <h3 className="font-bold text-gray-900 group-hover:text-blue-600 transition-colors">
+                                            <h3 className="font-bold text-gray-900 group-hover:text-primary-600 transition-colors">
                                                 {uni.name}
                                             </h3>
                                             <p className="text-sm text-gray-500">{uni.country}</p>

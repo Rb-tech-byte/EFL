@@ -120,7 +120,7 @@ export default function PostIndex({ posts }: { posts: any }) {
                                 <div className="flex gap-3 justify-end">
                                     <button
                                         onClick={() => openEditModal(row)}
-                                        className="text-indigo-600 hover:text-indigo-900 font-semibold"
+                                        className="text-primary-600 hover:text-primary-900 font-semibold"
                                     >
                                         Edit
                                     </button>
@@ -161,7 +161,7 @@ export default function PostIndex({ posts }: { posts: any }) {
                                 <InputLabel htmlFor="status" value="Status" />
                                 <select
                                     id="status"
-                                    className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                                    className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-md shadow-sm"
                                     value={data.status}
                                     onChange={(e) => setData('status', e.target.value)}
                                     required

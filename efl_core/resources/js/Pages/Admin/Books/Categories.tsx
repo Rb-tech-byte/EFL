@@ -89,7 +89,7 @@ export default function AdminBookCategories({ categories }: any) {
                                     <tr key={category.id} className="hover:bg-gray-50 transition-colors">
                                         <td className="px-6 py-4">
                                             <div className="flex items-center gap-3">
-                                                <div className="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600 text-xl">
+                                                <div className="w-10 h-10 rounded-xl bg-primary-50 flex items-center justify-center text-primary-600 text-xl">
                                                     {category.icon || 'CAT'}
                                                 </div>
                                                 <div>
@@ -109,7 +109,7 @@ export default function AdminBookCategories({ categories }: any) {
                                             <div className="flex items-center justify-end gap-3">
                                                 <button
                                                     onClick={() => openEditModal(category)}
-                                                    className="text-indigo-600 hover:text-indigo-900 text-sm font-bold"
+                                                    className="text-primary-600 hover:text-primary-900 text-sm font-bold"
                                                 >
                                                     Edit
                                                 </button>
@@ -156,7 +156,7 @@ export default function AdminBookCategories({ categories }: any) {
                             <InputLabel htmlFor="description" value="Description" />
                             <textarea
                                 id="description"
-                                className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-xl shadow-sm"
+                                className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-xl shadow-sm"
                                 rows={3}
                                 value={data.description}
                                 onChange={(e) => setData('description', e.target.value)}
@@ -209,7 +209,7 @@ export default function AdminBookCategories({ categories }: any) {
 
                     <div className="mt-10 flex justify-end gap-3 border-t pt-6">
                         <SecondaryButton onClick={() => setShowModal(false)} className="px-6">Cancel</SecondaryButton>
-                        <PrimaryButton disabled={processing} className="px-8 bg-indigo-600 hover:bg-indigo-700">
+                        <PrimaryButton disabled={processing} className="px-8 bg-primary-600 hover:bg-primary-700">
                             {editingCategory ? 'Update Category' : 'Create Category'}
                         </PrimaryButton>
                     </div>

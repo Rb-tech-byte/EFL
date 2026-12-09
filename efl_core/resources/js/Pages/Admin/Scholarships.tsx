@@ -144,7 +144,7 @@ export default function Scholarships({ scholarships, universities }: { scholarsh
                                                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{scholarship.study_level}</td>
                                                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{scholarship.deadline}</td>
                                                 <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                                                    <button onClick={() => openEditModal(scholarship)} className="text-indigo-600 hover:text-indigo-900 mr-4">Edit</button>
+                                                    <button onClick={() => openEditModal(scholarship)} className="text-primary-600 hover:text-primary-900 mr-4">Edit</button>
                                                     <button onClick={() => openDeleteModal(scholarship)} className="text-red-600 hover:text-red-900">Delete</button>
                                                 </td>
                                             </tr>
@@ -183,7 +183,7 @@ export default function Scholarships({ scholarships, universities }: { scholarsh
                                 id="university_id"
                                 value={data.university_id}
                                 onChange={(e) => setData('university_id', e.target.value)}
-                                className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                                className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-md shadow-sm"
                             >
                                 <option value="">Select University</option>
                                 {universities.map((uni) => (
@@ -199,7 +199,7 @@ export default function Scholarships({ scholarships, universities }: { scholarsh
                                 id="study_level"
                                 value={data.study_level}
                                 onChange={(e) => setData('study_level', e.target.value)}
-                                className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                                className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-md shadow-sm"
                             >
                                 <option value="">Select Level</option>
                                 <option value="Undergraduate">Undergraduate</option>
@@ -216,7 +216,7 @@ export default function Scholarships({ scholarships, universities }: { scholarsh
                                 id="funding_type"
                                 value={data.funding_type}
                                 onChange={(e) => setData('funding_type', e.target.value)}
-                                className="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                                className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-md shadow-sm"
                             >
                                 <option value="">Select Funding</option>
                                 <option value="Full Funded">Full Funded</option>
