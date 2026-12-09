@@ -78,8 +78,8 @@ export default function Contact() {
                                         <span className="mt-1 w-2 h-2 rounded-full bg-primary-600 flex-shrink-0"></span>
                                         <div>
                                             <div className="font-bold text-slate-900">Email Admissions</div>
-                                            <a href="mailto:hello@libertystudyabroad.com" className="text-primary-600 font-bold hover:underline">
-                                                hello@libertystudyabroad.com
+                                            <a href="mailto:info@libertystudyabroad.com" className="text-primary-600 font-bold hover:underline">
+                                                info@libertystudyabroad.com
                                             </a>
                                         </div>
                                     </div>
@@ -88,8 +88,13 @@ export default function Contact() {
                                         <span className="mt-1 w-2 h-2 rounded-full bg-emerald-600 flex-shrink-0"></span>
                                         <div>
                                             <div className="font-bold text-slate-900">WhatsApp Hotline</div>
-                                            <a href="https://wa.me/255747003357" target="_blank" rel="noopener noreferrer" className="text-emerald-600 font-bold hover:underline">
-                                                +255 747 003 357
+                                            <a
+                                                href="https://wa.me/255774059981?text=Hello%20Liberty%20Study%20Abroad%2C%20I%20would%20like%20admissions%20guidance."
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="text-emerald-600 font-bold hover:underline"
+                                            >
+                                                +255 774 059 981
                                             </a>
                                         </div>
                                     </div>

@@ -58,8 +58,8 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                   ],
         contact_title: footer?.contact_title || 'Contact & Support',
         office_address: footer?.office_address || 'Knowledge City & Global Admissions Center',
-        contact_email: footer?.contact_email || 'hello@libertystudyabroad.com',
-        whatsapp_number: footer?.whatsapp_number || '+255 747 003 357',
+        contact_email: footer?.contact_email || 'info@libertystudyabroad.com',
+        whatsapp_number: footer?.whatsapp_number || '+255 774 059 981',
         whatsapp_prefill:
             footer?.whatsapp_prefill || 'Hello Liberty Study Abroad, I would like admissions guidance.',
         whatsapp_widget_enabled: footer?.whatsapp_widget_enabled ?? true,

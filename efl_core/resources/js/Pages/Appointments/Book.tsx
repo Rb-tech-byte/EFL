@@ -406,7 +406,7 @@ export default function BookAppointment({
                                     <p className="font-bold mb-1">Need Immediate Assistance?</p>
                                     <p className="text-slate-600 mb-2">Our advisors are available via WhatsApp for fast questions.</p>
                                     <a
-                                        href="https://wa.me/255747003357"
+                                        href="https://wa.me/255774059981?text=Hello%20Liberty%20Study%20Abroad%2C%20I%20would%20like%20admissions%20guidance."
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="inline-flex items-center gap-1.5 font-bold text-primary-700 hover:text-primary-900"

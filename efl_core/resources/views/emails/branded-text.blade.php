@@ -32,4 +32,4 @@ Note: {{ $footnote }}
 Liberty Study Abroad Consultancy
 P.O. Box 20833, Dar-es-salaam, Tanzania | T: +255 774 059981
 Website: {{ rtrim(config('app.url', 'https://libertystudyabroad.com'), '/') }}
-Email: info@libertystudyabroad.com | WhatsApp: +255 747 003 357
+Email: info@libertystudyabroad.com | WhatsApp: +255 774 059 981

@@ -380,7 +380,7 @@ export default function FooterSettings({ footerConfig }: { footerConfig: FooterC
                                         value={data.whatsapp_number}
                                         onChange={(e) => setData('whatsapp_number', e.target.value)}
                                         className="mt-1 block w-full"
-                                        placeholder="+255 747 003 357"
+                                        placeholder="+255 774 059 981"
                                     />
                                     {cleanWhatsappDigits && (
                                         <p className="text-[11px] text-gray-500 mt-1">

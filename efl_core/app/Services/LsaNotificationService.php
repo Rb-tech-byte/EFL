@@ -25,8 +25,8 @@ class LsaNotificationService
     public const BRAND_NAME = 'Liberty Study Abroad Consultancy';
     public const BRAND_SHORT = 'Liberty Study Abroad';
     public const BRAND_TAGLINE = 'DREAM • PLAN • STUDY • ACHIEVE';
-    public const BRAND_PHONE = '+255 774 059981';
-    public const BRAND_WHATSAPP = '+255 747 003 357';
+    public const BRAND_PHONE = '+255 774 059 981';
+    public const BRAND_WHATSAPP = '+255 774 059 981';
     public const BRAND_EMAIL = 'info@libertystudyabroad.com';
 
     /**

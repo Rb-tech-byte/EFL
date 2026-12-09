@@ -45,7 +45,7 @@ export default function SMSSettings({
     });
 
     const testSmsForm = useForm({
-        test_phone: '+255747003357',
+        test_phone: '+255774059981',
         test_message:
             'Your Liberty Study Abroad Consultancy SMS notifications are active. Track your application anytime in your student portal.',
     });
@@ -203,7 +203,7 @@ export default function SMSSettings({
                                         LSA Branded SMS Format Preview
                                     </div>
                                     <div className="text-xs text-gray-700 font-mono bg-white p-3 rounded-lg border border-primary-100 leading-relaxed">
-                                        {senderPrefix} Congratulations Amina! Your application (LSA-00017) for BSc Computer Science has been ACCEPTED. Log in to your portal or WhatsApp +255 747 003 357 for offer &amp; visa next steps.
+                                        {senderPrefix} Congratulations Amina! Your application (LSA-00017) for BSc Computer Science has been ACCEPTED. Log in to your portal or WhatsApp +255 774 059 981 for offer &amp; visa next steps.
                                     </div>
                                 </div>
 
@@ -232,7 +232,7 @@ export default function SMSSettings({
                                         value={testSmsForm.data.test_phone}
                                         onChange={(e) => testSmsForm.setData('test_phone', e.target.value)}
                                         className="mt-1 block w-full"
-                                        placeholder="+255747003357"
+                                        placeholder="+255774059981"
                                         required
                                     />
                                     <InputError message={testSmsForm.errors.test_phone} className="mt-1" />

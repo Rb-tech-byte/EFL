@@ -162,7 +162,7 @@ class SeoMeta
             ],
             '/contact' => [
                 'title' => "Contact Liberty Study Abroad Admissions Team | {$siteName}",
-                'description' => 'Reach Liberty Study Abroad Consultancy via email, WhatsApp (+255 747 003 357), or inquiry form for fast admissions and visa assistance.',
+                'description' => 'Reach Liberty Study Abroad Consultancy via email (info@libertystudyabroad.com), WhatsApp (+255 774 059 981), or inquiry form for fast admissions and visa assistance.',
             ],
         ];
 
@@ -294,14 +294,14 @@ class SeoMeta
             'logo' => $logoUrl,
             'image' => $siteUrl . '/icons/og-image.png',
             'description' => self::DEFAULT_DESCRIPTION,
-            'email' => 'hello@libertystudyabroad.com',
-            'telephone' => '+255747003357',
+            'email' => 'info@libertystudyabroad.com',
+            'telephone' => '+255774059981',
             'areaServed' => 'Worldwide',
             'contactPoint' => [[
                 '@type' => 'ContactPoint',
-                'telephone' => '+255747003357',
+                'telephone' => '+255774059981',
                 'contactType' => 'admissions',
-                'email' => 'hello@libertystudyabroad.com',
+                'email' => 'info@libertystudyabroad.com',
                 'availableLanguage' => ['English'],
             ]],
             'knowsAbout' => [

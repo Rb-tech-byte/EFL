@@ -254,7 +254,7 @@ class EmailNotificationsAndEventLogsTest extends TestCase
 
         $this->actingAs($admin)
             ->post(route('admin.settings.sms.test'), [
-                'test_phone' => '+255747003357',
+                'test_phone' => '+255774059981',
                 'test_message' => 'Test alert from LSA',
             ])
             ->assertRedirect()
@@ -263,7 +263,7 @@ class EmailNotificationsAndEventLogsTest extends TestCase
         $this->assertDatabaseHas('notification_logs', [
             'channel' => 'sms',
             'event_type' => 'test_sms',
-            'recipient' => '+255747003357',
+            'recipient' => '+255774059981',
         ]);
     }
 }

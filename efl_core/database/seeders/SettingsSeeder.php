@@ -15,7 +15,7 @@ class SettingsSeeder extends Seeder
             ['key' => 'site_description', 'value' => 'Your gateway to quality education worldwide', 'category' => 'system', 'type' => 'textarea'],
             ['key' => 'site_logo', 'value' => '/images/logo-mark.png', 'category' => 'system', 'type' => 'text'],
             ['key' => 'site_favicon', 'value' => '/favicon.ico', 'category' => 'system', 'type' => 'text'],
-            ['key' => 'contact_email', 'value' => 'hello@libertystudyabroad.com', 'category' => 'system', 'type' => 'text'],
+            ['key' => 'contact_email', 'value' => 'info@libertystudyabroad.com', 'category' => 'system', 'type' => 'text'],
             ['key' => 'support_email', 'value' => 'support@libertystudyabroad.com', 'category' => 'system', 'type' => 'text'],
             ['key' => 'timezone', 'value' => 'UTC', 'category' => 'system', 'type' => 'text'],
             ['key' => 'date_format', 'value' => 'Y-m-d', 'category' => 'system', 'type' => 'text'],

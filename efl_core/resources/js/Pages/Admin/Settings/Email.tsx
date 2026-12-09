@@ -579,7 +579,7 @@ export default function EmailSettings({
                                         Every email uses multipart <strong>HTML + Plain-Text</strong> templates with LSA Forest Green &amp; Gold branding, structured status badges, detail summaries, and verified contact headers.
                                     </p>
                                     <p className="text-[11px] text-emerald-200/90 pt-1">
-                                        P.O. Box 20833, Dar-es-salaam, Tanzania &bull; T: +255 774 059981 &bull; WhatsApp: +255 747 003 357
+                                        P.O. Box 20833, Dar-es-salaam, Tanzania &bull; T: +255 774 059 981 &bull; WhatsApp: +255 774 059 981
                                     </p>
                                 </div>
                             </div>

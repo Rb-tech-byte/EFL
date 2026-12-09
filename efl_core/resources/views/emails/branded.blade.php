@@ -137,7 +137,7 @@
                                 &nbsp;|&nbsp;
                                 Email: <a href="mailto:info@libertystudyabroad.com" style="color:#006828;text-decoration:none;font-weight:600;">info@libertystudyabroad.com</a>
                                 &nbsp;|&nbsp;
-                                WhatsApp: <a href="https://wa.me/255747003357" style="color:#006828;text-decoration:none;font-weight:600;">+255 747 003 357</a>
+                                WhatsApp: <a href="https://wa.me/255774059981?text=Hello%20Liberty%20Study%20Abroad%2C%20I%20would%20like%20admissions%20guidance." style="color:#006828;text-decoration:none;font-weight:600;">+255 774 059 981</a>
                             </p>
                             <p style="margin:0;font-size:11px;color:#94a3b8;">
                                 This official notification was sent by Liberty Study Abroad Consultancy. Please keep your reference number for all admissions correspondence.

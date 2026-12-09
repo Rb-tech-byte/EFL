@@ -524,7 +524,7 @@ class PublicController extends Controller
                 ],
                 [
                     'heading' => 'How to Apply',
-                    'body' => 'Send your CV and a short note about the role you are interested in via our Contact page or email hello@libertystudyabroad.com.',
+                    'body' => 'Send your CV and a short note about the role you are interested in via our Contact page or email info@libertystudyabroad.com.',
                     'bullets' => [
                         'Include your relevant education or counseling background',
                         'Highlight regional markets or languages you support',
