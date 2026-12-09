@@ -35,7 +35,7 @@ class FooterCms
                 ['label' => 'Help Center & FAQs', 'href' => '/faq', 'highlight' => false],
             ],
             'contact_title' => 'Contact & Support',
-            'office_address' => 'Knowledge City & Global Admissions Center',
+            'office_address' => '196 Undali st, Upanga, Dar Es salaam',
             'contact_email' => 'info@libertystudyabroad.com',
             'whatsapp_number' => '+255 774 059 981',
             'whatsapp_prefill' => 'Hello Liberty Study Abroad, I would like admissions guidance.',

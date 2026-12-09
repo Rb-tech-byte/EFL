@@ -10,6 +10,16 @@ export default function Contact() {
     const pageProps = usePage().props as any;
     const authUser = pageProps.auth?.user;
     const flash = pageProps.flash || {};
+    const footer = pageProps.footer || {};
+
+    const contactTitle = footer.contact_title || 'Contact & Support';
+    const officeAddress = footer.office_address || '196 Undali st, Upanga, Dar Es salaam';
+    const contactEmail = footer.contact_email || 'info@libertystudyabroad.com';
+    const whatsappNumber = footer.whatsapp_number || '+255 774 059 981';
+    const whatsappPrefill =
+        footer.whatsapp_prefill || 'Hello Liberty Study Abroad, I would like admissions guidance.';
+    const whatsappDigits = whatsappNumber.replace(/[^0-9]/g, '') || '255774059981';
+    const whatsappUrl = `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(whatsappPrefill)}`;
 
     const { data, setData, post, processing, errors, reset } = useForm({
         name: authUser?.name || '',
@@ -63,40 +73,31 @@ export default function Contact() {
                         {/* Contact Info Cards */}
                         <div className="space-y-6">
                             <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm space-y-6">
-                                <h3 className="text-xl font-bold text-slate-900">Direct Contact</h3>
-                                
-                                <div className="space-y-4 text-xs text-slate-600">
+                                <h3 className="text-xl font-bold text-slate-900">{contactTitle}</h3>
+
+                                <div className="space-y-4 text-sm text-slate-600">
                                     <div className="flex items-start gap-3">
-                                        <span className="mt-1 w-2 h-2 rounded-full bg-primary-600 flex-shrink-0"></span>
-                                        <div>
-                                            <div className="font-bold text-slate-900">Main Office</div>
-                                            <p>Knowledge City &amp; Global Admissions Hub</p>
-                                        </div>
+                                        <span className="mt-1.5 w-2 h-2 rounded-full bg-primary-600 flex-shrink-0"></span>
+                                        <p className="font-medium text-slate-700">{officeAddress}</p>
                                     </div>
 
                                     <div className="flex items-start gap-3">
-                                        <span className="mt-1 w-2 h-2 rounded-full bg-primary-600 flex-shrink-0"></span>
-                                        <div>
-                                            <div className="font-bold text-slate-900">Email Admissions</div>
-                                            <a href="mailto:info@libertystudyabroad.com" className="text-primary-600 font-bold hover:underline">
-                                                info@libertystudyabroad.com
-                                            </a>
-                                        </div>
+                                        <span className="mt-1.5 w-2 h-2 rounded-full bg-primary-600 flex-shrink-0"></span>
+                                        <a href={`mailto:${contactEmail}`} className="text-primary-600 font-bold hover:underline break-all">
+                                            {contactEmail}
+                                        </a>
                                     </div>
 
                                     <div className="flex items-start gap-3">
-                                        <span className="mt-1 w-2 h-2 rounded-full bg-emerald-600 flex-shrink-0"></span>
-                                        <div>
-                                            <div className="font-bold text-slate-900">WhatsApp Hotline</div>
-                                            <a
-                                                href="https://wa.me/255774059981?text=Hello%20Liberty%20Study%20Abroad%2C%20I%20would%20like%20admissions%20guidance."
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="text-emerald-600 font-bold hover:underline"
-                                            >
-                                                +255 774 059 981
-                                            </a>
-                                        </div>
+                                        <span className="mt-1.5 w-2 h-2 rounded-full bg-emerald-600 flex-shrink-0"></span>
+                                        <a
+                                            href={whatsappUrl}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="text-emerald-600 font-bold hover:underline"
+                                        >
+                                            {whatsappNumber}
+                                        </a>
                                     </div>
                                 </div>
                             </div>

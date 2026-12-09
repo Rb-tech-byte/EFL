@@ -57,7 +57,7 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                       { label: 'Help Center & FAQs', href: '/faq', highlight: false },
                   ],
         contact_title: footer?.contact_title || 'Contact & Support',
-        office_address: footer?.office_address || 'Knowledge City & Global Admissions Center',
+        office_address: footer?.office_address || '196 Undali st, Upanga, Dar Es salaam',
         contact_email: footer?.contact_email || 'info@libertystudyabroad.com',
         whatsapp_number: footer?.whatsapp_number || '+255 774 059 981',
         whatsapp_prefill:
