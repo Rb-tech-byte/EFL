@@ -8,10 +8,8 @@ export default function PublicLayout({ children }: PropsWithChildren) {
     const { auth, menuItems, settings, footer, basePath = '' } = usePage().props as any;
     const [scrolled, setScrolled] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-    const [resourcesOpen, setResourcesOpen] = useState(false);
     const [academicsOpen, setAcademicsOpen] = useState(false);
 
-    const resourcesTimeoutRef = useRef<NodeJS.Timeout | null>(null);
     const academicsTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
     const systemSettings = settings?.system || {};
@@ -100,17 +98,6 @@ export default function PublicLayout({ children }: PropsWithChildren) {
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
-
-    const handleResourcesEnter = () => {
-        if (resourcesTimeoutRef.current) clearTimeout(resourcesTimeoutRef.current);
-        setResourcesOpen(true);
-    };
-
-    const handleResourcesLeave = () => {
-        resourcesTimeoutRef.current = setTimeout(() => {
-            setResourcesOpen(false);
-        }, 150);
-    };
 
     const handleAcademicsEnter = () => {
         if (academicsTimeoutRef.current) clearTimeout(academicsTimeoutRef.current);
@@ -208,97 +195,6 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                                             <div className="text-white">Short Courses</div>
                                             <div className="text-[11px] text-slate-300 font-normal mt-0.5">Fast Certifications</div>
                                         </Link>
-                                    </div>
-                                )}
-                            </div>
-
-                            {/* Resources Dropdown (Community, Living & Expert Advice) */}
-                            <div
-                                className="relative h-full flex items-center"
-                                onMouseEnter={handleResourcesEnter}
-                                onMouseLeave={handleResourcesLeave}
-                            >
-                                <button
-                                    onClick={() => setResourcesOpen(!resourcesOpen)}
-                                    className="px-3 py-2 text-xs font-black uppercase tracking-wider text-gray-300 hover:text-white transition-colors flex items-center gap-1.5 rounded-xl hover:bg-white/5"
-                                >
-                                    <span>Resources</span>
-                                    <svg className={`w-3.5 h-3.5 transition-transform duration-200 ${resourcesOpen ? 'rotate-180 text-amber-400' : 'text-gray-400'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
-                                    </svg>
-                                </button>
-
-                                {resourcesOpen && (
-                                    <div className="absolute top-[85%] left-1/2 -translate-x-1/2 w-[620px] xl:w-[680px] bg-[#072614] rounded-3xl shadow-[0_30px_90px_rgba(4,23,12,0.9)] p-8 border border-white/15 border-t-2 border-t-secondary-400 z-50 animate-fade-in">
-                                        <div className="grid grid-cols-3 gap-6">
-                                            
-                                            {/* Column 1: Community */}
-                                            <div>
-                                                <h4 className="text-[11px] font-black text-secondary-400 uppercase tracking-[0.2em] mb-4 px-1">Community</h4>
-                                                <ul className="space-y-3.5 text-xs">
-                                                    <li>
-                                                        <Link href="/blog" className="text-slate-100 hover:text-secondary-300 font-bold transition-all flex items-center group gap-2.5">
-                                                            <span className="w-1.5 h-1.5 rounded-full bg-secondary-400/50 group-hover:bg-secondary-400 group-hover:scale-150 transition-all"></span>
-                                                            <span>Student Stories</span>
-                                                        </Link>
-                                                    </li>
-                                                    <li>
-                                                        <Link href="/success-center" className="text-slate-100 hover:text-secondary-300 font-bold transition-all flex items-center group gap-2.5">
-                                                            <span className="w-1.5 h-1.5 rounded-full bg-secondary-400/50 group-hover:bg-secondary-400 group-hover:scale-150 transition-all"></span>
-                                                            <span>Ambassadors</span>
-                                                        </Link>
-                                                    </li>
-                                                    <li>
-                                                        <Link href="/universities" className="text-slate-100 hover:text-secondary-300 font-bold transition-all flex items-center group gap-2.5">
-                                                            <span className="w-1.5 h-1.5 rounded-full bg-secondary-400/50 group-hover:bg-secondary-400 group-hover:scale-150 transition-all"></span>
-                                                            <span>Alumni Network</span>
-                                                        </Link>
-                                                    </li>
-                                                </ul>
-                                            </div>
-
-                                            {/* Column 2: Living */}
-                                            <div>
-                                                <h4 className="text-[11px] font-black text-secondary-400 uppercase tracking-[0.2em] mb-4 px-1">Living</h4>
-                                                <ul className="space-y-3.5 text-xs">
-                                                    <li>
-                                                        <Link href="/success-center" className="text-slate-100 hover:text-secondary-300 font-bold transition-all flex items-center group gap-2.5">
-                                                            <span className="w-1.5 h-1.5 rounded-full bg-secondary-400/50 group-hover:bg-secondary-400 group-hover:scale-150 transition-all"></span>
-                                                            <span>Accommodations</span>
-                                                        </Link>
-                                                    </li>
-                                                    <li>
-                                                        <Link href="/scholarships" className="text-slate-100 hover:text-secondary-300 font-bold transition-all flex items-center group gap-2.5">
-                                                            <span className="w-1.5 h-1.5 rounded-full bg-secondary-400/50 group-hover:bg-secondary-400 group-hover:scale-150 transition-all"></span>
-                                                            <span>Cost of Living</span>
-                                                        </Link>
-                                                    </li>
-                                                    <li>
-                                                        <Link href="/faq" className="text-slate-100 hover:text-secondary-300 font-bold transition-all flex items-center group gap-2.5">
-                                                            <span className="w-1.5 h-1.5 rounded-full bg-secondary-400/50 group-hover:bg-secondary-400 group-hover:scale-150 transition-all"></span>
-                                                            <span>Safety & Wellness</span>
-                                                        </Link>
-                                                    </li>
-                                                </ul>
-                                            </div>
-
-                                            {/* Column 3: Expert Advice Sidecard */}
-                                            <div className="p-5 rounded-2xl bg-[#0d3b21] border border-primary-500/40 flex flex-col justify-between items-start group hover:bg-[#13522e] transition-all">
-                                                <div>
-                                                    <span className="text-[10px] font-black text-secondary-400 uppercase tracking-widest mb-2 block">Expert Advice</span>
-                                                    <h5 className="font-black text-white text-sm leading-snug mb-1.5">Academic Excellence awaits.</h5>
-                                                    <p className="text-xs text-slate-200 leading-relaxed">Book a free consultation session with our senior counselors.</p>
-                                                </div>
-                                                <Link
-                                                    href="/appointments"
-                                                    className="mt-4 px-4 py-2 bg-secondary-400 hover:bg-secondary-300 text-navy-950 font-black text-xs uppercase tracking-wider rounded-xl transition-all shadow-md flex items-center gap-1.5"
-                                                >
-                                                    <span>Book Now</span>
-                                                    <span>→</span>
-                                                </Link>
-                                            </div>
-
-                                        </div>
                                     </div>
                                 )}
                             </div>
@@ -414,40 +310,40 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                         <div>
                             <div className="text-[10px] uppercase text-secondary-400 tracking-widest font-black px-2 mb-2">Academics &amp; Admissions</div>
                             <div className="space-y-1">
-                                <Link href="/universities" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
+                                <Link href={resolveHref('/universities')} onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
                                     Partner Universities
                                 </Link>
-                                <Link href="/programs" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
+                                <Link href={resolveHref('/programs')} onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
                                     Degree Programs
                                 </Link>
-                                <Link href="/scholarships" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
+                                <Link href={resolveHref('/scholarships')} onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
                                     Scholarships &amp; Grants
                                 </Link>
-                                <Link href="/short-courses" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
+                                <Link href={resolveHref('/short-courses')} onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
                                     Short Courses
                                 </Link>
                             </div>
                         </div>
 
                         <div className="pt-2 border-t border-white/10">
-                            <div className="text-[10px] uppercase text-secondary-400 tracking-widest font-black px-2 mb-2">Resources &amp; Living</div>
+                            <div className="text-[10px] uppercase text-secondary-400 tracking-widest font-black px-2 mb-2">Student Life</div>
                             <div className="space-y-1">
-                                <Link href="/blog" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
+                                <Link href={resolveHref('/stories')} onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
                                     Student Stories
                                 </Link>
-                                <Link href="/success-center" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
-                                    Ambassadors &amp; Success
+                                <Link href={resolveHref('/ambassadors')} onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
+                                    Ambassadors
                                 </Link>
-                                <Link href="/universities" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
+                                <Link href={resolveHref('/alumni')} onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
                                     Alumni Network
                                 </Link>
-                                <Link href="/housing" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
+                                <Link href={resolveHref('/housing')} onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
                                     Accommodations
                                 </Link>
-                                <Link href="/cost-of-living" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
+                                <Link href={resolveHref('/cost-of-living')} onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
                                     Cost of Living
                                 </Link>
-                                <Link href="/safety" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
+                                <Link href={resolveHref('/safety')} onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
                                     Safety &amp; Wellness
                                 </Link>
                             </div>
@@ -456,13 +352,13 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                         <div className="pt-2 border-t border-white/10">
                             <div className="text-[10px] uppercase text-secondary-400 tracking-widest font-black px-2 mb-2">Store &amp; Advisory</div>
                             <div className="space-y-1.5">
-                                <Link href="/shop" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
+                                <Link href={resolveHref('/shop')} onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
                                     Book Shop
                                 </Link>
-                                <Link href="/appointments" onClick={() => setMobileMenuOpen(false)} className="block px-3.5 py-2.5 rounded-xl bg-secondary-400/15 border border-secondary-400/30 text-secondary-300 hover:bg-secondary-400/25 transition font-black">
+                                <Link href={resolveHref('/appointments')} onClick={() => setMobileMenuOpen(false)} className="block px-3.5 py-2.5 rounded-xl bg-secondary-400/15 border border-secondary-400/30 text-secondary-300 hover:bg-secondary-400/25 transition font-black">
                                     Ask Advisor (Book Now)
                                 </Link>
-                                <Link href="/contact" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
+                                <Link href={resolveHref('/contact')} onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">
                                     Contact Admissions
                                 </Link>
                             </div>
@@ -472,7 +368,7 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                     <div className="pt-6 border-t border-white/10 space-y-3 mt-6">
                         {auth.user ? (
                             <Link
-                                href="/dashboard"
+                                href={resolveHref('/dashboard')}
                                 onClick={() => setMobileMenuOpen(false)}
                                 className="block w-full text-center py-3 bg-primary-600 text-white text-xs font-black uppercase tracking-wider rounded-xl shadow-lg"
                             >
@@ -481,14 +377,14 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                         ) : (
                             <div className="space-y-2">
                                 <Link
-                                    href="/login"
+                                    href={resolveHref('/login')}
                                     onClick={() => setMobileMenuOpen(false)}
                                     className="block w-full text-center py-2.5 text-xs font-black uppercase tracking-wider text-white border border-white/20 rounded-xl hover:bg-white/5 transition"
                                 >
                                     Log in
                                 </Link>
                                 <Link
-                                    href="/register"
+                                    href={resolveHref('/register')}
                                     onClick={() => setMobileMenuOpen(false)}
                                     className="block w-full text-center py-2.5 bg-secondary-400 text-navy-950 text-xs font-black uppercase tracking-wider rounded-xl shadow-lg hover:bg-secondary-300 transition"
                                 >
