@@ -251,6 +251,9 @@ Route::middleware('auth')->group(function () {
         Route::get('settings/homepage', [\App\Http\Controllers\Admin\SettingsController::class, 'homepage'])->name('admin.settings.homepage');
         Route::post('settings/homepage', [\App\Http\Controllers\Admin\SettingsController::class, 'updateHomepage'])->name('admin.settings.homepage.update');
 
+        Route::get('settings/footer', [\App\Http\Controllers\Admin\SettingsController::class, 'footer'])->name('admin.settings.footer');
+        Route::post('settings/footer', [\App\Http\Controllers\Admin\SettingsController::class, 'updateFooter'])->name('admin.settings.footer.update');
+
         // Menu Management Routes
         Route::get('menu', [\App\Http\Controllers\Admin\MenuController::class, 'index'])->name('admin.menu.index');
         Route::post('menu', [\App\Http\Controllers\Admin\MenuController::class, 'store'])->name('admin.menu.store');

@@ -48,6 +48,7 @@ export default function AuthenticatedLayout({ header, children }: any) {
                         { name: 'Chat Messenger', href: '/admin/settings/chat' },
                         { name: 'Firebase', href: '/admin/settings/firebase' },
                         { name: 'Homepage', href: '/admin/settings/homepage' },
+                        { name: 'Footer CMS', href: '/admin/settings/footer' },
                     ]
                 },
             ];

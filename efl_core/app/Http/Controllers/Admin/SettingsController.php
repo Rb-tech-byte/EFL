@@ -390,4 +390,90 @@ class SettingsController extends Controller
 
         return back()->with('success', 'Language settings updated successfully');
     }
+
+    /**
+     * Display Footer CMS settings
+     */
+    public function footer()
+    {
+        return Inertia::render('Admin/Settings/Footer', [
+            'footerConfig' => \App\Support\FooterCms::all(),
+        ]);
+    }
+
+    /**
+     * Update Footer CMS settings
+     */
+    public function updateFooter(Request $request)
+    {
+        $validated = $request->validate([
+            'brand_name' => 'required|string|max:120',
+            'brand_subtitle' => 'nullable|string|max:120',
+            'brand_description' => 'nullable|string|max:600',
+            'platform_title' => 'required|string|max:100',
+            'platform_links' => 'array|max:20',
+            'platform_links.*.label' => 'required|string|max:100',
+            'platform_links.*.href' => 'required|string|max:255',
+            'resources_title' => 'required|string|max:100',
+            'resources_links' => 'array|max:20',
+            'resources_links.*.label' => 'required|string|max:100',
+            'resources_links.*.href' => 'required|string|max:255',
+            'resources_links.*.highlight' => 'nullable|boolean',
+            'contact_title' => 'required|string|max:100',
+            'office_address' => 'nullable|string|max:255',
+            'contact_email' => 'nullable|email|max:255',
+            'whatsapp_number' => 'nullable|string|max:50',
+            'whatsapp_prefill' => 'nullable|string|max:300',
+            'whatsapp_widget_enabled' => 'nullable|boolean',
+            'whatsapp_widget_label' => 'nullable|string|max:80',
+            'cta_label' => 'nullable|string|max:100',
+            'cta_href' => 'nullable|string|max:255',
+            'social_links' => 'nullable|array',
+            'social_links.facebook' => 'nullable|string|max:255',
+            'social_links.instagram' => 'nullable|string|max:255',
+            'social_links.linkedin' => 'nullable|string|max:255',
+            'social_links.twitter' => 'nullable|string|max:255',
+            'social_links.youtube' => 'nullable|string|max:255',
+            'copyright_text' => 'nullable|string|max:255',
+            'legal_links' => 'array|max:10',
+            'legal_links.*.label' => 'required|string|max:100',
+            'legal_links.*.href' => 'required|string|max:255',
+        ]);
+
+        // Sanitize all link hrefs against javascript:/data: schemes
+        foreach (['platform_links', 'resources_links', 'legal_links'] as $group) {
+            if (isset($validated[$group]) && is_array($validated[$group])) {
+                $validated[$group] = array_values(array_map(function ($item) {
+                    $item['href'] = \App\Support\FooterCms::sanitizeHref($item['href'] ?? '/');
+                    if (array_key_exists('highlight', $item)) {
+                        $item['highlight'] = (bool) $item['highlight'];
+                    }
+                    return $item;
+                }, $validated[$group]));
+            }
+        }
+
+        if (isset($validated['cta_href'])) {
+            $validated['cta_href'] = \App\Support\FooterCms::sanitizeHref($validated['cta_href']);
+        }
+
+        if (isset($validated['social_links']) && is_array($validated['social_links'])) {
+            foreach ($validated['social_links'] as $network => $url) {
+                $url = trim((string) $url);
+                $validated['social_links'][$network] = ($url !== '' && preg_match('/^https?:\/\//i', $url)) ? $url : '';
+            }
+        }
+
+        foreach ($validated as $key => $value) {
+            $isJson = is_array($value);
+            $type = $isJson ? 'json' : (is_bool($value) ? 'boolean' : 'text');
+            $storedValue = $isJson
+                ? json_encode($value, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
+                : (is_bool($value) ? ($value ? 'true' : 'false') : (string) ($value ?? ''));
+
+            Setting::set("footer_{$key}", $storedValue, 'footer', $type);
+        }
+
+        return back()->with('success', 'Footer CMS settings updated successfully.');
+    }
 }

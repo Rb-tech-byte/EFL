@@ -1,1 +1,0 @@
-import{b as n,j as r}from"./app-CiZxzpDK.js";function p({variant:a="mark",className:o="w-10 h-10 rounded-xl",alt:s="Liberty Study Abroad Consultancy",...t}){const e=`${n()?.props?.basePath||""}${a==="full"?"/images/logo.png":"/images/logo-mark.png"}`;return r.jsx("img",{src:e,alt:s,className:`object-contain bg-white shadow-sm ring-1 ring-black/10 ${o}`,...t})}export{p as A};

@@ -53,6 +53,7 @@ class HandleInertiaRequests extends Middleware
             'settings' => [
                 'system' => $systemSettings,
             ],
+            'footer' => \App\Support\FooterCms::all(),
         ];
     }
 }
