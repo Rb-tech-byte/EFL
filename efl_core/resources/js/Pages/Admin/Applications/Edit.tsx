@@ -155,7 +155,7 @@ export default function Edit({ application, users, programs }: any) {
 
                         {/* Top Card: Status & Program */}
                         <div className="bg-primary-50/50 p-6 rounded-2xl border border-primary-100 space-y-4">
-                            <h3 className="font-bold text-lg text-indigo-900 border-b border-primary-100 pb-2">1. Application Status & Program Assignment</h3>
+                            <h3 className="font-bold text-lg text-primary-900 border-b border-primary-100 pb-2">1. Application Status & Program Assignment</h3>
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                                 <div>
                                     <InputLabel htmlFor="applicant" value="Applicant (User)" />

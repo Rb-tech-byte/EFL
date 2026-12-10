@@ -79,7 +79,7 @@ export default function Applications({ applications }: any) {
                                                     <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
                                                         ${app.status === 'accepted' ? 'bg-green-100 text-green-800' :
                                                             app.status === 'rejected' ? 'bg-red-100 text-red-800' :
-                                                                app.status === 'submitted' ? 'bg-blue-100 text-blue-800' :
+                                                                app.status === 'submitted' ? 'bg-primary-100 text-primary-800' :
                                                                     app.status === 'under_review' ? 'bg-yellow-100 text-yellow-800' :
                                                                         'bg-gray-100 text-gray-800'}`}>
                                                         {app.status_label}
@@ -88,7 +88,7 @@ export default function Applications({ applications }: any) {
                                                 <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-2">
                                                     <Link
                                                         href={app.program_id ? route('application.create', { program_id: app.program_id }) : route('application.edit', app.id)}
-                                                        className="inline-flex items-center px-3 py-1.5 bg-primary-50 border border-primary-200 text-primary-700 hover:bg-indigo-100 rounded-md text-xs font-bold transition shadow-sm"
+                                                        className="inline-flex items-center px-3 py-1.5 bg-primary-50 border border-primary-200 text-primary-700 hover:bg-primary-100 rounded-md text-xs font-bold transition shadow-sm"
                                                     >
                                                         Edit / Continue
                                                     </Link>
@@ -121,7 +121,7 @@ export default function Applications({ applications }: any) {
                                     className="h-16 w-auto object-contain"
                                 />
                                 <div className="text-left sm:text-right">
-                                    <span className={`px-2.5 py-1 text-xs font-bold rounded-full ${previewApp.status === 'accepted' ? 'bg-green-100 text-green-800' : 'bg-blue-100 text-blue-800'}`}>{previewApp.status_label}</span>
+                                    <span className={`px-2.5 py-1 text-xs font-bold rounded-full ${previewApp.status === 'accepted' ? 'bg-green-100 text-green-800' : 'bg-primary-100 text-primary-800'}`}>{previewApp.status_label}</span>
                                     <p className="text-xs text-gray-500 mt-1">Ref: LSA-APP-{String(previewApp.id).padStart(4, '0')}</p>
                                 </div>
                             </div>
@@ -148,7 +148,7 @@ export default function Applications({ applications }: any) {
                                                         <button
                                                             type="button"
                                                             onClick={() => setDocModal({ show: true, title: 'Passport Document', url: previewApp.data.passport_path || previewApp.data.passport_file_path })}
-                                                            className="px-3 py-1.5 bg-primary-50 hover:bg-indigo-100 text-primary-700 font-bold text-xs rounded-md border border-primary-200 transition cursor-pointer flex items-center gap-1"
+                                                            className="px-3 py-1.5 bg-primary-50 hover:bg-primary-100 text-primary-700 font-bold text-xs rounded-md border border-primary-200 transition cursor-pointer flex items-center gap-1"
                                                         >
                                                             Preview Document
                                                         </button>
@@ -161,7 +161,7 @@ export default function Applications({ applications }: any) {
                                                         <button
                                                             type="button"
                                                             onClick={() => setDocModal({ show: true, title: 'Academic Transcripts', url: previewApp.data.transcript_path || previewApp.data.transcript_file_path })}
-                                                            className="px-3 py-1.5 bg-primary-50 hover:bg-indigo-100 text-primary-700 font-bold text-xs rounded-md border border-primary-200 transition cursor-pointer flex items-center gap-1"
+                                                            className="px-3 py-1.5 bg-primary-50 hover:bg-primary-100 text-primary-700 font-bold text-xs rounded-md border border-primary-200 transition cursor-pointer flex items-center gap-1"
                                                         >
                                                             Preview Document
                                                         </button>

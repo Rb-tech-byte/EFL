@@ -160,8 +160,8 @@ export default function Users({ users }: { users: any[] }) {
                                                 </td>
                                                 <td className="px-6 py-4 whitespace-nowrap">
                                                     <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full capitalize 
-                                                        ${user.role === 'admin' ? 'bg-purple-100 text-purple-800' :
-                                                            user.role === 'staff' ? 'bg-blue-100 text-blue-800' :
+                                                        ${user.role === 'admin' ? 'bg-secondary-100 text-secondary-800' :
+                                                            user.role === 'staff' ? 'bg-primary-100 text-primary-800' :
                                                                 user.role === 'author' ? 'bg-orange-100 text-orange-800' :
                                                                     'bg-green-100 text-green-800'}`}>
                                                         {user.role === 'staff' ? 'Counsellor' : user.role}

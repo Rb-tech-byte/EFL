@@ -171,14 +171,14 @@ export default function PaymentIndex({ payments, stats }: { payments: any; stats
             name: 'Transactions',
             value: stats.successful_count,
             icon: <CheckCircleIcon className="w-6 h-6 text-primary-600" />,
-            bgColor: 'bg-blue-50',
+            bgColor: 'bg-primary-50',
             label: 'Successful payments',
         },
         {
             name: 'Waiting',
             value: stats.pending_count,
-            icon: <ArrowPathIcon className="w-6 h-6 text-purple-600" />,
-            bgColor: 'bg-purple-50',
+            icon: <ArrowPathIcon className="w-6 h-6 text-secondary-600" />,
+            bgColor: 'bg-secondary-50',
             label: 'Pending approval',
         },
     ];

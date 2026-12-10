@@ -73,7 +73,7 @@ export default function SystemSettings({ settings }: { settings: any }) {
                                                 type="file"
                                                 id="site_logo_file"
                                                 onChange={(e) => setData('site_logo_file', e.target.files ? e.target.files[0] : null)}
-                                                className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary-50 file:text-primary-700 hover:file:bg-indigo-100"
+                                                className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary-50 file:text-primary-700 hover:file:bg-primary-100"
                                                 accept="image/*"
                                             />
                                             <p className="text-xs text-gray-500 mt-2">Uploading will override URL</p>
@@ -106,7 +106,7 @@ export default function SystemSettings({ settings }: { settings: any }) {
                                                 type="file"
                                                 id="site_favicon_file"
                                                 onChange={(e) => setData('site_favicon_file', e.target.files ? e.target.files[0] : null)}
-                                                className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary-50 file:text-primary-700 hover:file:bg-indigo-100"
+                                                className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary-50 file:text-primary-700 hover:file:bg-primary-100"
                                                 accept="image/*"
                                             />
                                             <p className="text-xs text-gray-500 mt-2">Uploading will override URL</p>

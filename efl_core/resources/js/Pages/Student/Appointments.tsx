@@ -38,7 +38,7 @@ export default function StudentAppointments({ appointments, consultants }: { app
             accessor: 'consultant.name',
             render: (row: any) => (
                 <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center text-primary-700 font-bold text-xs">
+                    <div className="w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center text-primary-700 font-bold text-xs">
                         {row.consultant?.name?.charAt(0) || '?'}
                     </div>
                     <span className="font-medium">{row.consultant?.name || 'Technical Support'}</span>
@@ -83,7 +83,7 @@ export default function StudentAppointments({ appointments, consultants }: { app
                     </div>
                     <PrimaryButton
                         onClick={() => setShowBookingModal(true)}
-                        className="shadow-lg shadow-indigo-100 py-3 px-6"
+                        className="shadow-lg shadow-primary-100 py-3 px-6"
                     >
                         Book New Session
                     </PrimaryButton>
@@ -113,18 +113,18 @@ export default function StudentAppointments({ appointments, consultants }: { app
                     </div>
 
                     <div className="space-y-6">
-                        <div className="bg-gradient-to-br from-indigo-600 to-violet-700 rounded-[2rem] p-8 text-white shadow-xl shadow-indigo-100">
+                        <div className="bg-gradient-to-br from-primary-600 to-secondary-700 rounded-[2rem] p-8 text-white shadow-xl shadow-primary-100">
                             <h3 className="text-xl font-bold mb-4">Quick Tip</h3>
-                            <p className="text-indigo-50 leading-relaxed mb-6">
+                            <p className="text-primary-50 leading-relaxed mb-6">
                                 Prepare your academic transcripts and identity documents before your session for a more productive discussion.
                             </p>
                             <div className="bg-white/10 rounded-2xl p-4 backdrop-blur-sm border border-white/20">
-                                <div className="text-sm font-medium text-indigo-100 opacity-80 uppercase tracking-wider mb-2">Support Available</div>
+                                <div className="text-sm font-medium text-primary-100 opacity-80 uppercase tracking-wider mb-2">Support Available</div>
                                 <div className="flex items-center gap-3">
 
                                     <div>
                                         <div className="font-bold">24/7 Academic Support</div>
-                                        <div className="text-xs text-indigo-200">Via messaging portal</div>
+                                        <div className="text-xs text-primary-200">Via messaging portal</div>
                                     </div>
                                 </div>
                             </div>
@@ -243,7 +243,7 @@ export default function StudentAppointments({ appointments, consultants }: { app
                         </SecondaryButton>
                         <PrimaryButton
                             disabled={processing}
-                            className="rounded-xl px-8 h-12 shadow-lg shadow-indigo-100"
+                            className="rounded-xl px-8 h-12 shadow-lg shadow-primary-100"
                         >
                             Request Booking
                         </PrimaryButton>

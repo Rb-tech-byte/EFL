@@ -253,7 +253,7 @@ export default function Show({ application }: any) {
                                     <div><span className="font-semibold text-gray-700">Completion Year:</span> {appData.completion_year || 'N/A'}</div>
                                     <div>
                                         <span className="font-semibold text-gray-700">GPA / Grade / Marks:</span>{' '}
-                                        <span className="font-bold text-indigo-900 bg-primary-50 px-2.5 py-0.5 rounded border border-primary-200">
+                                        <span className="font-bold text-primary-900 bg-primary-50 px-2.5 py-0.5 rounded border border-primary-200">
                                             {appData.gpa || 'N/A'} {appData.max_scale && appData.max_scale !== 'N/A' ? `(Scale: ${appData.max_scale})` : ''}
                                         </span>
                                     </div>
@@ -268,7 +268,7 @@ export default function Show({ application }: any) {
 
                             <div className="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
                                 <h4 className="font-bold text-sm uppercase tracking-wider text-gray-800 border-b pb-2 mb-4">Statement of Purpose</h4>
-                                <div className="p-4 bg-blue-50/40 rounded-r-xl border-l-4 border-[#006828]">
+                                <div className="p-4 bg-primary-50/40 rounded-r-xl border-l-4 border-[#006828]">
                                     <p className="text-sm text-gray-800 whitespace-pre-wrap leading-relaxed">{appData.statement || 'No statement provided.'}</p>
                                 </div>
                             </div>

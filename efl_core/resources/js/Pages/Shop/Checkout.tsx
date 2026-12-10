@@ -119,7 +119,7 @@ export default function Checkout({ cart, coupon }: any) {
                                             className="hidden"
                                         />
                                         <div className="w-12 h-8 bg-white rounded border border-gray-100 flex items-center justify-center shadow-sm">
-                                            <span className="text-[10px] font-black text-blue-800 italic">PayPal</span>
+                                            <span className="text-[10px] font-black text-primary-800 italic">PayPal</span>
                                         </div>
                                         <div>
                                             <p className="font-bold text-gray-900 text-sm">PayPal</p>

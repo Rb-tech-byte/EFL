@@ -1,7 +1,7 @@
 @php
     $badgeStyles = match ($badgeTone ?? 'green') {
         'gold'  => 'background-color:#fef3c7;color:#92400e;border:1px solid #f5b82e;',
-        'blue'  => 'background-color:#dbeafe;color:#1e40af;border:1px solid #93c5fd;',
+        'blue'  => 'background-color:#eefaf2;color:#005020;border:1px solid #7adba0;',
         'red'   => 'background-color:#fee2e2;color:#991b1b;border:1px solid #fca5a5;',
         'slate' => 'background-color:#f1f5f9;color:#334155;border:1px solid #cbd5e1;',
         default => 'background-color:#d8f8e0;color:#005020;border:1px solid #86efac;',

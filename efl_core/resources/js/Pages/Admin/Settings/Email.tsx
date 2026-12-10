@@ -277,13 +277,13 @@ export default function EmailSettings({
         }
         if (channel === 'sms') {
             return (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-800 border border-blue-200">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-primary-50 text-primary-800 border border-primary-200">
                     <DevicePhoneMobileIcon className="w-3.5 h-3.5" /> SMS
                 </span>
             );
         }
         return (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-purple-50 text-purple-800 border border-purple-200">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-secondary-50 text-secondary-800 border border-secondary-200">
                 <ChatBubbleLeftRightIcon className="w-3.5 h-3.5" /> Message
             </span>
         );

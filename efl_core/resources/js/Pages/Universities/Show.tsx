@@ -155,7 +155,7 @@ export default function UniversityShow({ university, programs, relatedUniversiti
                                     <select
                                         value={selectedLevel}
                                         onChange={(e) => setSelectedLevel(e.target.value)}
-                                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                                     >
                                         <option>Undergraduate</option>
                                         <option>Graduate</option>
@@ -167,7 +167,7 @@ export default function UniversityShow({ university, programs, relatedUniversiti
                                     <select
                                         value={selectedIntake}
                                         onChange={(e) => setSelectedIntake(e.target.value)}
-                                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                                     >
                                         <option>Spring 2026</option>
                                         <option>Fall 2026</option>
@@ -178,7 +178,7 @@ export default function UniversityShow({ university, programs, relatedUniversiti
 
                             {/* Description */}
                             <div
-                                className="text-gray-600 leading-relaxed mb-6 prose prose-blue prose-sm max-w-none"
+                                className="text-gray-600 leading-relaxed mb-6 prose prose-emerald prose-a:text-primary-600 prose-sm max-w-none"
                                 dangerouslySetInnerHTML={{ __html: sanitizeHtml(university.description || `<p>${university.name} is a leading institution committed to academic excellence and innovation. We provide world-class education and research opportunities for international students.</p>`) }}
                             />
 
@@ -289,7 +289,7 @@ export default function UniversityShow({ university, programs, relatedUniversiti
                                 key={tab.id}
                                 onClick={() => setActiveTab(tab.id)}
                                 className={`py-4 px-2 font-semibold text-sm border-b-2 transition-colors ${activeTab === tab.id
-                                    ? 'border-blue-600 text-primary-600'
+                                    ? 'border-primary-600 text-primary-600'
                                     : 'border-transparent text-gray-600 hover:text-gray-900'
                                     }`}
                             >
@@ -412,7 +412,7 @@ export default function UniversityShow({ university, programs, relatedUniversiti
                                                 <div className="flex-grow">
                                                     <h3 className="text-xl font-bold text-gray-900 mb-2">{story.title}</h3>
                                                     <p className="text-gray-600 mb-3 line-clamp-2">{story.description}</p>
-                                                    <Link href="#" className="text-primary-600 font-semibold text-sm hover:text-blue-700">
+                                                    <Link href="#" className="text-primary-600 font-semibold text-sm hover:text-primary-700">
                                                         Read more →
                                                     </Link>
                                                 </div>
@@ -424,7 +424,7 @@ export default function UniversityShow({ university, programs, relatedUniversiti
                                 </div>
 
                                 {/* Services Section */}
-                                <div className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl p-8">
+                                <div className="bg-gradient-to-br from-primary-50 to-secondary-50 rounded-2xl p-8">
                                     <h3 className="text-2xl font-bold text-gray-900 mb-2 text-center">Student Services</h3>
                                     <p className="text-gray-600 text-center mb-8">
                                         Supporting you at every stage of your journey.
@@ -481,7 +481,7 @@ export default function UniversityShow({ university, programs, relatedUniversiti
                                             <span className="font-semibold">{uni.country}</span>
                                         </div>
                                     </div>
-                                    <button className="w-full bg-gray-100 text-gray-900 py-2 rounded-lg font-semibold group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                                    <button className="w-full bg-gray-100 text-gray-900 py-2 rounded-lg font-semibold group-hover:bg-primary-600 group-hover:text-white transition-colors">
                                         Learn more
                                     </button>
                                 </Link>

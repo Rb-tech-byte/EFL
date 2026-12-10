@@ -24,13 +24,13 @@ export default function EventShow({ event }: { event: any }) {
                 {/* Hero Header */}
                 <div className="bg-slate-900 pt-32 pb-64 relative overflow-hidden">
                     {/* Decorative Elements */}
-                    <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-600/20 rounded-full blur-[120px] -mr-64 -mt-64"></div>
-                    <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-purple-600/20 rounded-full blur-[120px] -ml-64 -mb-64"></div>
+                    <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary-600/20 rounded-full blur-[120px] -mr-64 -mt-64"></div>
+                    <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-secondary-600/20 rounded-full blur-[120px] -ml-64 -mb-64"></div>
 
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                         <div className="max-w-4xl">
                             <div className="flex flex-wrap items-center gap-4 mb-8">
-                                <span className="bg-blue-600/20 border border-blue-500/30 text-blue-400 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest backdrop-blur-sm">
+                                <span className="bg-primary-600/20 border border-primary-500/30 text-primary-400 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest backdrop-blur-sm">
                                     {event.type || 'Webinar'}
                                 </span>
                                 <div className="flex items-center text-slate-400 gap-2 text-sm font-medium">
@@ -43,7 +43,7 @@ export default function EventShow({ event }: { event: any }) {
                             </h1>
                             <div className="flex flex-wrap items-center gap-8 text-slate-300">
                                 <div className="flex items-center gap-3">
-                                    <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-blue-400 shadow-inner">
+                                    <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-primary-400 shadow-inner">
                                         <IconCalendar className="w-6 h-6" />
                                     </div>
                                     <div>
@@ -52,7 +52,7 @@ export default function EventShow({ event }: { event: any }) {
                                     </div>
                                 </div>
                                 <div className="flex items-center gap-3">
-                                    <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-purple-400 shadow-inner">
+                                    <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-secondary-400 shadow-inner">
                                         <IconClock className="w-6 h-6" />
                                     </div>
                                     <div>
@@ -79,12 +79,12 @@ export default function EventShow({ event }: { event: any }) {
                                 </div>
 
                                 <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8">
-                                    <div className="p-8 bg-blue-50/50 rounded-3xl border border-blue-100/50">
-                                        <h4 className="font-bold text-blue-900 mb-4 flex items-center gap-2">
+                                    <div className="p-8 bg-primary-50/50 rounded-3xl border border-primary-100/50">
+                                        <h4 className="font-bold text-primary-900 mb-4 flex items-center gap-2">
                                             <IconCheckCircle className="w-5 h-5" />
                                             What you'll learn
                                         </h4>
-                                        <ul className="space-y-3 text-sm text-blue-800 font-medium">
+                                        <ul className="space-y-3 text-sm text-primary-800 font-medium">
                                             <li>• Comprehensive university selection guide</li>
                                             <li>• Application process & documentation</li>
                                             <li>• Scholarship & funding opportunities</li>
@@ -97,7 +97,7 @@ export default function EventShow({ event }: { event: any }) {
                                         </h4>
                                         <div className="flex gap-2">
                                             {['Link', 'Twi', 'Fac'].map(s => (
-                                                <button key={s} className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-xs font-bold hover:border-blue-600 hover:text-primary-600 transition-all">
+                                                <button key={s} className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-xs font-bold hover:border-primary-600 hover:text-primary-600 transition-all">
                                                     {s}
                                                 </button>
                                             ))}
@@ -131,7 +131,7 @@ export default function EventShow({ event }: { event: any }) {
 
                         {/* Registration Sidebar */}
                         <div className="space-y-8">
-                            <div className="bg-white rounded-[3rem] p-10 shadow-2xl shadow-blue-200/50 border border-blue-50 sticky top-12">
+                            <div className="bg-white rounded-[3rem] p-10 shadow-2xl shadow-primary-200/50 border border-primary-50 sticky top-12">
                                 <h3 className="text-2xl font-bold text-slate-900 mb-2">Reserve your spot</h3>
                                 <p className="text-slate-500 text-sm mb-8 font-medium">Limited capacity available for this session.</p>
 
@@ -156,7 +156,7 @@ export default function EventShow({ event }: { event: any }) {
                                     <a
                                         href={event.link}
                                         target="_blank"
-                                        className="w-full py-5 bg-blue-600 text-white rounded-[1.5rem] font-bold text-center flex items-center justify-center gap-3 hover:bg-blue-700 hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-blue-500/30 group"
+                                        className="w-full py-5 bg-primary-600 text-white rounded-[1.5rem] font-bold text-center flex items-center justify-center gap-3 hover:bg-primary-700 hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-primary-500/30 group"
                                     >
                                         Register via External Link
                                         <IconArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -175,7 +175,7 @@ export default function EventShow({ event }: { event: any }) {
                             {/* Help Box */}
                             <div className="bg-[#072614] rounded-[2rem] p-8 text-white">
                                 <h4 className="font-bold text-xl mb-3">Need Help?</h4>
-                                <p className="text-indigo-200 text-sm leading-relaxed mb-6">
+                                <p className="text-primary-200 text-sm leading-relaxed mb-6">
                                     If you have trouble registering or accessing the event, contact our support team.
                                 </p>
                                 <a

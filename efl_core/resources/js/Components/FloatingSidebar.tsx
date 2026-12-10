@@ -379,7 +379,7 @@ export default function FloatingSidebar() {
                             {/* Captcha System */}
                             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
                                 <div className="flex items-center gap-2 bg-gray-100 dark:bg-gray-800 p-2 rounded-xl border border-gray-300 dark:border-gray-700">
-                                    <span className="font-mono text-xl font-bold tracking-widest text-primary-700 dark:text-indigo-400 bg-white dark:bg-gray-900 px-4 py-1.5 rounded-lg select-none line-through decoration-red-500 decoration-2">
+                                    <span className="font-mono text-xl font-bold tracking-widest text-primary-700 dark:text-primary-400 bg-white dark:bg-gray-900 px-4 py-1.5 rounded-lg select-none line-through decoration-red-500 decoration-2">
                                         {enquireCaptcha}
                                     </span>
                                     <button
@@ -686,7 +686,7 @@ export default function FloatingSidebar() {
                             {/* Captcha */}
                             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
                                 <div className="flex items-center gap-2 bg-[#04170c] p-2 rounded-lg border border-white/10">
-                                    <span className="font-mono text-xl font-bold tracking-widest text-cyan-400 bg-[#072614] px-4 py-1.5 rounded select-none line-through decoration-red-500 decoration-2">
+                                    <span className="font-mono text-xl font-bold tracking-widest text-primary-400 bg-[#072614] px-4 py-1.5 rounded select-none line-through decoration-red-500 decoration-2">
                                         {applyCaptcha}
                                     </span>
                                     <button

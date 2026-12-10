@@ -12,17 +12,17 @@ export default function AuthorEarnings({ stats, transactions, monthlyData }: any
             <div className="max-w-7xl mx-auto space-y-8 px-4 py-8">
                 {/* Header Summary */}
                 <div className="flex flex-col md:flex-row gap-6">
-                    <div className="flex-1 bg-gradient-to-br from-indigo-600 to-indigo-800 rounded-[2rem] p-8 text-white shadow-xl relative overflow-hidden">
+                    <div className="flex-1 bg-gradient-to-br from-primary-600 to-primary-800 rounded-[2rem] p-8 text-white shadow-xl relative overflow-hidden">
                         <div className="relative z-10">
-                            <p className="text-indigo-100 font-bold uppercase tracking-widest text-[10px] mb-2 opacity-80">Total Revenue</p>
+                            <p className="text-primary-100 font-bold uppercase tracking-widest text-[10px] mb-2 opacity-80">Total Revenue</p>
                             <h3 className="text-5xl font-black mb-6">${stats.total_earnings}</h3>
                             <div className="flex gap-4">
                                 <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 flex-1 border border-white/10">
-                                    <p className="text-[9px] font-black uppercase text-indigo-200 mb-1">Total Sales</p>
+                                    <p className="text-[9px] font-black uppercase text-primary-200 mb-1">Total Sales</p>
                                     <p className="text-xl font-black">{stats.total_sales}</p>
                                 </div>
                                 <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 flex-1 border border-white/10">
-                                    <p className="text-[9px] font-black uppercase text-indigo-200 mb-1">Growth</p>
+                                    <p className="text-[9px] font-black uppercase text-primary-200 mb-1">Growth</p>
                                     <p className="text-xl font-black">+12.5%</p>
                                 </div>
                             </div>
@@ -66,11 +66,11 @@ export default function AuthorEarnings({ stats, transactions, monthlyData }: any
                                 <div key={d.month} className="flex-1 flex flex-col items-center gap-4 group h-full justify-end">
                                     <div className="w-full relative flex items-end justify-center h-full">
                                         <div
-                                            className="w-full max-w-[40px] bg-primary-50 group-hover:bg-indigo-100 rounded-2xl transition-all duration-500 absolute bottom-0"
+                                            className="w-full max-w-[40px] bg-primary-50 group-hover:bg-primary-100 rounded-2xl transition-all duration-500 absolute bottom-0"
                                             style={{ height: '100%' }}
                                         ></div>
                                         <div
-                                            className="w-full max-w-[40px] bg-gradient-to-t from-indigo-600 to-indigo-400 rounded-2xl transition-all duration-700 relative z-10 shadow-lg shadow-indigo-600/20"
+                                            className="w-full max-w-[40px] bg-gradient-to-t from-primary-600 to-primary-400 rounded-2xl transition-all duration-700 relative z-10 shadow-lg shadow-primary-600/20"
                                             style={{ height: `${(d.earnings / maxMonthly) * 100}%` }}
                                         >
                                             <div className="absolute -top-12 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-[10px] font-black px-3 py-1.5 rounded-xl opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none whitespace-nowrap -translate-y-2 group-hover:translate-y-0">
@@ -90,11 +90,11 @@ export default function AuthorEarnings({ stats, transactions, monthlyData }: any
                         <div className="space-y-6 flex-1">
                             <div className="flex items-center justify-between p-4 rounded-2xl bg-white/5 border border-white/10">
                                 <div>
-                                    <p className="text-[9px] font-black text-indigo-300 uppercase tracking-widest mb-1">Market Commission</p>
+                                    <p className="text-[9px] font-black text-primary-300 uppercase tracking-widest mb-1">Market Commission</p>
                                     <p className="text-lg font-black">30%</p>
                                 </div>
                                 <div className="text-right">
-                                    <p className="text-[9px] font-black text-indigo-300 uppercase tracking-widest mb-1">Your Share</p>
+                                    <p className="text-[9px] font-black text-primary-300 uppercase tracking-widest mb-1">Your Share</p>
                                     <p className="text-lg font-black text-green-400">70%</p>
                                 </div>
                             </div>

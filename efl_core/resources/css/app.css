@@ -42,6 +42,6 @@
         @apply px-6 py-2.5 bg-gradient-to-r from-secondary-400 to-secondary-500 text-navy-950 font-bold rounded-full shadow-lg hover:shadow-secondary-500/35 hover:-translate-y-0.5 transition-all duration-300;
     }
     .markdown {
-        @apply prose prose-lg prose-blue max-w-none;
+        @apply prose prose-lg prose-emerald prose-a:text-primary-600 hover:prose-a:text-primary-700 max-w-none;
     }
 }

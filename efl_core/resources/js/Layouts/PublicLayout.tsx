@@ -225,7 +225,7 @@ export default function PublicLayout({ children }: PropsWithChildren) {
                                 title="Shopping Cart"
                             >
                                 {auth.cartCount > 0 && (
-                                    <span className="absolute -top-1 -right-1 w-4 h-4 bg-primary-500 rounded-full border-2 border-[#0f172a] text-[9px] text-white flex items-center justify-center font-black">
+                                    <span className="absolute -top-1 -right-1 w-4 h-4 bg-primary-500 rounded-full border-2 border-[#072614] text-[9px] text-white flex items-center justify-center font-black">
                                         {auth.cartCount}
                                     </span>
                                 )}

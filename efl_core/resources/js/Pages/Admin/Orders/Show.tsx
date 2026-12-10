@@ -70,7 +70,7 @@ export default function AdminOrderShow({ order }: any) {
                         <Card className="p-6">
                             <h3 className="text-lg font-bold text-gray-900 mb-6">Customer Information</h3>
                             <div className="flex items-center gap-4 mb-6">
-                                <div className="w-12 h-12 rounded-full bg-indigo-100 flex items-center justify-center text-primary-700 font-bold uppercase">
+                                <div className="w-12 h-12 rounded-full bg-primary-100 flex items-center justify-center text-primary-700 font-bold uppercase">
                                     {order.user.name.charAt(0)}
                                 </div>
                                 <div>
@@ -94,9 +94,9 @@ export default function AdminOrderShow({ order }: any) {
                             </div>
                         </Card>
 
-                        <div className="bg-primary-600 rounded-2xl p-6 text-white shadow-lg shadow-indigo-200">
+                        <div className="bg-primary-600 rounded-2xl p-6 text-white shadow-lg shadow-primary-200">
                             <h4 className="font-bold mb-2">Need to adjust this order?</h4>
-                            <p className="text-xs text-indigo-100 mb-4 opacity-80 leading-relaxed">
+                            <p className="text-xs text-primary-100 mb-4 opacity-80 leading-relaxed">
                                 Marketplace orders are processed through Stripe/PayPal. Refunds and cancellations should be managed via the payment gateway directly for security.
                             </p>
                             <PrimaryButton className="w-full bg-white text-primary-600 hover:bg-primary-50 justify-center">

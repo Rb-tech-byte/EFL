@@ -93,9 +93,9 @@ export default function StudentEvents({
 
     const getTypeColor = (type: string) => {
         switch (type) {
-            case 'webinar': return 'bg-indigo-100 text-indigo-800 border-primary-200';
+            case 'webinar': return 'bg-primary-100 text-primary-800 border-primary-200';
             case 'workshop': return 'bg-amber-100 text-amber-800 border-amber-200';
-            case 'campus_tour': return 'bg-purple-100 text-purple-800 border-purple-200';
+            case 'campus_tour': return 'bg-secondary-100 text-secondary-800 border-secondary-200';
             default: return 'bg-slate-100 text-slate-800 border-slate-200';
         }
     };
@@ -107,7 +107,7 @@ export default function StudentEvents({
             <div className="max-w-7xl mx-auto space-y-8 px-4 sm:px-6 lg:px-8 py-8">
 
                 {/* Hero Header Banner */}
-                <div className="bg-gradient-to-r from-[#005020] via-[#006828] to-indigo-900 rounded-3xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden">
+                <div className="bg-gradient-to-r from-[#005020] via-[#006828] to-primary-900 rounded-3xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden">
                     <div className="absolute inset-0 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px] opacity-10"></div>
                     <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
                         <div>

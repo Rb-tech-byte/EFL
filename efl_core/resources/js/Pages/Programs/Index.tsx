@@ -23,9 +23,9 @@ export default function ProgramsIndex({ programs, destinations, universitiesList
 
             {/* Hero Section */}
             <div className="relative bg-[#e0f2fe] pt-32 pb-24 overflow-hidden">
-                <div className="absolute inset-x-0 top-0 h-full bg-gradient-to-b from-purple-100 to-blue-50 opacity-70"></div>
-                <div className="absolute top-20 left-10 w-96 h-96 bg-blue-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
-                <div className="absolute bottom-10 right-10 w-96 h-96 bg-pink-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+                <div className="absolute inset-x-0 top-0 h-full bg-gradient-to-b from-secondary-100 to-primary-50 opacity-70"></div>
+                <div className="absolute top-20 left-10 w-96 h-96 bg-primary-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+                <div className="absolute bottom-10 right-10 w-96 h-96 bg-secondary-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
 
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
                     <h1 className="text-4xl md:text-6xl font-display font-bold text-[#005020] mb-8 leading-tight">
@@ -38,7 +38,7 @@ export default function ProgramsIndex({ programs, destinations, universitiesList
                         {/* Tabs */}
                         <div className="flex justify-center mb-6 space-x-2 bg-white inline-flex rounded-full p-1 shadow-sm">
                             <Link href="/universities" className="px-6 py-2 rounded-full text-gray-600 font-medium hover:bg-gray-50 transition">Universities</Link>
-                            <span className="px-6 py-2 bg-purple-100 text-[#005020] font-bold rounded-full">Subjects</span>
+                            <span className="px-6 py-2 bg-secondary-100 text-[#005020] font-bold rounded-full">Subjects</span>
                             <Link href="/scholarships" className="px-6 py-2 rounded-full text-gray-600 font-medium hover:bg-gray-50 transition">Scholarships</Link>
                         </div>
 
@@ -46,7 +46,7 @@ export default function ProgramsIndex({ programs, destinations, universitiesList
                             <div className="md:col-span-3">
                                 <label className="block text-sm font-semibold text-gray-800 mb-2">Study Destination *</label>
                                 <select
-                                    className="w-full rounded-lg border-gray-200 bg-white py-3 px-4 text-gray-700 focus:ring-2 focus:ring-blue-500 focus:border-transparent cursor-pointer"
+                                    className="w-full rounded-lg border-gray-200 bg-white py-3 px-4 text-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent cursor-pointer"
                                     value={data.destination}
                                     onChange={e => setData('destination', e.target.value)}
                                 >
@@ -59,7 +59,7 @@ export default function ProgramsIndex({ programs, destinations, universitiesList
                             <div className="md:col-span-4">
                                 <label className="block text-sm font-semibold text-gray-800 mb-2">Select University</label>
                                 <select
-                                    className="w-full rounded-lg border-gray-200 bg-white py-3 px-4 text-gray-700 focus:ring-2 focus:ring-blue-500 focus:border-transparent cursor-pointer"
+                                    className="w-full rounded-lg border-gray-200 bg-white py-3 px-4 text-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent cursor-pointer"
                                     value={data.university}
                                     onChange={e => setData('university', e.target.value)}
                                 >
@@ -72,7 +72,7 @@ export default function ProgramsIndex({ programs, destinations, universitiesList
                             <div className="md:col-span-3">
                                 <label className="block text-sm font-semibold text-gray-800 mb-2">Study Level</label>
                                 <select
-                                    className="w-full rounded-lg border-gray-200 bg-white py-3 px-4 text-gray-700 focus:ring-2 focus:ring-blue-500 focus:border-transparent cursor-pointer"
+                                    className="w-full rounded-lg border-gray-200 bg-white py-3 px-4 text-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent cursor-pointer"
                                     value={data.level}
                                     onChange={e => setData('level', e.target.value)}
                                 >
@@ -83,7 +83,7 @@ export default function ProgramsIndex({ programs, destinations, universitiesList
                                 </select>
                             </div>
                             <div className="md:col-span-2">
-                                <button type="submit" disabled={processing} className="w-full bg-[#005020] hover:bg-blue-900 text-white font-bold py-3 px-6 rounded-lg transition-colors">
+                                <button type="submit" disabled={processing} className="w-full bg-[#005020] hover:bg-primary-900 text-white font-bold py-3 px-6 rounded-lg transition-colors">
                                     Search
                                 </button>
                             </div>
@@ -105,7 +105,7 @@ export default function ProgramsIndex({ programs, destinations, universitiesList
                                 >
                                     {/* Card Header & Banner */}
                                     <div className="h-48 bg-slate-900 relative overflow-hidden">
-                                        <div className={`absolute inset-0 bg-gradient-to-br ${['from-indigo-600 to-blue-700', 'from-purple-600 to-pink-600', 'from-teal-600 to-emerald-600', 'from-amber-600 to-rose-600'][program.id % 4]} opacity-90 group-hover:scale-110 transition-transform duration-700`}></div>
+                                        <div className={`absolute inset-0 bg-gradient-to-br ${['from-primary-600 to-primary-700', 'from-secondary-600 to-secondary-600', 'from-teal-600 to-emerald-600', 'from-amber-600 to-rose-600'][program.id % 4]} opacity-90 group-hover:scale-110 transition-transform duration-700`}></div>
 
                                         {/* Floating Badge */}
                                         <div className="absolute inset-0 flex flex-col justify-between p-6">

@@ -177,7 +177,7 @@ export default function Messages({ messages, advisors, auth }: any) {
                                             <button onClick={() => setShowMobileDetail(false)} className="md:hidden text-gray-500 hover:bg-gray-100 p-2 rounded-full">
                                                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
                                             </button>
-                                            <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-500 to-purple-500 flex items-center justify-center text-white font-bold text-lg shadow">
+                                            <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-primary-500 to-secondary-500 flex items-center justify-center text-white font-bold text-lg shadow">
                                                 {selectedMessage.sender[0]}
                                             </div>
                                             <div>

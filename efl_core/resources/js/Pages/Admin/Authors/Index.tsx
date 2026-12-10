@@ -146,7 +146,7 @@ export default function AdminAuthorsIndex({ authors, users }: any) {
                                     <tr key={author.id} className="hover:bg-gray-50 transition-colors">
                                         <td className="px-6 py-4">
                                             <div className="flex items-center gap-3">
-                                                <div className="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center text-primary-700 font-bold border-2 border-white shadow-sm">
+                                                <div className="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center text-primary-700 font-bold border-2 border-white shadow-sm">
                                                     {author.name.charAt(0)}
                                                 </div>
                                                 <div>

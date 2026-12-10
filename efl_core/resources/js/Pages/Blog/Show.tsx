@@ -33,7 +33,7 @@ export default function PostShow({ post }: { post: any }) {
                     <div className="absolute bottom-0 left-0 w-full p-8 md:p-16">
                         <div className="max-w-4xl mx-auto">
                             <div className="flex items-center gap-4 mb-6">
-                                <span className="px-4 py-1.5 bg-blue-600/90 backdrop-blur text-white rounded-full text-xs font-bold uppercase tracking-widest shadow-lg">
+                                <span className="px-4 py-1.5 bg-primary-600/90 backdrop-blur text-white rounded-full text-xs font-bold uppercase tracking-widest shadow-lg">
                                     {post.category || 'Insights'}
                                 </span>
                                 <div className="flex items-center text-primary-100 gap-2 text-sm font-medium">
@@ -56,7 +56,7 @@ export default function PostShow({ post }: { post: any }) {
                             <div className="p-8 bg-slate-50 rounded-3xl border border-slate-100">
                                 <h3 className="text-sm font-bold text-slate-400 uppercase tracking-widest mb-6">Published by</h3>
                                 <div className="flex items-center gap-4 mb-4">
-                                    <div className="w-12 h-12 rounded-2xl bg-blue-600 flex items-center justify-center text-white font-bold text-xl">
+                                    <div className="w-12 h-12 rounded-2xl bg-primary-600 flex items-center justify-center text-white font-bold text-xl">
                                         {post.author?.name?.charAt(0) || 'L'}
                                     </div>
                                     <div>
@@ -69,7 +69,7 @@ export default function PostShow({ post }: { post: any }) {
                                 </p>
                                 <Link
                                     href="/contact"
-                                    className="w-full py-3 px-4 bg-white border border-slate-200 rounded-xl text-slate-700 font-bold text-sm hover:border-blue-600 hover:text-primary-600 transition-all flex items-center justify-center gap-2"
+                                    className="w-full py-3 px-4 bg-white border border-slate-200 rounded-xl text-slate-700 font-bold text-sm hover:border-primary-600 hover:text-primary-600 transition-all flex items-center justify-center gap-2"
                                 >
                                     <IconMail />
                                     Contact Team
@@ -85,7 +85,7 @@ export default function PostShow({ post }: { post: any }) {
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         aria-label="Share on Facebook"
-                                        className="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-600 hover:bg-blue-50 hover:text-primary-600 hover:border-blue-200 transition-all"
+                                        className="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-600 hover:bg-primary-50 hover:text-primary-600 hover:border-primary-200 transition-all"
                                     >
                                         <IconFacebook />
                                     </a>
@@ -94,7 +94,7 @@ export default function PostShow({ post }: { post: any }) {
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         aria-label="Share on Twitter"
-                                        className="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-600 hover:bg-blue-50 hover:text-blue-400 hover:border-blue-200 transition-all"
+                                        className="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-600 hover:bg-primary-50 hover:text-primary-400 hover:border-primary-200 transition-all"
                                     >
                                         <IconTwitter />
                                     </a>
@@ -103,7 +103,7 @@ export default function PostShow({ post }: { post: any }) {
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         aria-label="Share on LinkedIn"
-                                        className="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-600 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 transition-all"
+                                        className="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-600 hover:bg-primary-50 hover:text-primary-700 hover:border-primary-200 transition-all"
                                     >
                                         <IconLinkedin />
                                     </a>
@@ -159,9 +159,9 @@ export default function PostShow({ post }: { post: any }) {
                         <input
                             type="email"
                             placeholder="Your email address"
-                            className="flex-grow bg-white/10 border border-white/20 rounded-2xl px-6 py-4 text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+                            className="flex-grow bg-white/10 border border-white/20 rounded-2xl px-6 py-4 text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all"
                         />
-                        <button className="bg-blue-600 text-white font-bold px-8 py-4 rounded-2xl hover:bg-blue-700 transition-all shadow-xl shadow-blue-500/20 active:scale-95">
+                        <button className="bg-primary-600 text-white font-bold px-8 py-4 rounded-2xl hover:bg-primary-700 transition-all shadow-xl shadow-primary-500/20 active:scale-95">
                             Subscribe
                         </button>
                     </div>

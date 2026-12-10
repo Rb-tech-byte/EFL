@@ -232,7 +232,7 @@ export default function UniversitiesIndex({ universities }: { universities: Univ
                                             </Link>
                                             <Link
                                                 href={`/appointments?university=${encodeURIComponent(uni.name)}`}
-                                                className="py-2.5 px-3 bg-primary-50 hover:bg-indigo-100 text-primary-700 border border-primary-200 font-bold text-xs rounded-xl text-center transition"
+                                                className="py-2.5 px-3 bg-primary-50 hover:bg-primary-100 text-primary-700 border border-primary-200 font-bold text-xs rounded-xl text-center transition"
                                             >
                                                 Ask Advisor
                                             </Link>

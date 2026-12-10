@@ -5,8 +5,8 @@ import Card from '@/Components/Card';
 export default function AuthorDashboard({ stats, recentBooks, recentSales, recentReviews, authorStatus, auth }: any) {
     const statCards = [
         { name: 'My Total Earnings', value: `$${stats.total_earnings}`, icon: 'USD', color: 'from-green-500 to-emerald-600', description: 'Total lifetime earnings' },
-        { name: 'Active Inventory', value: stats.total_books, icon: 'CAT', color: 'from-blue-500 to-indigo-600', description: 'Books in your catalog' },
-        { name: 'Market Sales', value: stats.total_sales, icon: 'QTY', color: 'from-purple-500 to-violet-600', description: 'Total copies sold' },
+        { name: 'Active Inventory', value: stats.total_books, icon: 'CAT', color: 'from-primary-500 to-primary-600', description: 'Books in your catalog' },
+        { name: 'Market Sales', value: stats.total_sales, icon: 'QTY', color: 'from-secondary-500 to-secondary-600', description: 'Total copies sold' },
         { name: 'Reader Balance', value: stats.average_rating ? stats.average_rating : 'N/A', icon: 'AVG', color: 'from-amber-500 to-orange-600', description: 'Average reader rating' },
     ];
 
@@ -20,7 +20,7 @@ export default function AuthorDashboard({ stats, recentBooks, recentSales, recen
                     <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
                         <div>
                             <h1 className="text-3xl font-extrabold mb-2">Welcome back, {auth.user.name.split(' ')[0]}!</h1>
-                            <p className="text-indigo-100 opacity-90 max-w-xl">
+                            <p className="text-primary-100 opacity-90 max-w-xl">
                                 Your writing is making an impact! Here's how your shop is performing today.
                             </p>
                         </div>
@@ -36,7 +36,7 @@ export default function AuthorDashboard({ stats, recentBooks, recentSales, recen
                     </div>
                     {/* Decorative Background Elements */}
                     <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-white/5 rounded-full blur-3xl"></div>
-                    <div className="absolute bottom-0 left-0 -ml-16 -mb-16 w-48 h-48 bg-indigo-400/10 rounded-full blur-2xl"></div>
+                    <div className="absolute bottom-0 left-0 -ml-16 -mb-16 w-48 h-48 bg-primary-400/10 rounded-full blur-2xl"></div>
                 </div>
 
                 {/* Stats Grid */}
@@ -78,7 +78,7 @@ export default function AuthorDashboard({ stats, recentBooks, recentSales, recen
                                                 <div className="flex items-center gap-2 mt-1">
                                                     <span className="text-[10px] text-gray-400 font-medium">{sale.date}</span>
                                                     <span className="w-1 h-1 bg-gray-300 rounded-full"></span>
-                                                    <span className="text-[10px] text-indigo-500 font-bold uppercase">{sale.order_number}</span>
+                                                    <span className="text-[10px] text-primary-500 font-bold uppercase">{sale.order_number}</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -133,7 +133,7 @@ export default function AuthorDashboard({ stats, recentBooks, recentSales, recen
                     {/* Left Column: Reviews & Profile Info */}
                     <div className="space-y-8">
                         {/* Profile Completion / Status */}
-                        <div className="bg-gradient-to-br from-indigo-600 to-indigo-800 rounded-3xl p-6 text-white shadow-xl">
+                        <div className="bg-gradient-to-br from-primary-600 to-primary-800 rounded-3xl p-6 text-white shadow-xl">
                             <h3 className="text-lg font-black mb-4">Author Status</h3>
                             <div className="space-y-4">
                                 <div className="flex justify-between text-sm font-bold">
@@ -143,7 +143,7 @@ export default function AuthorDashboard({ stats, recentBooks, recentSales, recen
                                 <div className="h-3 bg-white/20 rounded-full overflow-hidden">
                                     <div className="h-full bg-white rounded-full" style={{ width: '85%' }}></div>
                                 </div>
-                                <p className="text-xs text-indigo-100 opacity-80 leading-relaxed">
+                                <p className="text-xs text-primary-100 opacity-80 leading-relaxed">
                                     Your profile is almost complete! Add more details to build trust with your readers.
                                 </p>
                                 <Link href="/author/profile" className="block text-center py-3 bg-white text-primary-600 rounded-2xl font-black text-sm hover:bg-primary-50 transition-colors">

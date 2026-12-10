@@ -47,7 +47,7 @@ export default function BecomeAuthor() {
                     </div>
                 </div>
 
-                <Card className="p-8 border-t-4 border-t-indigo-600">
+                <Card className="p-8 border-t-4 border-t-primary-600">
                     <h2 className="text-2xl font-bold text-gray-900 mb-6">Author Application</h2>
                     <form onSubmit={submit} className="space-y-6">
                         <div>

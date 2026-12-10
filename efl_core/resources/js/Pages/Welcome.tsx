@@ -260,7 +260,7 @@ export default function Welcome({ auth, universities, scholarships, hero, stats,
                     <div className="relative bg-[#f8fafc] rounded-[3rem] md:rounded-[4rem] p-10 md:p-16 shadow-2xl shadow-slate-200/50 border border-slate-100 overflow-hidden text-center">
                         {/* Decorative elements */}
                         <div className="absolute top-0 right-0 -mr-12 -mt-12 w-64 h-64 bg-primary-100/50 blur-[80px] rounded-full"></div>
-                        <div className="absolute bottom-0 left-0 -ml-12 -mb-12 w-64 h-64 bg-indigo-100/50 blur-[80px] rounded-full"></div>
+                        <div className="absolute bottom-0 left-0 -ml-12 -mb-12 w-64 h-64 bg-primary-100/50 blur-[80px] rounded-full"></div>
 
                         <div className="relative z-10 max-w-3xl mx-auto">
                             {!auth.user ? (
@@ -352,7 +352,7 @@ export default function Welcome({ auth, universities, scholarships, hero, stats,
 
                         <div className="flex-1 relative">
                             {/* Decorative Background for Image Grid */}
-                            <div className="absolute inset-0 bg-gradient-to-tr from-primary-100 to-indigo-100 rounded-[3rem] rotate-3 scale-105 opacity-50"></div>
+                            <div className="absolute inset-0 bg-gradient-to-tr from-primary-100 to-primary-100 rounded-[3rem] rotate-3 scale-105 opacity-50"></div>
 
                             <div className="relative grid grid-cols-2 gap-6 p-4">
                                 <div className="space-y-6 pt-16">

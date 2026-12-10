@@ -231,7 +231,7 @@ export default function MenuIndex({ menuItems }: { menuItems: MenuItem[] }) {
 
                                         {/* Add Column Form */}
                                         {selectedMenuItem === item.id && (
-                                            <div className="mb-4 p-3 bg-blue-50 rounded">
+                                            <div className="mb-4 p-3 bg-primary-50 rounded">
                                                 <form onSubmit={handleCreateColumn} className="grid grid-cols-4 gap-3">
                                                     <div className="col-span-2">
                                                         <InputLabel htmlFor="column_title" value="Column Title" />
@@ -273,7 +273,7 @@ export default function MenuIndex({ menuItems }: { menuItems: MenuItem[] }) {
                                                                     setSelectedColumn(column.id);
                                                                     linkForm.setData('menu_column_id', column.id);
                                                                 }}
-                                                                className="text-xs text-primary-600 hover:text-blue-800"
+                                                                className="text-xs text-primary-600 hover:text-primary-800"
                                                             >
                                                                 + Link
                                                             </button>

@@ -320,7 +320,7 @@ export default function Universities({ universities }: { universities: Universit
                                                 </td>
                                                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{uni.country}</td>
                                                 <td className="px-6 py-4 whitespace-nowrap">
-                                                    <span className={`px-2 py-1 text-xs font-semibold rounded-full ${uni.university_type === 'Private' ? 'bg-purple-100 text-purple-800' : 'bg-blue-100 text-blue-800'}`}>
+                                                    <span className={`px-2 py-1 text-xs font-semibold rounded-full ${uni.university_type === 'Private' ? 'bg-secondary-100 text-secondary-800' : 'bg-primary-100 text-primary-800'}`}>
                                                         {uni.university_type || 'Public'}
                                                     </span>
                                                 </td>
@@ -376,7 +376,7 @@ export default function Universities({ universities }: { universities: Universit
                                         <button
                                             type="button"
                                             onClick={closeModal}
-                                            className="rounded-md text-indigo-200 hover:text-white focus:outline-none focus:ring-2 focus:ring-white"
+                                            className="rounded-md text-primary-200 hover:text-white focus:outline-none focus:ring-2 focus:ring-white"
                                         >
                                             <span className="sr-only">Close panel</span>
                                             <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor">
@@ -385,7 +385,7 @@ export default function Universities({ universities }: { universities: Universit
                                         </button>
                                     </div>
                                     {editingUni && (
-                                        <p className="mt-2 text-sm text-indigo-100">
+                                        <p className="mt-2 text-sm text-primary-100">
                                             Editing: {editingUni.name}
                                         </p>
                                     )}
@@ -417,8 +417,8 @@ export default function Universities({ universities }: { universities: Universit
                                 <div className="flex-1 overflow-y-auto">
                                     <div className="px-6 py-6">
                                         {/* Tab Description */}
-                                        <div className="mb-6 rounded-lg bg-blue-50 border border-blue-200 p-4">
-                                            <p className="text-sm text-blue-800">
+                                        <div className="mb-6 rounded-lg bg-primary-50 border border-primary-200 p-4">
+                                            <p className="text-sm text-primary-800">
                                                 
                                                 {tabs.find(t => t.id === activeTab)?.description}
                                             </p>
@@ -629,7 +629,7 @@ export default function Universities({ universities }: { universities: Universit
                                                                     file:rounded-full file:border-0
                                                                     file:text-sm file:font-semibold
                                                                     file:bg-primary-50 file:text-primary-700
-                                                                    hover:file:bg-indigo-100"
+                                                                    hover:file:bg-primary-100"
                                                                     accept="image/*"
                                                                 />
                                                             </div>
@@ -671,7 +671,7 @@ export default function Universities({ universities }: { universities: Universit
                                                                     file:rounded-full file:border-0
                                                                     file:text-sm file:font-semibold
                                                                     file:bg-primary-50 file:text-primary-700
-                                                                    hover:file:bg-indigo-100"
+                                                                    hover:file:bg-primary-100"
                                                                     accept="image/*"
                                                                 />
                                                             </div>
@@ -709,7 +709,7 @@ export default function Universities({ universities }: { universities: Universit
                                                                         <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
                                                                         Live Video Preview Ready
                                                                     </span>
-                                                                    <a href={data.video_url} target="_blank" rel="noopener noreferrer" className="text-indigo-400 hover:underline">
+                                                                    <a href={data.video_url} target="_blank" rel="noopener noreferrer" className="text-primary-400 hover:underline">
                                                                         Test Link ↗
                                                                     </a>
                                                                 </div>

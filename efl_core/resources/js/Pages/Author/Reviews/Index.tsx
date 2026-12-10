@@ -34,8 +34,8 @@ export default function AuthorReviewsIndex({ reviews }: any) {
                                 </div>
 
                                 <div className="mb-6">
-                                    <p className="text-[10px] font-black text-indigo-400 uppercase tracking-tighter mb-1">Reviewed for</p>
-                                    <h4 className="text-sm font-black text-gray-700 underline decoration-indigo-200 underline-offset-4">{review.book_title}</h4>
+                                    <p className="text-[10px] font-black text-primary-400 uppercase tracking-tighter mb-1">Reviewed for</p>
+                                    <h4 className="text-sm font-black text-gray-700 underline decoration-primary-200 underline-offset-4">{review.book_title}</h4>
                                 </div>
 
                                 <div className="p-6 bg-gray-50 rounded-3xl relative">
@@ -77,7 +77,7 @@ export default function AuthorReviewsIndex({ reviews }: any) {
                                 href={link.url || '#'}
                                 preserveState
                                 className={`w-12 h-12 flex items-center justify-center rounded-2xl text-xs font-black transition-all border ${link.active
-                                        ? 'bg-primary-600 border-primary-600 text-white shadow-lg shadow-indigo-600/30'
+                                        ? 'bg-primary-600 border-primary-600 text-white shadow-lg shadow-primary-600/30'
                                         : link.url
                                             ? 'bg-white border-gray-200 text-gray-600 hover:border-primary-200 hover:text-primary-600'
                                             : 'bg-gray-100 border-transparent text-gray-300 cursor-not-allowed text-[10px]'

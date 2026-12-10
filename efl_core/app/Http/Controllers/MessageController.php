@@ -39,7 +39,7 @@ class MessageController extends Controller
                     'preview' => substr($msg->body, 0, 50) . '...',
                     'date' => $msg->created_at->diffForHumans(),
                     'is_read' => $msg->recipient_id === $user->id ? $msg->is_read : true,
-                    'bg_color' => 'bg-blue-100 text-blue-800', // Dynamic later
+                    'bg_color' => 'bg-primary-100 text-primary-800', // Dynamic later
                     'attachments' => $msg->attachments ?? [],
                     'replies' => $msg->replies->map(function ($reply) {
                         return [

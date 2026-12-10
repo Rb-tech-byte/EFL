@@ -214,7 +214,7 @@ export default function AdminBooksIndex({ books, authors, categories }: any) {
                                             <div className="flex items-center justify-end gap-3">
                                                 <button
                                                     onClick={() => togglePublish(book.id, book.status)}
-                                                    className={`px-3 py-1 rounded-lg text-xs font-bold transition-colors ${book.status === 'published' ? 'bg-amber-100 text-amber-700 hover:bg-amber-200' : 'bg-indigo-100 text-primary-700 hover:bg-indigo-200'
+                                                    className={`px-3 py-1 rounded-lg text-xs font-bold transition-colors ${book.status === 'published' ? 'bg-amber-100 text-amber-700 hover:bg-amber-200' : 'bg-primary-100 text-primary-700 hover:bg-primary-200'
                                                         }`}
                                                 >
                                                     {book.status === 'published' ? 'Unpublish' : 'Publish'}

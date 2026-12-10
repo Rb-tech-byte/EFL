@@ -162,7 +162,7 @@ export default function BookAppointment({
                                 {/* Step 1: Select Consultation Topic */}
                                 <div>
                                     <div className="flex items-center gap-3 mb-4">
-                                        <span className="w-8 h-8 rounded-full bg-primary-600 text-white flex items-center justify-center font-bold text-sm shadow-md shadow-indigo-200">1</span>
+                                        <span className="w-8 h-8 rounded-full bg-primary-600 text-white flex items-center justify-center font-bold text-sm shadow-md shadow-primary-200">1</span>
                                         <h3 className="text-xl font-bold text-slate-900">What would you like to discuss?</h3>
                                     </div>
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -188,7 +188,7 @@ export default function BookAppointment({
                                 {/* Step 2: Preferred Mode / Channel */}
                                 <div>
                                     <div className="flex items-center gap-3 mb-4">
-                                        <span className="w-8 h-8 rounded-full bg-primary-600 text-white flex items-center justify-center font-bold text-sm shadow-md shadow-indigo-200">2</span>
+                                        <span className="w-8 h-8 rounded-full bg-primary-600 text-white flex items-center justify-center font-bold text-sm shadow-md shadow-primary-200">2</span>
                                         <h3 className="text-xl font-bold text-slate-900">Choose Consultation Mode</h3>
                                     </div>
                                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -197,7 +197,7 @@ export default function BookAppointment({
                                                 key={ch.id}
                                                 onClick={() => handleChannelChange(ch.id)}
                                                 className={`p-3.5 rounded-2xl border-2 text-center transition-all cursor-pointer ${selectedChannel === ch.id
-                                                    ? 'border-primary-600 bg-primary-50/60 text-indigo-900 font-bold shadow-sm'
+                                                    ? 'border-primary-600 bg-primary-50/60 text-primary-900 font-bold shadow-sm'
                                                     : 'border-slate-200 hover:border-slate-300 text-slate-700'
                                                     }`}
                                             >
@@ -212,7 +212,7 @@ export default function BookAppointment({
                                 {/* Step 3: Date & Time Slot */}
                                 <div>
                                     <div className="flex items-center gap-3 mb-4">
-                                        <span className="w-8 h-8 rounded-full bg-primary-600 text-white flex items-center justify-center font-bold text-sm shadow-md shadow-indigo-200">3</span>
+                                        <span className="w-8 h-8 rounded-full bg-primary-600 text-white flex items-center justify-center font-bold text-sm shadow-md shadow-primary-200">3</span>
                                         <h3 className="text-xl font-bold text-slate-900">Select Date & Time Slot</h3>
                                     </div>
 
@@ -255,7 +255,7 @@ export default function BookAppointment({
                                 {/* Step 4: Target University & Questions */}
                                 <div>
                                     <div className="flex items-center gap-3 mb-4">
-                                        <span className="w-8 h-8 rounded-full bg-primary-600 text-white flex items-center justify-center font-bold text-sm shadow-md shadow-indigo-200">4</span>
+                                        <span className="w-8 h-8 rounded-full bg-primary-600 text-white flex items-center justify-center font-bold text-sm shadow-md shadow-primary-200">4</span>
                                         <h3 className="text-xl font-bold text-slate-900">Target University & Questions</h3>
                                     </div>
 
@@ -294,7 +294,7 @@ export default function BookAppointment({
                                 {/* Step 5: Applicant Contact Info */}
                                 <div className="border-t border-slate-100 pt-6">
                                     <div className="flex items-center gap-3 mb-4">
-                                        <span className="w-8 h-8 rounded-full bg-primary-600 text-white flex items-center justify-center font-bold text-sm shadow-md shadow-indigo-200">5</span>
+                                        <span className="w-8 h-8 rounded-full bg-primary-600 text-white flex items-center justify-center font-bold text-sm shadow-md shadow-primary-200">5</span>
                                         <h3 className="text-xl font-bold text-slate-900">Your Contact Details</h3>
                                     </div>
 
@@ -402,7 +402,7 @@ export default function BookAppointment({
                                     </li>
                                 </ul>
 
-                                <div className="p-4 rounded-2xl bg-primary-50/60 border border-primary-100 text-xs text-indigo-900">
+                                <div className="p-4 rounded-2xl bg-primary-50/60 border border-primary-100 text-xs text-primary-900">
                                     <p className="font-bold mb-1">Need Immediate Assistance?</p>
                                     <p className="text-slate-600 mb-2">Our advisors are available via WhatsApp for fast questions.</p>
                                     <a
@@ -421,7 +421,7 @@ export default function BookAppointment({
                                 <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm space-y-4">
                                     <h4 className="font-bold text-slate-900 text-sm flex items-center justify-between border-b pb-3">
                                         <span>My Scheduled Sessions</span>
-                                        <span className="px-2 py-0.5 rounded-full bg-indigo-100 text-primary-700 text-xs font-bold">
+                                        <span className="px-2 py-0.5 rounded-full bg-primary-100 text-primary-700 text-xs font-bold">
                                             {myAppointments.length}
                                         </span>
                                     </h4>

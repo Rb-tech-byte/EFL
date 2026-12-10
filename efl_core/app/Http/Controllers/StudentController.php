@@ -199,7 +199,7 @@ class StudentController extends Controller
             [
                 'id' => 1,
                 'sender' => 'Admissions Team',
-                'bg_color' => 'bg-blue-100 text-blue-600',
+                'bg_color' => 'bg-primary-100 text-primary-600',
                 'subject' => 'Welcome to Your Portal',
                 'preview' => 'Please complete your profile to start applying...',
                 'body' => 'Welcome to the Liberty Study Abroad platform! We are excited to assist you in your academic journey. Please ensure your profile is fully updated with accurate information to streamline your application process.',

@@ -33,11 +33,11 @@ export default function ProgramShow({ program, relatedPrograms }: { program: Pro
                         <div className="lg:col-span-2">
                             <div className="flex items-center gap-4 mb-4">
                                 <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${program.level === 'Undergraduate' ? 'bg-primary-600 text-white' :
-                                    program.level === 'Graduate' ? 'bg-purple-500 text-white' : 'bg-gray-500 text-white'
+                                    program.level === 'Graduate' ? 'bg-secondary-500 text-white' : 'bg-gray-500 text-white'
                                     }`}>
                                     {program.level}
                                 </span>
-                                <Link href={route('universities.show', program.university.slug)} className="flex items-center gap-2 hover:text-blue-300 transition-colors">
+                                <Link href={route('universities.show', program.university.slug)} className="flex items-center gap-2 hover:text-primary-300 transition-colors">
                                     <span className="text-sm font-semibold">{program.university.name}</span>
                                 </Link>
                             </div>
@@ -74,7 +74,7 @@ export default function ProgramShow({ program, relatedPrograms }: { program: Pro
                                         View University Profile
                                     </Link>
                                 </div>
-                                <Link href={route('application.create', { program_id: program.id })} className="block w-full bg-blue-600 text-white text-center py-3 rounded-lg font-bold hover:bg-blue-700 transition-colors mb-4">
+                                <Link href={route('application.create', { program_id: program.id })} className="block w-full bg-primary-600 text-white text-center py-3 rounded-lg font-bold hover:bg-primary-700 transition-colors mb-4">
                                     Apply Now
                                 </Link>
                                 <Link href="/contact" className="block w-full bg-white text-[#005020] text-center py-3 rounded-lg font-bold hover:bg-gray-100 transition-colors">
