@@ -255,6 +255,10 @@ Route::middleware('auth')->group(function () {
         Route::get('settings/footer', [\App\Http\Controllers\Admin\SettingsController::class, 'footer'])->name('admin.settings.footer');
         Route::post('settings/footer', [\App\Http\Controllers\Admin\SettingsController::class, 'updateFooter'])->name('admin.settings.footer.update');
 
+        Route::get('settings/pages', [\App\Http\Controllers\Admin\SettingsController::class, 'pages'])->name('admin.settings.pages');
+        Route::post('settings/pages/{slug}', [\App\Http\Controllers\Admin\SettingsController::class, 'updatePage'])->name('admin.settings.pages.update');
+        Route::post('settings/pages/{slug}/reset', [\App\Http\Controllers\Admin\SettingsController::class, 'resetPage'])->name('admin.settings.pages.reset');
+
         // Menu Management Routes
         Route::get('menu', [\App\Http\Controllers\Admin\MenuController::class, 'index'])->name('admin.menu.index');
         Route::post('menu', [\App\Http\Controllers\Admin\MenuController::class, 'store'])->name('admin.menu.store');
@@ -287,15 +291,23 @@ Route::middleware('auth')->group(function () {
         Route::delete('reviews/{id}', [\App\Http\Controllers\Admin\ReviewController::class, 'destroy'])->name('admin.reviews.destroy');
     });
 
-    // Staff Routes
+    // Counsellor (role = staff) Routes
     Route::middleware('can:staff')->prefix('staff')->group(function () {
         Route::get('/applications', [\App\Http\Controllers\StaffController::class, 'applications'])->name('staff.applications');
+        Route::get('/applications/create', [\App\Http\Controllers\StaffController::class, 'createApplication'])->name('staff.applications.create');
+        Route::post('/applications', [\App\Http\Controllers\StaffController::class, 'storeApplication'])->name('staff.applications.store');
+        Route::get('/applications/{application}', [\App\Http\Controllers\StaffController::class, 'showApplication'])->name('staff.applications.show');
+
+        Route::get('/universities', [\App\Http\Controllers\StaffController::class, 'universities'])->name('staff.universities.index');
+        Route::post('/universities', [\App\Http\Controllers\StaffController::class, 'storeUniversity'])->name('staff.universities.store');
+
         Route::get('/tasks', [\App\Http\Controllers\StaffController::class, 'tasks'])->name('staff.tasks');
         Route::patch('/tasks/{task}/toggle', [\App\Http\Controllers\StaffController::class, 'toggleTask'])->name('staff.tasks.toggle');
         Route::get('/messages', [\App\Http\Controllers\MessageController::class, 'index'])->name('staff.messages');
 
-        // New Staff Features
+        // Counsellor Appointments (Book on behalf of student + notifications)
         Route::get('/appointments', [\App\Http\Controllers\StaffController::class, 'appointments'])->name('staff.appointments');
+        Route::post('/appointments', [\App\Http\Controllers\StaffController::class, 'storeAppointment'])->name('staff.appointments.store');
         Route::get('/payments', [\App\Http\Controllers\StaffController::class, 'payments'])->name('staff.payments');
         Route::get('/events', [\App\Http\Controllers\StaffController::class, 'events'])->name('staff.events');
         Route::get('/blog', [\App\Http\Controllers\StaffController::class, 'blog'])->name('staff.blog');

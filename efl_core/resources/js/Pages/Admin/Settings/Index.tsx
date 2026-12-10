@@ -21,6 +21,7 @@ const SETTINGS_GROUPS: SettingsGroup[] = [
         items: [
             { name: 'System', description: 'Site name, logo, favicon, timezone, and date/time formats.', href: '/admin/settings/system' },
             { name: 'Homepage', description: 'Hero banners, announcement badge, feature highlights, and CTA blocks.', href: '/admin/settings/homepage' },
+            { name: 'Public Pages CMS', description: 'Edit Who We Are, Connect, Community, Living, Application, Support & Expert Advice pages.', href: '/admin/settings/pages', badge: 'Full CMS' },
             { name: 'Header Menu', description: 'Manage top navigation mega-menu columns and links.', href: '/admin/menu' },
             { name: 'Footer CMS', description: 'Footer links, office address, WhatsApp widget, and legal links.', href: '/admin/settings/footer' },
             { name: 'Stamp & Letterhead', description: 'Official letterhead, company stamp, signatory name, and signature.', href: '/admin/settings/documents', badge: 'Documents' },

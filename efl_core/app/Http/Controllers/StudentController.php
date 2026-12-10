@@ -95,6 +95,18 @@ class StudentController extends Controller
         $appointment->status = 'pending';
         $appointment->save();
 
+        // Notify Counsellors & Admins via bell notification
+        \App\Models\SystemNotification::notifyStaffAndAdmins(
+            'New Student Appointment Request',
+            'Student ' . (Auth::user()?->name ?? 'Student') . ' requested a ' . $appointment->type . ' consultation on ' . $appointment->date . ' at ' . $appointment->time . '.',
+            'appointment',
+            route('staff.appointments'),
+            Auth::id()
+        );
+
+        // Send LSA-branded Email/SMS/Portal notifications to Student & Counsellor
+        \App\Services\LsaNotificationService::sendAppointmentNotification($appointment, 'booked', Auth::id());
+
         return back()->with('success', 'Appointment requested successfully');
     }
 

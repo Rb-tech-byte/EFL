@@ -55,6 +55,7 @@ class HandleInertiaRequests extends Middleware
             ],
             'footer' => \App\Support\FooterCms::all(),
             'documentBranding' => \App\Support\DocumentBranding::all(),
+            'expertAdvice' => \App\Support\PublicPagesCms::expertAdvice(),
             'flash' => [
                 'success' => fn () => $request->session()->get('success'),
                 'error' => fn () => $request->session()->get('error'),

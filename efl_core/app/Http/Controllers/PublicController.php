@@ -44,6 +44,7 @@ class PublicController extends Controller
             'scholarships' => $scholarships,
             'destinations' => $destinations,
             'filters' => $request->only(['destination', 'level', 'search']),
+            'cms' => \App\Support\PublicPagesCms::get('scholarships'),
         ]);
     }
     public function blog(Request $request)
@@ -354,411 +355,158 @@ class PublicController extends Controller
         return redirect()->route('programs.index', ['level' => 'Online']);
     }
 
+    protected function renderCmsInfoPage(string $slug, array $extraActions = [])
+    {
+        $cms = \App\Support\PublicPagesCms::get($slug);
+        $stats = \App\Support\PublicPagesCms::liveStats($slug);
+
+        return Inertia::render('Public/InfoPage', [
+            'pageTitle' => $cms['pageTitle'] ?? 'Liberty Study Abroad',
+            'badge' => $cms['badge'] ?? 'Liberty Study Abroad',
+            'heading' => $cms['heading'] ?? '',
+            'accentHeading' => $cms['accentHeading'] ?? '',
+            'subtitle' => $cms['subtitle'] ?? '',
+            'stats' => $stats,
+            'highlights' => $cms['highlights'] ?? [],
+            'sections' => $cms['sections'] ?? [],
+            'ctaTitle' => $cms['ctaTitle'] ?? 'Ready to Take the Next Step?',
+            'ctaSubtitle' => $cms['ctaSubtitle'] ?? 'Speak directly with our senior admissions counsellors for personalized university, scholarship, and visa guidance.',
+            'ctaButtonLabel' => $cms['ctaButtonLabel'] ?? 'Book Consultation →',
+            'ctaButtonHref' => $cms['ctaButtonHref'] ?? '/appointments',
+            'actions' => $extraActions,
+        ]);
+    }
+
     public function howToApply()
     {
-        return Inertia::render('Public/HowToApply');
+        return Inertia::render('Public/HowToApply', [
+            'cms' => \App\Support\PublicPagesCms::get('how-to-apply'),
+        ]);
     }
 
     public function requirements()
     {
-        return Inertia::render('Public/Requirements');
+        return Inertia::render('Public/Requirements', [
+            'cms' => \App\Support\PublicPagesCms::get('requirements'),
+        ]);
     }
 
     public function deadlines()
     {
-        return Inertia::render('Public/Deadlines');
+        return Inertia::render('Public/Deadlines', [
+            'cms' => \App\Support\PublicPagesCms::get('deadlines'),
+        ]);
     }
 
     public function visa()
     {
-        return Inertia::render('Public/Visa');
+        return Inertia::render('Public/Visa', [
+            'cms' => \App\Support\PublicPagesCms::get('visa'),
+        ]);
     }
 
     public function financing()
     {
-        return Inertia::render('Public/Financing');
+        return Inertia::render('Public/Financing', [
+            'cms' => \App\Support\PublicPagesCms::get('financing'),
+        ]);
     }
 
     public function aboutMission()
     {
-        $univCount = University::count();
-        $countryCount = University::distinct('country')->count();
-        $programCount = \App\Models\Program::count();
-        $scholarshipCount = Scholarship::count();
-
-        return Inertia::render('Public/InfoPage', [
-            'pageTitle' => 'Our Mission — Liberty Study Abroad',
-            'badge' => 'About Liberty Study Abroad',
-            'heading' => 'Empowering Students Through',
-            'accentHeading' => 'Global Education Access',
-            'subtitle' => 'Liberty Study Abroad connects ambitious students worldwide with accredited universities, transparent admissions, scholarship pathways, and trusted visa guidance from first inquiry to graduation.',
-            'stats' => [
-                ['value' => ($univCount > 0 ? $univCount : 50) . '+', 'label' => 'Partner Universities'],
-                ['value' => ($countryCount > 0 ? $countryCount : 15) . '+', 'label' => 'Study Destinations'],
-                ['value' => ($programCount > 0 ? $programCount : 200) . '+', 'label' => 'Degree Programs'],
-                ['value' => ($scholarshipCount > 0 ? $scholarshipCount : 25) . '+', 'label' => 'Scholarship Pathways'],
-            ],
-            'highlights' => [
-                [
-                   'icon' =>'',
-                    'title' => 'Direct & Transparent Admissions',
-                    'description' => 'We streamline international university applications with clear eligibility checks, verified documentation, and direct institutional channels.',
-                ],
-                [
-                   'icon' =>'',
-                    'title' => 'Global Opportunity Without Borders',
-                    'description' => 'Students across Africa, Asia, Europe, and the Americas rely on our advisors to unlock accredited programs and merit-based funding.',
-                ],
-                [
-                   'icon' =>'',
-                    'title' => 'Student-First Counseling',
-                    'description' => 'Every recommendation is tailored to academic goals, career trajectory, and family budget—never one-size-fits-all placements.',
-                ],
-            ],
-            'sections' => [
-                [
-                    'heading' => 'Our Vision',
-                    'body' => 'To be the most trusted international admissions partner, making world-class higher education accessible, affordable, and stress-free for every qualified learner.',
-                    'bullets' => [
-                        'Verified partnerships with accredited universities worldwide',
-                        'End-to-end document preparation, scholarship coaching, and visa readiness',
-                        'Dedicated pre-departure and post-arrival student support',
-                    ],
-                ],
-                [
-                    'heading' => 'Our Core Values',
-                    'body' => 'Integrity, academic rigor, and lifelong mentorship guide every interaction between our counselors, students, parents, and university partners.',
-                    'bullets' => [
-                        'Honest guidance on tuition, living costs, and admission timelines',
-                        'Zero hidden surprises during offer issuance or visa processing',
-                        'Continuous support from campus arrival through career launch',
-                    ],
-                ],
-            ],
-            'actions' => [
-                ['label' => 'Explore Universities', 'href' => '/universities', 'variant' => 'gold'],
-                ['label' => 'Book Free Consultation', 'href' => '/appointments', 'variant' => 'outline'],
-            ],
+        return $this->renderCmsInfoPage('about-mission', [
+            ['label' => 'Explore Universities', 'href' => '/universities', 'variant' => 'gold'],
+            ['label' => 'Book Free Consultation', 'href' => '/appointments', 'variant' => 'outline'],
         ]);
     }
 
     public function aboutLeadership()
     {
-        return Inertia::render('Public/InfoPage', [
-            'pageTitle' => 'Leadership — Liberty Study Abroad',
-            'badge' => 'Governance & Expertise',
-            'heading' => 'Meet Our Global',
-            'accentHeading' => 'Admissions Leadership',
-            'subtitle' => 'Our leadership team brings together international educators, enrollment specialists, and visa compliance advisors dedicated to student success.',
-            'highlights' => [
-                [
-                   'icon' =>'',
-                    'title' => 'Academic Advisory Office',
-                    'description' => 'Guides curriculum matching, credit transfer assessments, and degree pathway selection for undergraduate, master’s, and PhD applicants.',
-                ],
-                [
-                   'icon' =>'',
-                    'title' => 'Visa & Compliance Directorate',
-                    'description' => 'Maintains up-to-date embassy requirements, financial proof standards, and pre-interview coaching across major study destinations.',
-                ],
-                [
-                   'icon' =>'',
-                    'title' => 'University Partnerships Team',
-                    'description' => 'Builds direct institutional relationships, secures exclusive tuition scholarships, and oversees fast-track offer turnarounds.',
-                ],
-            ],
-            'sections' => [
-                [
-                    'heading' => 'Ethical Recruitment Standards',
-                    'body' => 'Liberty Study Abroad operates under strict international student recruitment principles to protect applicant welfare and academic quality.',
-                    'bullets' => [
-                        'Clear written guidance on program entry requirements and fees',
-                        'Direct verification of transcripts, English scores, and offer letters',
-                        'Accountable case officers assigned to every active application',
-                    ],
-                ],
-                [
-                    'heading' => 'Connect With Our Advisors',
-                    'body' => 'Whether you are a prospective student, parent, or university representative, our senior team is available for 1-on-1 consultations.',
-                    'bullets' => [
-                        'Virtual video consultations via Live Meet & Zoom',
-                        'Direct WhatsApp & Student Portal messaging support',
-                        'Dedicated institutional partnership onboarding',
-                    ],
-                ],
-            ],
-            'actions' => [
-                ['label' => 'Schedule Advisor Meeting', 'href' => '/appointments', 'variant' => 'gold'],
-                ['label' => 'Contact Our Team', 'href' => '/contact', 'variant' => 'outline'],
-            ],
+        return $this->renderCmsInfoPage('about-leadership', [
+            ['label' => 'Schedule Counsellor Meeting', 'href' => '/appointments', 'variant' => 'gold'],
+            ['label' => 'Contact Our Team', 'href' => '/contact', 'variant' => 'outline'],
         ]);
     }
 
     public function aboutCareers()
     {
-        return Inertia::render('Public/InfoPage', [
-            'pageTitle' => 'Careers — Liberty Study Abroad',
-            'badge' => 'Join Our Mission',
-            'heading' => 'Build Your Career in',
-            'accentHeading' => 'International Education',
-            'subtitle' => 'Help students transform their futures. We are always excited to meet passionate admissions advisors, visa specialists, and regional partnership managers.',
-            'highlights' => [
-                [
-                   'icon' =>'',
-                    'title' => 'Admissions Counselors',
-                    'description' => 'Guide applicants from initial university shortlisting through offer acceptance and scholarship applications.',
-                ],
-                [
-                   'icon' =>'',
-                    'title' => 'Student Success Coaches',
-                    'description' => 'Support accepted students with pre-departure briefings, housing coordination, and first-semester transition.',
-                ],
-                [
-                   'icon' =>'',
-                    'title' => 'University Relations Specialists',
-                    'description' => 'Expand our global partner network and coordinate joint recruitment fairs, webinars, and institutional events.',
-                ],
-            ],
-            'sections' => [
-                [
-                    'heading' => 'Why Work With Liberty Study Abroad',
-                    'body' => 'We combine modern digital admissions tools with human mentorship in a collaborative, impact-driven environment.',
-                    'bullets' => [
-                        'Direct impact on thousands of international student journeys',
-                        'Flexible hybrid and remote regional collaboration',
-                        'Ongoing training on global higher-education and visa policies',
-                    ],
-                ],
-                [
-                    'heading' => 'How to Apply',
-                    'body' => 'Send your CV and a short note about the role you are interested in via our Contact page or email info@libertystudyabroad.com.',
-                    'bullets' => [
-                        'Include your relevant education or counseling background',
-                        'Highlight regional markets or languages you support',
-                        'Our talent team responds to qualified candidates promptly',
-                    ],
-                ],
-            ],
-            'actions' => [
-                ['label' => 'Send Your Application', 'href' => '/contact', 'variant' => 'gold'],
-                ['label' => 'Learn Our Mission', 'href' => '/about/mission', 'variant' => 'outline'],
-            ],
+        return $this->renderCmsInfoPage('about-careers', [
+            ['label' => 'Send Your Application', 'href' => '/contact', 'variant' => 'gold'],
+            ['label' => 'Learn Our Mission', 'href' => '/about/mission', 'variant' => 'outline'],
         ]);
     }
 
     public function partners()
     {
-        $univCount = University::count();
-
-        return Inertia::render('Public/InfoPage', [
-            'pageTitle' => 'For Universities & Partners — Liberty Study Abroad',
-            'badge' => 'Institutional Partnerships',
-            'heading' => 'Partner With Us to Reach',
-            'accentHeading' => 'Qualified Global Students',
-            'subtitle' => 'Liberty Study Abroad connects accredited universities and colleges with pre-screened, document-verified international applicants ready to enroll.',
-            'stats' => [
-                ['value' => ($univCount > 0 ? $univCount : 50) . '+', 'label' => 'Active Partners'],
-                ['value' => '100%', 'label' => 'Document Pre-Screening'],
-                ['value' => '24/7', 'label' => 'Portal Tracking'],
-                ['value' => 'Global', 'label' => 'Applicant Reach'],
-            ],
-            'highlights' => [
-                [
-                   'icon' =>'',
-                    'title' => 'Pre-Verified Applications',
-                    'description' => 'Every student file is checked for passport validity, academic transcripts, and English proficiency before submission.',
-                ],
-                [
-                   'icon' =>'',
-                    'title' => 'Targeted Program Visibility',
-                    'description' => 'Showcase your institution, flagship degrees, tuition scholarships, and upcoming webinars directly to high-intent students.',
-                ],
-                [
-                   'icon' =>'',
-                    'title' => 'High Visa & Enrollment Conversion',
-                    'description' => 'Our dedicated visa prep and pre-departure orientation help maximize offer-to-enrollment yields each intake.',
-                ],
-            ],
-            'actions' => [
-                ['label' => 'Become a Partner University', 'href' => '/contact', 'variant' => 'gold'],
-                ['label' => 'View Partner Directory', 'href' => '/universities', 'variant' => 'outline'],
-            ],
+        return $this->renderCmsInfoPage('partners', [
+            ['label' => 'Become a Partner University', 'href' => '/contact', 'variant' => 'gold'],
+            ['label' => 'View Partner Directory', 'href' => '/universities', 'variant' => 'outline'],
         ]);
     }
 
     public function news(Request $request)
     {
-        return $this->blog($request);
+        $posts = \App\Models\Post::latest()->paginate(9);
+        return Inertia::render('Blog/Index', [
+            'posts' => $posts,
+            'cms' => \App\Support\PublicPagesCms::get('news'),
+        ]);
     }
 
     public function stories(Request $request)
     {
-        return $this->blog($request);
+        $posts = \App\Models\Post::latest()->paginate(9);
+        return Inertia::render('Blog/Index', [
+            'posts' => $posts,
+            'cms' => \App\Support\PublicPagesCms::get('stories'),
+        ]);
     }
 
     public function ambassadors()
     {
-        return Inertia::render('Public/InfoPage', [
-            'pageTitle' => 'Student Ambassadors — Liberty Study Abroad',
-            'badge' => 'Global Student Community',
-            'heading' => 'Connect With Our',
-            'accentHeading' => 'Student Ambassadors',
-            'subtitle' => 'Hear firsthand from international students already studying at our partner universities about campus life, academics, housing, and adapting abroad.',
-            'highlights' => [
-                [
-                   'icon' =>'',
-                    'title' => 'Peer-to-Peer Insights',
-                    'description' => 'Get honest advice about courses, professors, student clubs, and settling into a new city from students who made the move.',
-                ],
-                [
-                   'icon' =>'',
-                    'title' => 'Arrival & Orientation Buddies',
-                    'description' => 'New arrivals connect with experienced ambassadors for airport tips, local transport, banking, and campus tours.',
-                ],
-                [
-                   'icon' =>'',
-                    'title' => 'Become an LSA Ambassador',
-                    'description' => 'Current students can represent Liberty Study Abroad on campus, mentor incoming applicants, and earn leadership recognition.',
-                ],
-            ],
-            'actions' => [
-                ['label' => 'Apply as an Ambassador', 'href' => '/contact', 'variant' => 'gold'],
-                ['label' => 'Visit Success Center', 'href' => '/success-center', 'variant' => 'outline'],
-            ],
+        return $this->renderCmsInfoPage('ambassadors', [
+            ['label' => 'Apply as an Ambassador', 'href' => '/contact', 'variant' => 'gold'],
+            ['label' => 'Visit Success Center', 'href' => '/success-center', 'variant' => 'outline'],
         ]);
     }
 
     public function alumni()
     {
-        return Inertia::render('Public/InfoPage', [
-            'pageTitle' => 'Alumni Network — Liberty Study Abroad',
-            'badge' => 'Lifelong Global Network',
-            'heading' => 'Liberty Study Abroad',
-            'accentHeading' => 'Global Alumni Network',
-            'subtitle' => 'Our support continues beyond graduation. Join a growing international community of graduates working across engineering, healthcare, business, and technology.',
-            'highlights' => [
-                [
-                   'icon' =>'',
-                    'title' => 'Career & Mentorship',
-                    'description' => 'Connect with graduates across global hubs for industry advice, portfolio reviews, and post-study work visa experiences.',
-                ],
-                [
-                   'icon' =>'',
-                    'title' => 'Global Meetups & Webinars',
-                    'description' => 'Participate in virtual career panels, regional alumni gatherings, and university networking events throughout the year.',
-                ],
-                [
-                   'icon' =>'',
-                    'title' => 'Graduate School Pathways',
-                    'description' => 'Returning alumni receive priority advising for Master’s, MBA, PhD, and research fellowship applications.',
-                ],
-            ],
-            'actions' => [
-                ['label' => 'Explore Partner Universities', 'href' => '/universities', 'variant' => 'gold'],
-                ['label' => 'Upcoming Events', 'href' => '/events', 'variant' => 'outline'],
-            ],
+        return $this->renderCmsInfoPage('alumni', [
+            ['label' => 'Explore Partner Universities', 'href' => '/universities', 'variant' => 'gold'],
+            ['label' => 'Upcoming Events', 'href' => '/events', 'variant' => 'outline'],
         ]);
     }
 
     public function housing()
     {
-        return Inertia::render('Public/InfoPage', [
-            'pageTitle' => 'Student Accommodations — Liberty Study Abroad',
-            'badge' => 'Living Abroad',
-            'heading' => 'Safe & Comfortable',
-            'accentHeading' => 'Student Accommodations',
-            'subtitle' => 'Securing reliable housing before you board your flight gives you and your family complete peace of mind from day one.',
-            'highlights' => [
-                [
-                   'icon' =>'',
-                    'title' => 'On-Campus University Dorms',
-                    'description' => 'Direct assistance reserving official university residence halls with meal plans, high-speed internet, and 24/7 campus security.',
-                ],
-                [
-                   'icon' =>'',
-                    'title' => 'Verified Student Residences',
-                    'description' => 'Private studios and shared apartments vetted for proximity to campus, transparent lease terms, and student-friendly amenities.',
-                ],
-                [
-                   'icon' =>'',
-                    'title' => 'Airport Pickup & Check-In',
-                    'description' => 'Pre-departure checklists and arrival coordination so your move-in is smooth even if you land late at night.',
-                ],
-            ],
-            'actions' => [
-                ['label' => 'Request Housing Support', 'href' => '/appointments', 'variant' => 'gold'],
-                ['label' => 'Cost of Living Guide', 'href' => '/cost-of-living', 'variant' => 'outline'],
-            ],
+        return $this->renderCmsInfoPage('housing', [
+            ['label' => 'Request Housing Support', 'href' => '/appointments', 'variant' => 'gold'],
+            ['label' => 'Cost of Living Guide', 'href' => '/cost-of-living', 'variant' => 'outline'],
         ]);
     }
 
     public function costOfLiving()
     {
-        return Inertia::render('Public/InfoPage', [
-            'pageTitle' => 'Cost of Living Guide — Liberty Study Abroad',
-            'badge' => 'Financial Planning',
-            'heading' => 'Transparent Student',
-            'accentHeading' => 'Cost of Living Guide',
-            'subtitle' => 'Plan your study abroad budget with confidence. Understand typical monthly housing, food, transport, and health insurance expenses across top destinations.',
-            'highlights' => [
-                [
-                   'icon' =>'',
-                    'title' => 'Accommodation (40–50%)',
-                    'description' => 'On-campus dormitories and shared student apartments generally offer the most predictable monthly utility-inclusive rates.',
-                ],
-                [
-                   'icon' =>'',
-                    'title' => 'Food, Transit & Books (30–40%)',
-                    'description' => 'Student transit passes, campus cafeterias, and digital textbooks help keep day-to-day living costs highly manageable.',
-                ],
-                [
-                   'icon' =>'',
-                    'title' => 'Scholarships & Part-Time Work',
-                    'description' => 'Combine merit tuition grants with permitted student part-time work hours to offset living expenses responsibly.',
-                ],
-            ],
-            'actions' => [
-                ['label' => 'Browse Scholarships', 'href' => '/scholarships', 'variant' => 'gold'],
-                ['label' => 'Tuition & Financing', 'href' => '/process/financing', 'variant' => 'outline'],
-            ],
+        return $this->renderCmsInfoPage('cost-of-living', [
+            ['label' => 'Browse Scholarships', 'href' => '/scholarships', 'variant' => 'gold'],
+            ['label' => 'Tuition & Financing', 'href' => '/process/financing', 'variant' => 'outline'],
         ]);
     }
 
     public function safety()
     {
-        return Inertia::render('Public/InfoPage', [
-            'pageTitle' => 'Student Safety & Wellness — Liberty Study Abroad',
-            'badge' => 'Care & Protection',
-            'heading' => 'Your Safety, Health &',
-            'accentHeading' => 'Campus Wellness First',
-            'subtitle' => 'Studying in a new country should feel exciting and secure. We prepare students and families with health coverage, emergency contacts, and campus support resources.',
-            'highlights' => [
-                [
-                   'icon' =>'',
-                    'title' => '24/7 Campus Security & Orientation',
-                    'description' => 'Every partner university provides emergency hotlines, safe-walk services, and mandatory international safety briefings.',
-                ],
-                [
-                   'icon' =>'',
-                    'title' => 'Student Health Insurance',
-                    'description' => 'Guidance on mandatory student health plans, campus clinics, and registration with local medical providers upon arrival.',
-                ],
-                [
-                   'icon' =>'',
-                    'title' => 'Mental Health & Cultural Adaptation',
-                    'description' => 'Access confidential university counseling, peer support groups, and advisor check-ins throughout your adjustment period.',
-                ],
-            ],
-            'actions' => [
-                ['label' => 'Read Student FAQs', 'href' => '/faq', 'variant' => 'gold'],
-                ['label' => 'Talk to an Advisor', 'href' => '/appointments', 'variant' => 'outline'],
-            ],
+        return $this->renderCmsInfoPage('safety', [
+            ['label' => 'Read Student FAQs', 'href' => '/faq', 'variant' => 'gold'],
+            ['label' => 'Talk to a Counsellor', 'href' => '/appointments', 'variant' => 'outline'],
         ]);
     }
 
     public function contact()
     {
-        return Inertia::render('Public/Contact');
+        return Inertia::render('Public/Contact', [
+            'cms' => \App\Support\PublicPagesCms::get('contact'),
+        ]);
     }
 
     public function storeContact(Request $request)

@@ -23,8 +23,8 @@ const KPICard = ({ title, value, Icon, color }: any) => (
 export default function Dashboard({ stats }: { stats: any }) {
 
     return (
-        <AuthenticatedLayout header="Overview">
-            <Head title="Staff Dashboard" />
+        <AuthenticatedLayout header="Counsellor Overview">
+            <Head title="Counsellor Dashboard" />
 
             <div className="max-w-7xl mx-auto space-y-6">
                 {/* Breadcrumbs (Mock) */}

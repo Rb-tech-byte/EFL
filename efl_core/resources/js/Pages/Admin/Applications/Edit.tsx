@@ -506,7 +506,7 @@ export default function Edit({ application, users, programs }: any) {
                                 value={data.notes}
                                 onChange={e => setData('notes', e.target.value)}
                                 className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-lg shadow-sm h-24 text-sm"
-                                placeholder="Internal staff/admin review notes..."
+                                placeholder="Internal counsellor/admin review notes..."
                             />
                         </div>
 

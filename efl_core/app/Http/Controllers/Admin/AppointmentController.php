@@ -44,6 +44,14 @@ class AppointmentController extends Controller
 
         $appointment = Appointment::create($validated);
 
+        \App\Models\SystemNotification::notifyStaffAndAdmins(
+            'New Appointment Scheduled',
+            'An appointment was scheduled for ' . ($appointment->user?->name ?? 'Student') . ' on ' . $appointment->date . ' at ' . $appointment->time . '.',
+            'appointment',
+            route('staff.appointments'),
+            auth()->id()
+        );
+
         \App\Services\LsaNotificationService::sendAppointmentNotification(
             $appointment,
             (string) $appointment->status,

@@ -895,6 +895,47 @@ class LsaNotificationService
                 $meta['event']
             );
         }
+
+        // Notify assigned Counsellor (or all Counsellors if unassigned) by LSA Email
+        if (self::isTriggerEnabled('appointments')) {
+            $counsellors = $consultant
+                ? collect([$consultant])
+                : User::where('role', 'staff')->whereNotNull('email')->get();
+
+            foreach ($counsellors as $counsellor) {
+                if (! $counsellor->email || $counsellor->email === $recipientEmail) {
+                    continue;
+                }
+
+                $counsellorMail = new BrandedNotificationMail(
+                    subjectLine: "Counsellor Alert: Appointment {$meta['badge']} — {$recipientName}",
+                    heading: "Student Consultation {$meta['badge']}",
+                    paragraphs: [
+                        "Hello {$counsellor->name}, a consultation appointment for {$recipientName} is scheduled on {$appointment->date} at {$appointment->time}.",
+                        'Please review the session details inside your Counsellor Appointments portal.',
+                    ],
+                    eyebrow: self::BRAND_NAME . ' • Counsellor Desk',
+                    actionText: 'Open Counsellor Appointments',
+                    actionUrl: url('/staff/appointments'),
+                    details: array_merge($details, [
+                        'Student' => $recipientName,
+                        'Student Email' => $recipientEmail ?: 'Not provided',
+                        'Topic' => (string) ($appointment->topic ?: 'Admissions Consultation'),
+                    ]),
+                    badgeText: 'COUNSELLOR ALERT',
+                    badgeTone: 'blue',
+                );
+
+                self::sendEmail(
+                    $counsellor->email,
+                    $counsellorMail,
+                    'counsellor_' . $meta['event'],
+                    $counsellor->name,
+                    $counsellor->id,
+                    ['appointment_id' => $appointment->id]
+                );
+            }
+        }
     }
 
     /**

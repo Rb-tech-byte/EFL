@@ -1,6 +1,6 @@
 import React from 'react';
 import PublicLayout from '@/Layouts/PublicLayout';
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 
 interface HighlightCard {
     icon: string;
@@ -36,6 +36,8 @@ interface InfoPageProps {
     sections?: SectionBlock[];
     ctaTitle?: string;
     ctaSubtitle?: string;
+    ctaButtonLabel?: string;
+    ctaButtonHref?: string;
     actions?: ActionLink[];
 }
 
@@ -49,12 +51,21 @@ export default function InfoPage({
     highlights = [],
     sections = [],
     ctaTitle = 'Ready to Take the Next Step?',
-    ctaSubtitle = 'Speak directly with our senior admissions counselors for personalized university, scholarship, and visa guidance.',
+    ctaSubtitle = 'Speak directly with our senior admissions counsellors for personalized university, scholarship, and visa guidance.',
+    ctaButtonLabel = 'Book Consultation →',
+    ctaButtonHref = '/appointments',
     actions = [
         { label: 'Book Free Consultation', href: '/appointments', variant: 'gold' },
         { label: 'Explore Universities', href: '/universities', variant: 'outline' },
     ],
 }: InfoPageProps) {
+    const { basePath = '' } = usePage().props as any;
+    const resolveHref = (href?: string) => {
+        const clean = (href || '/').trim();
+        if (/^(https?:\/\/|mailto:|tel:|#)/i.test(clean)) return clean;
+        const normalized = clean.startsWith('/') ? clean : `/${clean}`;
+        return basePath && !normalized.startsWith(`${basePath}/`) ? `${basePath}${normalized}` : normalized;
+    };
     return (
         <PublicLayout>
             <Head title={pageTitle} />
@@ -180,13 +191,13 @@ export default function InfoPage({
                         </div>
                         <div className="flex flex-wrap justify-center gap-3 flex-shrink-0">
                             <Link
-                                href="/appointments"
-                                className="px-6 py-3 bg-secondary-400 hover:bg-secondary-300 text-navy-950 font-black text-xs uppercase tracking-wider rounded-xl shadow-md transition"
+                                href={resolveHref(ctaButtonHref)}
+                                className="px-6 py-3 bg-[#e09800] hover:bg-[#f5b82e] text-[#072614] font-black text-xs uppercase tracking-wider rounded-xl shadow-md transition"
                             >
-                                Book Consultation →
+                                {ctaButtonLabel}
                             </Link>
                             <Link
-                                href="/contact"
+                                href={resolveHref('/contact')}
                                 className="px-6 py-3 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-black text-xs uppercase tracking-wider rounded-xl transition"
                             >
                                 Contact Us

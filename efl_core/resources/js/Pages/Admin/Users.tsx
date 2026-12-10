@@ -85,7 +85,7 @@ export default function Users({ users }: { users: any[] }) {
                 label: 'Roles',
                 options: [
                     { label: 'Admin', value: 'admin' },
-                    { label: 'Staff', value: 'staff' },
+                    { label: 'Counsellor', value: 'staff' },
                     { label: 'Student', value: 'student' },
                     { label: 'Author', value: 'author' },
                 ],
@@ -98,7 +98,7 @@ export default function Users({ users }: { users: any[] }) {
     const table = useAdminTable({
         items: users,
         defaultPerPage: 5,
-        searchText: (u: any) => [u.id, u.name, u.email, u.role].join(' '),
+        searchText: (u: any) => [u.id, u.name, u.email, u.role === 'staff' ? 'counsellor staff' : u.role].join(' '),
         filters: userFilters,
     });
 
@@ -106,7 +106,7 @@ export default function Users({ users }: { users: any[] }) {
         { header: 'ID', accessor: (u: any) => u.id },
         { header: 'Name', accessor: (u: any) => u.name },
         { header: 'Email', accessor: (u: any) => u.email },
-        { header: 'Role', accessor: (u: any) => (u.role || '').toUpperCase() },
+        { header: 'Role', accessor: (u: any) => (u.role === 'staff' ? 'COUNSELLOR' : (u.role || '').toUpperCase()) },
         { header: 'Joined', accessor: (u: any) => u.created_at || '' },
     ];
 
@@ -159,12 +159,12 @@ export default function Users({ users }: { users: any[] }) {
                                                     <div className="text-sm text-gray-500">{user.email}</div>
                                                 </td>
                                                 <td className="px-6 py-4 whitespace-nowrap">
-                                                    <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
+                                                    <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full capitalize 
                                                         ${user.role === 'admin' ? 'bg-purple-100 text-purple-800' :
                                                             user.role === 'staff' ? 'bg-blue-100 text-blue-800' :
                                                                 user.role === 'author' ? 'bg-orange-100 text-orange-800' :
                                                                     'bg-green-100 text-green-800'}`}>
-                                                        {user.role}
+                                                        {user.role === 'staff' ? 'Counsellor' : user.role}
                                                     </span>
                                                 </td>
                                                 <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
@@ -239,7 +239,7 @@ export default function Users({ users }: { users: any[] }) {
                             className="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-md shadow-sm"
                         >
                             <option value="student">Student</option>
-                            <option value="staff">Staff</option>
+                            <option value="staff">Counsellor</option>
                             <option value="author">Author</option>
                             <option value="admin">Admin</option>
                         </select>

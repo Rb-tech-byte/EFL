@@ -716,4 +716,57 @@ class SettingsController extends Controller
 
         return back()->with('success', 'Official letterhead, stamp, and signature updated successfully.');
     }
+
+    /**
+     * Display Public Pages CMS manager
+     */
+    public function pages()
+    {
+        return Inertia::render('Admin/Settings/Pages', [
+            'pages' => \App\Support\PublicPagesCms::all(),
+        ]);
+    }
+
+    /**
+     * Update a single public page CMS configuration
+     */
+    public function updatePage(Request $request, string $slug)
+    {
+        $validated = $request->validate([
+            'pageTitle' => 'required|string|max:255',
+            'badge' => 'nullable|string|max:160',
+            'heading' => 'required|string|max:255',
+            'accentHeading' => 'nullable|string|max:255',
+            'subtitle' => 'nullable|string|max:1200',
+            'ctaBadge' => 'nullable|string|max:120',
+            'ctaTitle' => 'nullable|string|max:255',
+            'ctaSubtitle' => 'nullable|string|max:800',
+            'ctaButtonLabel' => 'nullable|string|max:120',
+            'ctaButtonHref' => 'nullable|string|max:255',
+            'highlights' => 'nullable|array|max:12',
+            'highlights.*.title' => 'nullable|string|max:200',
+            'highlights.*.description' => 'nullable|string|max:800',
+            'highlights.*.link' => 'nullable|string|max:255',
+            'highlights.*.linkText' => 'nullable|string|max:120',
+            'sections' => 'nullable|array|max:12',
+            'sections.*.heading' => 'nullable|string|max:200',
+            'sections.*.badge' => 'nullable|string|max:120',
+            'sections.*.body' => 'nullable|string|max:1500',
+            'sections.*.bullets' => 'nullable',
+        ]);
+
+        \App\Support\PublicPagesCms::save($slug, $validated);
+
+        return back()->with('success', 'Page content saved successfully.');
+    }
+
+    /**
+     * Reset a single public page CMS configuration back to default copy
+     */
+    public function resetPage(string $slug)
+    {
+        \App\Support\PublicPagesCms::reset($slug);
+
+        return back()->with('success', 'Page content restored to defaults.');
+    }
 }

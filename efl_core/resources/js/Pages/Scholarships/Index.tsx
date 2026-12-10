@@ -1,7 +1,25 @@
 import PublicLayout from '@/Layouts/PublicLayout';
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Head, Link, useForm, usePage } from '@inertiajs/react';
 
-export default function ScholarshipsIndex({ scholarships, destinations, filters }: { scholarships: any, destinations: string[], filters: any }) {
+export default function ScholarshipsIndex({
+    scholarships,
+    destinations,
+    filters,
+    cms = {},
+}: {
+    scholarships: any;
+    destinations: string[];
+    filters: any;
+    cms?: any;
+}) {
+    const { basePath = '' } = usePage().props as any;
+    const resolveHref = (href?: string) => {
+        const clean = (href || '/').trim();
+        if (/^(https?:\/\/|mailto:|tel:|#)/i.test(clean)) return clean;
+        const normalized = clean.startsWith('/') ? clean : `/${clean}`;
+        return basePath && !normalized.startsWith(`${basePath}/`) ? `${basePath}${normalized}` : normalized;
+    };
+
     const { data, setData, get, processing } = useForm({
         destination: filters.destination || '',
         level: filters.level || '',
@@ -18,50 +36,72 @@ export default function ScholarshipsIndex({ scholarships, destinations, filters 
 
     return (
         <PublicLayout>
-            <Head title="Scholarships" />
+            <Head title={cms?.pageTitle || 'Scholarships & Grants — Liberty Study Abroad'} />
 
-            {/* Hero Section */}
-            <div className="relative bg-[#f8f9fc] pt-32 pb-24 overflow-hidden">
-                {/* Background Decoration matching screenshot style (gradient/noise) */}
-                <div className="absolute inset-0 bg-gradient-to-tr from-pink-200 via-purple-200 to-blue-200 opacity-60"></div>
-                <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
-                <div className="absolute bottom-0 left-0 w-[800px] h-[800px] bg-pink-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+            {/* Hero Section — Official LSA Forest Green & Gold */}
+            <div className="relative bg-gradient-to-br from-[#04170c] via-[#072614] to-[#006828] pt-32 pb-24 overflow-hidden">
+                <div className="absolute inset-0 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:22px_22px] opacity-10"></div>
 
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-                    <h1 className="text-4xl md:text-6xl font-display font-bold text-gray-900 mb-8 leading-tight">
-                        Scholarships System For <br />
-                        <span className="text-white drop-shadow-md">Degree From Any University.</span>
+                    <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/10 border border-[#f5b82e]/30 text-[#f5b82e] text-xs font-black uppercase tracking-widest mb-5">
+                        {cms?.badge || 'Merit & Full-Funding Opportunities'}
+                    </span>
+                    <h1 className="text-4xl md:text-6xl font-display font-bold text-white mb-4 leading-tight">
+                        {cms?.heading || 'Scholarships & Grants for'} <br />
+                        <span className="text-[#f5b82e]">{cms?.accentHeading || 'Global Degrees'}</span>
                     </h1>
+                    {cms?.subtitle && (
+                        <p className="text-emerald-50/90 text-sm md:text-base max-w-2xl mx-auto mb-8">
+                            {cms.subtitle}
+                        </p>
+                    )}
 
                     {/* Filter Card */}
-                    <div className="bg-white rounded-3xl shadow-xl p-6 max-w-4xl mx-auto mt-12">
-                        {/* Tabs (Visual only based on screenshot) */}
+                    <div className="bg-white rounded-3xl shadow-xl p-6 max-w-4xl mx-auto mt-10 border border-gray-200/80">
                         <div className="flex justify-center mb-6 space-x-2">
-                            <span className="px-4 py-2 text-gray-500 font-medium cursor-pointer hover:text-primary-600">Universities</span>
-                            <span className="px-4 py-2 text-gray-500 font-medium cursor-pointer hover:text-primary-600">Subjects</span>
-                            <span className="px-4 py-2 bg-purple-50 text-purple-700 font-bold rounded-full">Scholarships</span>
+                            <Link
+                                href={resolveHref('/universities')}
+                                className="px-4 py-2 text-gray-500 font-medium hover:text-[#006828] transition"
+                            >
+                                Universities
+                            </Link>
+                            <Link
+                                href={resolveHref('/programs')}
+                                className="px-4 py-2 text-gray-500 font-medium hover:text-[#006828] transition"
+                            >
+                                Programs
+                            </Link>
+                            <span className="px-4 py-2 bg-[#d8f8e0]/70 text-[#005020] font-bold rounded-full border border-[#006828]/20">
+                                Scholarships
+                            </span>
                         </div>
 
                         <form onSubmit={submit} className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end text-left">
-                            <div className="md:col-span-5">
-                                <label className="block text-sm font-bold text-gray-700 mb-2">Study Destination *</label>
+                            <div className="md:col-span-4">
+                                <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">
+                                    Study Destination
+                                </label>
                                 <select
-                                    className="w-full rounded-xl border-gray-200 bg-gray-50 py-3 px-4 text-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all cursor-pointer"
+                                    className="w-full rounded-xl border-gray-300 bg-gray-50 py-3 px-4 text-gray-700 focus:ring-2 focus:ring-[#006828] focus:border-[#006828] transition-all cursor-pointer text-sm"
                                     value={data.destination}
-                                    onChange={e => setData('destination', e.target.value)}
+                                    onChange={(e) => setData('destination', e.target.value)}
                                 >
-                                    <option value="">Sort by Country</option>
+                                    <option value="">All Destinations</option>
                                     {destinations.map((country) => (
-                                        <option key={country} value={country}>{country}</option>
+                                        <option key={country} value={country}>
+                                            {country}
+                                        </option>
                                     ))}
                                 </select>
                             </div>
-                            <div className="md:col-span-5">
-                                <label className="block text-sm font-bold text-gray-700 mb-2">Study Level</label>
+                            <div className="md:col-span-4">
+                                <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">
+                                    Study Level
+                                </label>
                                 <select
-                                    className="w-full rounded-xl border-gray-200 bg-gray-50 py-3 px-4 text-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all cursor-pointer"
+                                    className="w-full rounded-xl border-gray-300 bg-gray-50 py-3 px-4 text-gray-700 focus:ring-2 focus:ring-[#006828] focus:border-[#006828] transition-all cursor-pointer text-sm"
                                     value={data.level}
-                                    onChange={e => setData('level', e.target.value)}
+                                    onChange={(e) => setData('level', e.target.value)}
                                 >
                                     <option value="">All Study Levels</option>
                                     <option value="Pre-University">Pre-University / Foundation</option>
@@ -75,7 +115,23 @@ export default function ScholarshipsIndex({ scholarships, destinations, filters 
                                 </select>
                             </div>
                             <div className="md:col-span-2">
-                                <button type="submit" disabled={processing} className="w-full bg-[#005020] hover:bg-blue-900 text-white font-bold py-3.5 px-6 rounded-full transition-colors shadow-lg">
+                                <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">
+                                    Keyword
+                                </label>
+                                <input
+                                    type="text"
+                                    value={data.search}
+                                    onChange={(e) => setData('search', e.target.value)}
+                                    placeholder="Sponsor or title..."
+                                    className="w-full rounded-xl border-gray-300 bg-gray-50 py-3 px-3 text-gray-700 focus:ring-2 focus:ring-[#006828] focus:border-[#006828] text-sm"
+                                />
+                            </div>
+                            <div className="md:col-span-2">
+                                <button
+                                    type="submit"
+                                    disabled={processing}
+                                    className="w-full bg-[#006828] hover:bg-[#005020] text-white font-bold py-3 px-5 rounded-xl transition-colors shadow-lg cursor-pointer text-sm"
+                                >
                                     Search
                                 </button>
                             </div>
@@ -91,42 +147,62 @@ export default function ScholarshipsIndex({ scholarships, destinations, filters 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                         {scholarships.data.length > 0 ? (
                             scholarships.data.map((scholarship: any) => (
-                                <div key={scholarship.id} className="bg-white rounded-2xl shadow-sm hover:shadow-2xl transition-all duration-300 overflow-hidden group border border-gray-100 flex flex-col h-full">
-                                    {/* Card Image (Placeholder) */}
-                                    <div className="h-56 bg-gradient-to-br from-blue-400 to-cyan-300 relative overflow-hidden">
-                                        {/* If university has image use it, else generic */}
+                                <div
+                                    key={scholarship.id}
+                                    className="bg-white rounded-2xl shadow-sm hover:shadow-2xl transition-all duration-300 overflow-hidden group border border-gray-200/80 flex flex-col h-full"
+                                >
+                                    <div className="h-52 bg-gradient-to-br from-[#072614] via-[#005020] to-[#006828] relative overflow-hidden">
                                         {scholarship.university?.logo ? (
-                                            <img src={scholarship.university.logo} alt={scholarship.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                                            <img
+                                                src={scholarship.university.logo}
+                                                alt={scholarship.title}
+                                                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                                            />
                                         ) : (
-                                            <div className="absolute inset-0 flex items-center justify-center text-white/80 text-sm font-black uppercase tracking-widest">Scholarship</div>
+                                            <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+                                                <span className="px-3 py-1 rounded-full bg-[#e09800]/20 border border-[#f5b82e]/40 text-[#f5b82e] text-[10px] font-black uppercase tracking-widest mb-2">
+                                                    {scholarship.funding_type || 'Scholarship Grant'}
+                                                </span>
+                                                <span className="text-white/90 text-sm font-bold line-clamp-2">
+                                                    {scholarship.institution_display ||
+                                                        scholarship.institution_name ||
+                                                        'Liberty Study Abroad'}
+                                                </span>
+                                            </div>
                                         )}
                                     </div>
 
                                     <div className="p-6 flex-grow flex flex-col">
-                                        <h3 className="text-xl font-display font-bold text-gray-900 mb-2 line-clamp-2 leading-tight group-hover:text-primary-600 transition-colors">
+                                        <h3 className="text-xl font-display font-bold text-gray-900 mb-2 line-clamp-2 leading-tight group-hover:text-[#006828] transition-colors">
                                             {scholarship.title}
                                         </h3>
                                         <div className="text-gray-500 text-sm mb-4 font-medium">
-                                            {scholarship.institution_display || scholarship.university?.name || scholarship.institution_name || 'Independent Sponsor'}
+                                            {scholarship.institution_display ||
+                                                scholarship.university?.name ||
+                                                scholarship.institution_name ||
+                                                'Independent Sponsor'}
                                         </div>
 
                                         <div className="space-y-2 mb-6 mt-auto">
                                             <div className="flex items-center text-sm text-gray-600">
-                                                <span className="w-1.5 h-1.5 rounded-full bg-primary-600 mr-2.5 flex-shrink-0"></span>
+                                                <span className="w-1.5 h-1.5 rounded-full bg-[#006828] mr-2.5 flex-shrink-0"></span>
                                                 {scholarship.university?.country || 'International'}
                                             </div>
                                             <div className="flex items-center text-sm text-gray-600">
-                                                <span className="w-1.5 h-1.5 rounded-full bg-primary-600 mr-2.5 flex-shrink-0"></span>
+                                                <span className="w-1.5 h-1.5 rounded-full bg-[#006828] mr-2.5 flex-shrink-0"></span>
                                                 {scholarship.study_level || 'All Levels'}
                                             </div>
                                             <div className="flex items-center text-sm text-gray-600">
-                                                <span className="w-1.5 h-1.5 rounded-full bg-secondary-500 mr-2.5 flex-shrink-0"></span>
+                                                <span className="w-1.5 h-1.5 rounded-full bg-[#e09800] mr-2.5 flex-shrink-0"></span>
                                                 Funding Type: {scholarship.funding_type || 'Full Funded'}
                                             </div>
                                         </div>
 
-                                        <Link href={`/scholarships`} className="inline-flex items-center text-[#005020] font-bold text-sm group-hover:translate-x-1 transition-transform">
-                                            More Details & Subject
+                                        <Link
+                                            href={resolveHref('/appointments')}
+                                            className="inline-flex items-center text-[#006828] font-bold text-sm group-hover:translate-x-1 transition-transform"
+                                        >
+                                            Apply With a Counsellor
                                             <span className="ml-2">→</span>
                                         </Link>
                                     </div>
@@ -148,10 +224,11 @@ export default function ScholarshipsIndex({ scholarships, destinations, filters 
                                     <Link
                                         key={key}
                                         href={link.url || '#'}
-                                        className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${link.active
-                                                ? 'bg-primary-600 text-white'
+                                        className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                                            link.active
+                                                ? 'bg-[#006828] text-white'
                                                 : 'bg-white text-gray-600 hover:bg-gray-100'
-                                            } ${!link.url && 'opacity-50 cursor-not-allowed'}`}
+                                        } ${!link.url && 'opacity-50 cursor-not-allowed'}`}
                                         dangerouslySetInnerHTML={{ __html: link.label }}
                                     />
                                 ))}

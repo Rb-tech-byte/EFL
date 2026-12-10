@@ -30,7 +30,7 @@ interface MegaMenuProps {
 }
 
 export default function MegaMenu({ scrolled, menuItems = [], dark = false }: MegaMenuProps) {
-    const { basePath = '' } = usePage().props as any;
+    const { basePath = '', expertAdvice = {} } = usePage().props as any;
     const [activeMenu, setActiveMenu] = useState<string | null>(null);
     const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -109,12 +109,18 @@ export default function MegaMenu({ scrolled, menuItems = [], dark = false }: Meg
                                 {item.columns.length >= 2 && (
                                     <div className="col-span-1 p-6 rounded-2xl bg-[#0d3b21] border border-primary-500/40 flex flex-col justify-between items-start group hover:bg-[#13522e] transition-all">
                                         <div>
-                                            <span className="text-[10px] font-black text-secondary-400 uppercase tracking-widest mb-3 block">Expert Advice</span>
-                                            <h5 className="font-black text-white text-lg leading-tight mb-2">Academic Excellence awaits.</h5>
-                                            <p className="text-xs text-slate-200 leading-relaxed">Book a free consultation session with our senior counselors.</p>
+                                            <span className="text-[10px] font-black text-secondary-400 uppercase tracking-widest mb-3 block">
+                                                {expertAdvice?.badge || 'Expert Advice'}
+                                            </span>
+                                            <h5 className="font-black text-white text-lg leading-tight mb-2">
+                                                {expertAdvice?.title || 'Academic Excellence awaits.'}
+                                            </h5>
+                                            <p className="text-xs text-slate-200 leading-relaxed">
+                                                {expertAdvice?.subtitle || 'Book a free consultation session with our senior counsellors.'}
+                                            </p>
                                         </div>
-                                        <Link href={resolveHref('/appointments')} className="mt-6 px-4 py-2 bg-secondary-400 hover:bg-secondary-300 text-navy-950 text-xs font-black uppercase tracking-wider rounded-xl shadow-md flex items-center gap-2 transition-all">
-                                            Book Now <span>→</span>
+                                        <Link href={resolveHref(expertAdvice?.button_href || '/appointments')} className="mt-6 px-4 py-2 bg-secondary-400 hover:bg-secondary-300 text-navy-950 text-xs font-black uppercase tracking-wider rounded-xl shadow-md flex items-center gap-2 transition-all">
+                                            {expertAdvice?.button_label || 'Book Now'} <span>→</span>
                                         </Link>
                                     </div>
                                 )}

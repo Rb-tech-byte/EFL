@@ -52,7 +52,7 @@ export default function Cookies() {
                                         Essential for user authentication, session security, shopping cart checkout, and application submissions. These cannot be disabled.
                                     </p>
                                 </div>
-                                <span className="px-3 py-1 bg-indigo-100 text-indigo-800 text-[11px] font-bold rounded-full">
+                                <span className="px-3 py-1 bg-[#d8f8e0] text-[#005020] text-[11px] font-bold rounded-full">
                                     Always Active
                                 </span>
                             </div>

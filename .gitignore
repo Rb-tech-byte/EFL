@@ -47,5 +47,6 @@ efl_core/fix_env.php
 /storage
 /index.html
 
-# Ignore AI-generated markdown docs
+# Ignore local docs & specification files
 *.md
+/LSA.pdf

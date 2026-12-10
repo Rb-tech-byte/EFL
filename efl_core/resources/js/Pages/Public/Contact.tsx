@@ -6,7 +6,7 @@ import TextInput from '@/Components/TextInput';
 import InputError from '@/Components/InputError';
 import PrimaryButton from '@/Components/PrimaryButton';
 
-export default function Contact() {
+export default function Contact({ cms = {} }: { cms?: any }) {
     const pageProps = usePage().props as any;
     const authUser = pageProps.auth?.user;
     const flash = pageProps.flash || {};
@@ -41,20 +41,22 @@ export default function Contact() {
 
     return (
         <PublicLayout>
-            <Head title="Contact Us - Global Admissions & Student Support" />
+            <Head title={cms?.pageTitle || 'Contact Us - Global Admissions & Student Support'} />
 
             {/* Hero Header */}
             <div className="bg-gradient-to-br from-[#005020] via-[#006828] to-[#04170c] text-white pt-36 pb-20 relative overflow-hidden">
                 <div className="absolute inset-0 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px] opacity-10"></div>
                 <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
                     <span className="px-3.5 py-1 rounded-full bg-white/10 text-secondary-300 text-xs font-bold uppercase tracking-wider mb-4 inline-block">
-                        Get in Touch
+                        {cms?.badge || 'Get in Touch'}
                     </span>
-                    <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
-                        Contact <span className="text-amber-400">Liberty Study Abroad</span>
+                    <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4 text-white">
+                        {cms?.heading || 'Contact'}{' '}
+                        <span className="text-[#f5b82e]">{cms?.accentHeading || 'Liberty Study Abroad'}</span>
                     </h1>
-                    <p className="text-primary-100 text-sm md:text-base max-w-xl mx-auto">
-                        Have questions about admissions, partner universities, or application deadlines? Our team is here to help.
+                    <p className="text-emerald-50/90 text-sm md:text-base max-w-xl mx-auto">
+                        {cms?.subtitle ||
+                            'Have questions about admissions, partner universities, or application deadlines? Our team is here to help.'}
                     </p>
                 </div>
             </div>

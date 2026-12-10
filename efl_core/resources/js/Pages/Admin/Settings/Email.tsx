@@ -98,7 +98,7 @@ const TRIGGER_LABELS: { key: string; title: string; description: string }[] = [
     {
         key: 'notify_enquiries',
         title: 'Public Study Enquiries',
-        description: 'Send acknowledgement to prospective students and alert admissions staff.',
+        description: 'Send acknowledgement to prospective students and alert admissions counsellors.',
     },
     {
         key: 'notify_messages',
