@@ -23,7 +23,11 @@ class StaffController extends Controller
 {
     public function applications()
     {
-        $applications = Application::with(['user:id,name,email', 'program.university'])
+        $applications = Application::with([
+            'user:id,name,email',
+            'program.university',
+            'processor:id,name,email,role,signature_path,signature_title',
+        ])
             ->latest()
             ->get();
 
@@ -37,7 +41,11 @@ class StaffController extends Controller
      */
     public function showApplication(Application $application)
     {
-        $application->load(['user', 'program.university']);
+        $application->load([
+            'user',
+            'program.university',
+            'processor:id,name,email,role,signature_path,signature_title',
+        ]);
 
         return Inertia::render('Staff/Applications/Show', [
             'application' => $application,
@@ -114,6 +122,14 @@ class StaffController extends Controller
             'created_by_counsellor' => Auth::user()?->name,
         ], fn ($v) => $v !== null && $v !== '');
 
+        $actor = Auth::user();
+        $initialData = Application::appendProcessingHistory(
+            $initialData,
+            $actor,
+            'Submitted application on behalf of student',
+            'submitted'
+        );
+
         $application = Application::create([
             'user_id' => $student->id,
             'program_id' => $request->filled('program_id') ? $request->input('program_id') : null,
@@ -122,6 +138,8 @@ class StaffController extends Controller
             'notes' => $request->input('notes'),
             'data' => $initialData,
             'current_step' => 4,
+            'processed_by' => $actor?->id,
+            'processed_at' => now(),
         ]);
 
         // Handle any uploaded passport/transcript/English/photo/additional documents

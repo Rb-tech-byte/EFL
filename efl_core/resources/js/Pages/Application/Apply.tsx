@@ -1066,7 +1066,8 @@ export default function Apply({ program, application, auth }: any) {
                                 variant="compact"
                                 applicationId={application.id}
                                 status={application.status}
-                                signedDate={application.updated_at || application.created_at}
+                                processor={application.processor}
+                                signedDate={application.processed_at || application.updated_at || application.created_at}
                             />
                         </div>
                         <p className="text-sm text-gray-500">By clicking Submit, you confirm that all information is accurate.</p>

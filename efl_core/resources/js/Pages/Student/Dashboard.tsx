@@ -231,7 +231,8 @@ export default function Dashboard({ stats, recentApplications, messages, univers
                                     variant="compact"
                                     applicationId={previewApp.id}
                                     status={previewApp.status}
-                                    signedDate={previewApp.date}
+                                    processor={previewApp.processor}
+                                    signedDate={previewApp.processed_at || previewApp.date}
                                 />
                             </div>
 

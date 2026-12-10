@@ -63,6 +63,7 @@ export default function StaffApplications({ applications }: { applications: any 
                 row.data?.course,
                 row.data?.custom_course,
                 row.status,
+                row.processor?.name,
             ]
                 .filter(Boolean)
                 .join(' '),
@@ -79,6 +80,13 @@ export default function StaffApplications({ applications }: { applications: any 
         },
         { header: 'University', accessor: (r: any) => r.program?.university?.name || 'Direct Application' },
         { header: 'Status', accessor: (r: any) => (r.status || 'draft').toUpperCase() },
+        {
+            header: 'Processed By',
+            accessor: (r: any) =>
+                r.processor
+                    ? `${r.processor.name} (${r.processor.role === 'staff' ? 'Counsellor' : r.processor.role})`
+                    : 'Not Processed',
+        },
         {
             header: 'Submitted',
             accessor: (r: any) =>
@@ -143,6 +151,7 @@ export default function StaffApplications({ applications }: { applications: any 
                                     <th className="px-4 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Applicant</th>
                                     <th className="px-4 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Program &amp; University</th>
                                     <th className="px-4 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Status</th>
+                                    <th className="px-4 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Processed By</th>
                                     <th className="px-4 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Submitted</th>
                                     <th className="px-4 py-3 text-right text-xs font-bold text-gray-500 uppercase tracking-wider">Actions</th>
                                 </tr>
@@ -168,6 +177,18 @@ export default function StaffApplications({ applications }: { applications: any 
                                                 <Badge variant={statusVariant(row.status)}>
                                                     {(row.status || 'draft').replace('_', ' ')}
                                                 </Badge>
+                                            </td>
+                                            <td className="px-4 py-3.5 whitespace-nowrap">
+                                                {row.processor ? (
+                                                    <div>
+                                                        <div className="text-xs font-bold text-gray-900">{row.processor.name}</div>
+                                                        <div className="text-[11px] text-gray-500 capitalize">
+                                                            {row.processor.role === 'staff' ? 'Counsellor' : row.processor.role}
+                                                        </div>
+                                                    </div>
+                                                ) : (
+                                                    <span className="text-xs text-gray-400">—</span>
+                                                )}
                                             </td>
                                             <td className="px-4 py-3.5 whitespace-nowrap text-xs text-gray-600">
                                                 {row.submitted_at
@@ -198,7 +219,7 @@ export default function StaffApplications({ applications }: { applications: any 
                                     ))
                                 ) : (
                                     <tr>
-                                        <td colSpan={6} className="px-4 py-10 text-center text-sm text-gray-500">
+                                        <td colSpan={7} className="px-4 py-10 text-center text-sm text-gray-500">
                                             No student applications found.
                                         </td>
                                     </tr>

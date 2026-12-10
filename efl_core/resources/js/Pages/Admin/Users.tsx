@@ -1,5 +1,5 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import { Head, useForm } from '@inertiajs/react';
+import { Head, router, useForm } from '@inertiajs/react';
 import { useMemo, useState } from 'react';
 import Modal from '@/Components/Modal';
 import PrimaryButton from '@/Components/PrimaryButton';
@@ -16,13 +16,26 @@ export default function Users({ users }: { users: any[] }) {
     const [editingUser, setEditingUser] = useState<any>(null);
     const [userToDelete, setUserToDelete] = useState<any>(null);
 
-    const { data, setData, post, put, delete: destroy, processing, errors, reset } = useForm({
+    const { data, setData, post, delete: destroy, processing, errors, reset } = useForm<{
+        name: string;
+        email: string;
+        password: string;
+        password_confirmation: string;
+        role: string;
+        signature_title: string;
+        signature_file: File | null;
+        clear_signature: boolean;
+    }>({
         name: '',
         email: '',
         password: '',
         password_confirmation: '',
         role: 'student',
+        signature_title: '',
+        signature_file: null,
+        clear_signature: false,
     });
+    const [submittingEdit, setSubmittingEdit] = useState(false);
 
     const openCreateModal = () => {
         setEditingUser(null);
@@ -38,6 +51,9 @@ export default function Users({ users }: { users: any[] }) {
             password: '',
             password_confirmation: '',
             role: user.role,
+            signature_title: user.signature_title || '',
+            signature_file: null,
+            clear_signature: false,
         });
         setIsModalOpen(true);
     };
@@ -60,11 +76,29 @@ export default function Users({ users }: { users: any[] }) {
     const submit = (e: React.FormEvent) => {
         e.preventDefault();
         if (editingUser) {
-            put(route('admin.users.update', editingUser.id), {
-                onSuccess: () => closeModal(),
-            });
+            setSubmittingEdit(true);
+            router.post(
+                route('admin.users.update', editingUser.id),
+                {
+                    _method: 'put',
+                    name: data.name,
+                    email: data.email,
+                    role: data.role,
+                    password: data.password,
+                    password_confirmation: data.password_confirmation,
+                    signature_title: data.signature_title,
+                    signature_file: data.signature_file,
+                    clear_signature: data.clear_signature ? 1 : 0,
+                },
+                {
+                    forceFormData: true,
+                    onSuccess: () => closeModal(),
+                    onFinish: () => setSubmittingEdit(false),
+                }
+            );
         } else {
             post(route('admin.users.store'), {
+                forceFormData: true,
                 onSuccess: () => closeModal(),
             });
         }
@@ -107,6 +141,15 @@ export default function Users({ users }: { users: any[] }) {
         { header: 'Name', accessor: (u: any) => u.name },
         { header: 'Email', accessor: (u: any) => u.email },
         { header: 'Role', accessor: (u: any) => (u.role === 'staff' ? 'COUNSELLOR' : (u.role || '').toUpperCase()) },
+        {
+            header: 'Officer Signature',
+            accessor: (u: any) =>
+                u.role === 'admin' || u.role === 'staff'
+                    ? u.signature_url
+                        ? 'Uploaded'
+                        : 'Not Uploaded'
+                    : 'N/A',
+        },
         { header: 'Joined', accessor: (u: any) => u.created_at || '' },
     ];
 
@@ -146,6 +189,7 @@ export default function Users({ users }: { users: any[] }) {
                                             <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
                                             <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
                                             <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Role</th>
+                                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Signature</th>
                                             <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
                                         </tr>
                                     </thead>
@@ -154,6 +198,9 @@ export default function Users({ users }: { users: any[] }) {
                                             <tr key={user.id}>
                                                 <td className="px-6 py-4 whitespace-nowrap">
                                                     <div className="text-sm font-medium text-gray-900">{user.name}</div>
+                                                    {user.signature_title && (
+                                                        <div className="text-[11px] text-gray-500">{user.signature_title}</div>
+                                                    )}
                                                 </td>
                                                 <td className="px-6 py-4 whitespace-nowrap">
                                                     <div className="text-sm text-gray-500">{user.email}</div>
@@ -167,6 +214,24 @@ export default function Users({ users }: { users: any[] }) {
                                                         {user.role === 'staff' ? 'Counsellor' : user.role}
                                                     </span>
                                                 </td>
+                                                <td className="px-6 py-4 whitespace-nowrap">
+                                                    {user.role === 'admin' || user.role === 'staff' ? (
+                                                        user.signature_url ? (
+                                                            <div className="flex items-center gap-2">
+                                                                <img
+                                                                    src={user.signature_url}
+                                                                    alt={`${user.name} signature`}
+                                                                    className="h-7 max-w-[90px] object-contain border border-gray-200 rounded bg-white px-1 mix-blend-multiply"
+                                                                />
+                                                                <span className="text-[11px] font-bold text-emerald-700">On File</span>
+                                                            </div>
+                                                        ) : (
+                                                            <span className="text-xs text-gray-400">Not uploaded</span>
+                                                        )
+                                                    ) : (
+                                                        <span className="text-xs text-gray-300">—</span>
+                                                    )}
+                                                </td>
                                                 <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                                                     <button onClick={() => openEditModal(user)} className="text-primary-600 hover:text-primary-900 mr-4">Edit</button>
                                                     <button onClick={() => openDeleteModal(user)} className="text-red-600 hover:text-red-900">Delete</button>
@@ -174,7 +239,7 @@ export default function Users({ users }: { users: any[] }) {
                                             </tr>
                                         )) : (
                                             <tr>
-                                                <td colSpan={4} className="px-6 py-12 text-center text-sm text-gray-500">
+                                                <td colSpan={5} className="px-6 py-12 text-center text-sm text-gray-500">
                                                     No users match your search or filter.
                                                 </td>
                                             </tr>
@@ -246,6 +311,58 @@ export default function Users({ users }: { users: any[] }) {
                         <InputError message={errors.role} className="mt-2" />
                     </div>
 
+                    {(data.role === 'admin' || data.role === 'staff') && (
+                        <div className="mb-4 p-4 rounded-xl bg-primary-50/50 border border-primary-200 space-y-3">
+                            <div className="text-xs font-bold uppercase tracking-wider text-primary-800">
+                                Officer Signature &amp; Designation (For Processed Applications)
+                            </div>
+
+                            <div>
+                                <InputLabel htmlFor="signature_title" value="Designation / Title (Optional)" />
+                                <TextInput
+                                    id="signature_title"
+                                    type="text"
+                                    value={data.signature_title}
+                                    onChange={(e) => setData('signature_title', e.target.value)}
+                                    placeholder={data.role === 'staff' ? 'e.g. Senior Admissions Counsellor' : 'e.g. Admissions Director'}
+                                    className="mt-1 block w-full"
+                                />
+                                <InputError message={errors.signature_title} className="mt-1" />
+                            </div>
+
+                            {editingUser?.signature_url && !data.clear_signature && (
+                                <div className="flex items-center justify-between gap-3 bg-white p-2.5 rounded-lg border border-gray-200">
+                                    <img
+                                        src={editingUser.signature_url}
+                                        alt="Current Signature"
+                                        className="h-10 max-w-[160px] object-contain mix-blend-multiply"
+                                    />
+                                    <label className="inline-flex items-center gap-1.5 text-xs text-red-700 font-semibold cursor-pointer">
+                                        <input
+                                            type="checkbox"
+                                            checked={data.clear_signature}
+                                            onChange={(e) => setData('clear_signature', e.target.checked)}
+                                            className="rounded border-gray-300 text-red-600 focus:ring-red-500"
+                                        />
+                                        Remove signature
+                                    </label>
+                                </div>
+                            )}
+
+                            <div>
+                                <InputLabel htmlFor="user_signature_file" value="Upload Signature Image (PNG/JPG/WEBP/SVG, max 2MB)" />
+                                <input
+                                    id="user_signature_file"
+                                    type="file"
+                                    accept=".png,.jpg,.jpeg,.webp,.svg,image/png,image/jpeg,image/webp,image/svg+xml"
+                                    onChange={(e) => setData('signature_file', e.target.files?.[0] || null)}
+                                    className="mt-1 block w-full text-xs text-gray-700 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-primary-600 file:text-white hover:file:bg-primary-700 cursor-pointer"
+                                />
+                                <InputError message={errors.signature_file} className="mt-1" />
+                            </div>
+                        </div>
+                    )}
+
                     <div className="mb-4">
                         <InputLabel htmlFor="password" value={editingUser ? "Password (Leave blank to keep current)" : "Password"} />
                         <TextInput
@@ -271,7 +388,7 @@ export default function Users({ users }: { users: any[] }) {
 
                     <div className="flex justify-end gap-4">
                         <SecondaryButton onClick={closeModal}>Cancel</SecondaryButton>
-                        <PrimaryButton disabled={processing}>{editingUser ? 'Update' : 'Create'}</PrimaryButton>
+                        <PrimaryButton disabled={processing || submittingEdit}>{editingUser ? 'Update' : 'Create'}</PrimaryButton>
                     </div>
                 </form>
             </Modal>

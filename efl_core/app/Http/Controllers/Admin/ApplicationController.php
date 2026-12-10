@@ -12,13 +12,21 @@ class ApplicationController extends Controller
     public function index()
     {
         return Inertia::render('Admin/Applications', [
-            'applications' => Application::with(['user:id,name,email', 'program.university'])->latest()->get()
+            'applications' => Application::with([
+                'user:id,name,email',
+                'program.university',
+                'processor:id,name,email,role,signature_path,signature_title',
+            ])->latest()->get()
         ]);
     }
 
     public function show(Application $application)
     {
-        $application->load(['user', 'program.university']);
+        $application->load([
+            'user',
+            'program.university',
+            'processor:id,name,email,role,signature_path,signature_title',
+        ]);
         return Inertia::render('Admin/Applications/Show', [
             'application' => $application
         ]);
@@ -42,13 +50,23 @@ class ApplicationController extends Controller
             'statement' => 'nullable|string',
         ]);
 
+        $actor = $request->user();
+        $dataPayload = Application::appendProcessingHistory(
+            ['statement' => $request->statement],
+            $actor,
+            'Created application',
+            (string) $request->status
+        );
+
         Application::create([
             'user_id' => $request->user_id,
             'program_id' => $request->program_id,
             'status' => $request->status,
             'notes' => $request->notes,
-            'data' => ['statement' => $request->statement],
-            'current_step' => 1
+            'data' => $dataPayload,
+            'current_step' => 1,
+            'processed_by' => $actor?->id,
+            'processed_at' => now(),
         ]);
 
         return redirect()->route('admin.applications.index')->with('success', 'Application created successfully.');
@@ -83,10 +101,20 @@ class ApplicationController extends Controller
 
         $mergedData = \App\Support\ApplicationDocumentHandler::mergeAndStore($request, $application, $inputData);
 
+        $actor = $request->user();
+        $mergedData = Application::appendProcessingHistory(
+            $mergedData,
+            $actor,
+            'Processed / updated status to ' . strtoupper(str_replace('_', ' ', (string) $request->status)),
+            (string) $request->status
+        );
+
         $updatePayload = [
             'status' => $request->status,
             'notes' => $request->notes,
             'data' => $mergedData,
+            'processed_by' => $actor?->id,
+            'processed_at' => now(),
         ];
 
         if ($request->filled('program_id')) {

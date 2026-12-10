@@ -15,7 +15,7 @@ class StudentController extends Controller
         /** @var \App\Models\User $user */
         $user = Auth::user();
         $applications = $user->applications()
-            ->with(['program.university'])
+            ->with(['program.university', 'processor:id,name,email,role,signature_path,signature_title'])
             ->latest()
             ->get()
             ->map(function ($app) {
@@ -28,6 +28,14 @@ class StudentController extends Controller
                     'status' => $app->status,
                     'status_label' => ucfirst(str_replace('_', ' ', $app->status)),
                     'date' => $app->created_at ? $app->created_at->format('M d, Y') : '',
+                    'processed_at' => $app->processed_at?->toIso8601String(),
+                    'processor' => $app->processor ? [
+                        'id' => $app->processor->id,
+                        'name' => $app->processor->name,
+                        'role' => $app->processor->role,
+                        'signature_url' => $app->processor->signature_url,
+                        'signature_title' => $app->processor->defaultSignatoryTitle(),
+                    ] : null,
                     'data' => $app->data,
                 ];
             });

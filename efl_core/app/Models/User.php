@@ -3,6 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -14,6 +15,7 @@ use App\Models\Order;
 use App\Models\Wishlist;
 use App\Models\UserLibrary;
 use App\Models\BookReview;
+use App\Support\PublicAssetUrl;
 
 class User extends Authenticatable
 {
@@ -30,6 +32,12 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
+        'signature_path',
+        'signature_title',
+    ];
+
+    protected $appends = [
+        'signature_url',
     ];
 
     /**
@@ -106,6 +114,36 @@ class User extends Authenticatable
     }
 
     // Helper methods
+    protected function signatureUrl(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => ! empty($this->signature_path) ? PublicAssetUrl::prefix($this->signature_path) : null,
+        );
+    }
+
+    public function canProcessApplications(): bool
+    {
+        return in_array($this->role, ['admin', 'staff'], true);
+    }
+
+    public function defaultSignatoryTitle(): string
+    {
+        if (! empty($this->signature_title)) {
+            return (string) $this->signature_title;
+        }
+
+        return match ($this->role) {
+            'staff' => 'Admissions Counsellor • Liberty Study Abroad',
+            'admin' => 'Admissions Administrator • Liberty Study Abroad',
+            default => 'Authorized Representative • Admissions Office',
+        };
+    }
+
+    public function processedApplications()
+    {
+        return $this->hasMany(Application::class, 'processed_by');
+    }
+
     public function isAuthor()
     {
         return $this->role === 'author' && $this->authorProfile()->exists();

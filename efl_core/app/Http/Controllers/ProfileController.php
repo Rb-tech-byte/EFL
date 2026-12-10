@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
+use App\Support\UserSignatureHandler;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -38,6 +39,40 @@ class ProfileController extends Controller
         $request->user()->save();
 
         return Redirect::route('profile.edit');
+    }
+
+    /**
+     * Upload or draw the authenticated Admin/Counsellor's personal signature.
+     */
+    public function updateSignature(Request $request): RedirectResponse
+    {
+        $user = $request->user();
+
+        if (! $user || ! $user->canProcessApplications()) {
+            abort(403, 'Only Admins and Counsellors can configure an official application signature.');
+        }
+
+        $request->validate(UserSignatureHandler::validationRules());
+
+        UserSignatureHandler::apply($request, $user);
+
+        return Redirect::route('profile.edit')->with('success', 'Official signature settings saved successfully.');
+    }
+
+    /**
+     * Remove the authenticated Admin/Counsellor's personal signature image.
+     */
+    public function destroySignature(Request $request): RedirectResponse
+    {
+        $user = $request->user();
+
+        if (! $user || ! $user->canProcessApplications()) {
+            abort(403, 'Only Admins and Counsellors can manage an official application signature.');
+        }
+
+        UserSignatureHandler::clear($user);
+
+        return Redirect::route('profile.edit')->with('success', 'Signature image removed.');
     }
 
     /**

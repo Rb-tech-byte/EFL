@@ -309,6 +309,70 @@ export default function Show({ application }: any) {
                                     {application.notes || 'No internal admin notes recorded.'}
                                 </div>
                             </div>
+
+                            {/* Processing Accountability & Audit Trail */}
+                            {(application.processor || (Array.isArray(appData.processing_history) && appData.processing_history.length > 0)) && (
+                                <div className="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
+                                    <h4 className="font-bold text-sm uppercase tracking-wider text-gray-800 border-b pb-2 mb-4">
+                                        Processing Accountability &amp; Audit Trail
+                                    </h4>
+                                    {application.processor && (
+                                        <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-primary-50/70 border border-primary-200 mb-4">
+                                            <div>
+                                                <div className="text-[11px] font-bold uppercase tracking-wider text-primary-700">
+                                                    Last Processed By
+                                                </div>
+                                                <div className="text-sm font-bold text-gray-900 mt-0.5 flex items-center gap-2">
+                                                    <span>{application.processor.name}</span>
+                                                    <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-white text-primary-800 border border-primary-200">
+                                                        {application.processor.role === 'staff' ? 'Counsellor' : application.processor.role}
+                                                    </span>
+                                                </div>
+                                                {application.processor.email && (
+                                                    <div className="text-xs text-gray-600">{application.processor.email}</div>
+                                                )}
+                                            </div>
+                                            <div className="text-right">
+                                                <div className="text-[11px] font-bold uppercase tracking-wider text-gray-500">
+                                                    Signature Status
+                                                </div>
+                                                <span className={`inline-block mt-0.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${application.processor.signature_url ? 'bg-emerald-100 text-emerald-800' : 'bg-secondary-100 text-secondary-900'}`}>
+                                                    {application.processor.signature_url ? 'Personal Signature Applied' : 'Default Office Signature'}
+                                                </span>
+                                                {application.processed_at && (
+                                                    <div className="text-[11px] text-gray-500 mt-1">
+                                                        {new Date(application.processed_at).toLocaleString()}
+                                                    </div>
+                                                )}
+                                            </div>
+                                        </div>
+                                    )}
+
+                                    {Array.isArray(appData.processing_history) && appData.processing_history.length > 0 && (
+                                        <div className="space-y-2 no-print">
+                                            <div className="text-[11px] font-bold uppercase tracking-wider text-gray-500">
+                                                Activity History
+                                            </div>
+                                            <ul className="divide-y divide-gray-100 border border-gray-200 rounded-xl bg-gray-50/60">
+                                                {[...appData.processing_history].reverse().map((entry: any, idx: number) => (
+                                                    <li key={idx} className="px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                                                        <div>
+                                                            <span className="font-bold text-gray-900">{entry.name}</span>{' '}
+                                                            <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-primary-100 text-primary-800">
+                                                                {entry.role_label || (entry.role === 'staff' ? 'Counsellor' : entry.role)}
+                                                            </span>
+                                                            <span className="text-gray-600"> — {entry.action}</span>
+                                                        </div>
+                                                        <span className="text-[11px] text-gray-500 font-mono">
+                                                            {entry.timestamp ? new Date(entry.timestamp).toLocaleString() : ''}
+                                                        </span>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    )}
+                                </div>
+                            )}
                         </div>
                     </div>
 
@@ -318,7 +382,8 @@ export default function Show({ application }: any) {
                             variant="full"
                             applicationId={application.id}
                             status={data.status || application.status}
-                            signedDate={application.updated_at || application.submitted_at}
+                            processor={application.processor}
+                            signedDate={application.processed_at || application.updated_at || application.submitted_at}
                         />
                     </div>
                 </div>

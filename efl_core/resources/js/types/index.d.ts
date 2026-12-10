@@ -4,6 +4,9 @@ export interface User {
     email: string;
     email_verified_at?: string;
     role?: string;
+    signature_path?: string | null;
+    signature_url?: string | null;
+    signature_title?: string | null;
 }
 
 export type PageProps<

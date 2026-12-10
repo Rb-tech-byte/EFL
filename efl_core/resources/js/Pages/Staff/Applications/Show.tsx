@@ -160,6 +160,17 @@ export default function StaffApplicationShow({ application }: { application: any
                                         {appData.intake_date || application.program?.intake_date || 'Next Available'}
                                     </div>
                                 </div>
+                                {application.processor && (
+                                    <div className="sm:col-span-2 pt-2 border-t border-gray-200">
+                                        <div className="text-[11px] font-bold uppercase text-gray-500">Processed By</div>
+                                        <div className="font-bold text-gray-900 mt-0.5 flex items-center gap-2">
+                                            <span>{application.processor.name}</span>
+                                            <span className="px-2 py-0.5 rounded bg-primary-50 text-primary-700 border border-primary-200 text-[10px] font-bold uppercase">
+                                                {application.processor.role === 'staff' ? 'Counsellor' : application.processor.role}
+                                            </span>
+                                        </div>
+                                    </div>
+                                )}
                             </div>
 
                             {/* Optional Passport Photo */}
@@ -279,7 +290,8 @@ export default function StaffApplicationShow({ application }: { application: any
                         <OfficialStampSignature
                             applicationId={application.id}
                             status={application.status}
-                            signedDate={application.submitted_at || application.updated_at || application.created_at}
+                            processor={application.processor}
+                            signedDate={application.processed_at || application.submitted_at || application.updated_at || application.created_at}
                             variant="full"
                         />
                     </div>

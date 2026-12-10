@@ -1,5 +1,5 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import { Head, useForm, Link } from '@inertiajs/react';
+import { Head, useForm, Link, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import Modal from '@/Components/Modal';
 import PrimaryButton from '@/Components/PrimaryButton';
@@ -12,6 +12,7 @@ import { AdminPagination, AdminTableToolbar, useAdminTable } from '@/Components/
 import { useMemo } from 'react';
 
 export default function Applications({ applications }: { applications: any[] }) {
+    const authUser = (usePage().props as any)?.auth?.user;
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
     const [editingApp, setEditingApp] = useState<any>(null);
@@ -79,6 +80,12 @@ export default function Applications({ applications }: { applications: any[] }) 
         return Array.from(names).sort().map((n) => ({ label: n, value: n }));
     }, [applications]);
 
+    const processorOptions = useMemo(() => {
+        const names = new Set<string>();
+        applications.forEach((a) => names.add(a.processor?.name || 'Unprocessed'));
+        return Array.from(names).sort().map((n) => ({ label: n, value: n }));
+    }, [applications]);
+
     const appFilters = useMemo(
         () => [
             {
@@ -99,8 +106,14 @@ export default function Applications({ applications }: { applications: any[] }) 
                 options: universityOptions,
                 match: (row: any, val: string) => (row.program?.university?.name || 'LSA Direct') === val,
             },
+            {
+                key: 'processor',
+                label: 'Processed By',
+                options: processorOptions,
+                match: (row: any, val: string) => (row.processor?.name || 'Unprocessed') === val,
+            },
         ],
-        [universityOptions]
+        [universityOptions, processorOptions]
     );
 
     const table = useAdminTable({
@@ -116,6 +129,8 @@ export default function Applications({ applications }: { applications: any[] }) 
                 app.data?.course,
                 app.data?.entry_level,
                 app.status,
+                app.processor?.name,
+                app.processor?.role === 'staff' ? 'counsellor' : app.processor?.role,
             ].join(' '),
         filters: appFilters,
     });
@@ -127,6 +142,13 @@ export default function Applications({ applications }: { applications: any[] }) 
         { header: 'Program / Course', accessor: (a: any) => a.program?.title || a.data?.course || a.data?.entry_level || 'Direct Application' },
         { header: 'University', accessor: (a: any) => a.program?.university?.name || 'LSA Direct' },
         { header: 'Status', accessor: (a: any) => (a.status || '').replace('_', ' ').toUpperCase() },
+        {
+            header: 'Processed By',
+            accessor: (a: any) =>
+                a.processor
+                    ? `${a.processor.name} (${a.processor.role === 'staff' ? 'Counsellor' : a.processor.role})`
+                    : 'Not Processed',
+        },
         { header: 'Submitted', accessor: (a: any) => a.submitted_at || a.created_at || '' },
     ];
 
@@ -169,6 +191,7 @@ export default function Applications({ applications }: { applications: any[] }) 
                                             <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Program</th>
                                             <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">University</th>
                                             <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Processed By</th>
                                             <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
                                         </tr>
                                     </thead>
@@ -190,6 +213,19 @@ export default function Applications({ applications }: { applications: any[] }) 
                                                         {app.status.replace('_', ' ').toUpperCase()}
                                                     </span>
                                                 </td>
+                                                <td className="px-6 py-4 whitespace-nowrap">
+                                                    {app.processor ? (
+                                                        <div>
+                                                            <div className="text-xs font-bold text-gray-900">{app.processor.name}</div>
+                                                            <div className="text-[11px] text-gray-500 capitalize">
+                                                                {app.processor.role === 'staff' ? 'Counsellor' : app.processor.role}
+                                                                {app.processor.signature_url ? ' • Signed' : ''}
+                                                            </div>
+                                                        </div>
+                                                    ) : (
+                                                        <span className="text-xs text-gray-400">Not assigned</span>
+                                                    )}
+                                                </td>
                                                 <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-3">
                                                     <Link href={route('admin.applications.show', app.id)} className="text-primary-600 hover:text-primary-900 font-semibold">View</Link>
                                                     <a href={`${route('admin.applications.show', app.id)}?print=1`} target="_blank" rel="noopener noreferrer" className="text-slate-700 hover:text-slate-950 font-semibold">Print</a>
@@ -200,7 +236,7 @@ export default function Applications({ applications }: { applications: any[] }) 
                                             </tr>
                                         )) : (
                                             <tr>
-                                                <td colSpan={5} className="px-6 py-12 text-center text-sm text-gray-500">
+                                                <td colSpan={6} className="px-6 py-12 text-center text-sm text-gray-500">
                                                     No applications match your search or filter.
                                                 </td>
                                             </tr>
@@ -261,13 +297,20 @@ export default function Applications({ applications }: { applications: any[] }) 
                     </div>
 
                     {editingApp && (
-                        <div className="mb-5">
+                        <div className="mb-5 space-y-2">
                             <OfficialStampSignature
                                 variant="compact"
                                 applicationId={editingApp.id}
                                 status={data.status || editingApp.status}
-                                signedDate={editingApp.updated_at || editingApp.submitted_at}
+                                processor={authUser || editingApp.processor}
+                                signedDate={editingApp.processed_at || editingApp.updated_at || editingApp.submitted_at}
                             />
+                            {authUser && (
+                                <p className="text-[11px] text-gray-500">
+                                    Updating this application will record <strong className="text-gray-800">{authUser.name}</strong> as the processing officer
+                                    {authUser.signature_url ? ' using your personal uploaded signature.' : ' (upload your personal signature in Profile to personalize it).'}
+                                </p>
+                            )}
                         </div>
                     )}
 

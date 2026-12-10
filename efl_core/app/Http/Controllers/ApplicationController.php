@@ -45,6 +45,8 @@ class ApplicationController extends Controller
             ]);
         }
 
+        $application->load('processor:id,name,email,role,signature_path,signature_title');
+
         return Inertia::render('Application/Apply', [
             'program' => $program,
             'application' => $application
@@ -56,6 +58,8 @@ class ApplicationController extends Controller
         if ($application->user_id !== Auth::id() && Auth::user()?->role !== 'admin') {
             abort(403);
         }
+
+        $application->load('processor:id,name,email,role,signature_path,signature_title');
 
         $program = $application->program;
         if (!$program) {
