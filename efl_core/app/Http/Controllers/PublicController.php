@@ -21,11 +21,18 @@ class PublicController extends Controller
         }
 
         if ($request->filled('level')) {
-            $query->where('study_level', $request->level);
+            $query->where('study_level', 'like', '%' . $request->level . '%');
         }
 
         if ($request->filled('search')) {
-            $query->where('title', 'like', '%' . $request->search . '%');
+            $search = $request->search;
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', '%' . $search . '%')
+                    ->orWhere('institution_name', 'like', '%' . $search . '%')
+                    ->orWhereHas('university', function ($uq) use ($search) {
+                        $uq->where('name', 'like', '%' . $search . '%');
+                    });
+            });
         }
 
         $scholarships = $query->latest()->paginate(9)->withQueryString();

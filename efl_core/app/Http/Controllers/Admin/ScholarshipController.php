@@ -39,20 +39,12 @@ class ScholarshipController extends Controller
      */
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'university_id' => 'required|exists:universities,id',
-            'study_level' => 'nullable|string',
-            'funding_type' => 'nullable|string',
-            'description' => 'nullable|string',
-            'deadline' => 'nullable|date',
-        ]);
+        $payload = $this->validateAndNormalize($request);
+        $payload['slug'] = Str::slug($payload['title']) . '-' . Str::random(6);
 
-        $validated['slug'] = Str::slug($validated['title']) . '-' . Str::random(6);
+        Scholarship::create($payload);
 
-        Scholarship::create($validated);
-
-        return redirect()->back();
+        return redirect()->back()->with('success', 'Scholarship created successfully.');
     }
 
     /**
@@ -77,23 +69,70 @@ class ScholarshipController extends Controller
     public function update(Request $request, string $id)
     {
         $scholarship = Scholarship::findOrFail($id);
+        $payload = $this->validateAndNormalize($request);
+
+        if ($scholarship->title !== $payload['title']) {
+            $payload['slug'] = Str::slug($payload['title']) . '-' . Str::random(6);
+        }
+
+        $scholarship->update($payload);
+
+        return redirect()->back()->with('success', 'Scholarship updated successfully.');
+    }
+
+    /**
+     * Validate and normalize institution (partner university or manual sponsor) and multiple study levels.
+     *
+     * @return array<string, mixed>
+     */
+    protected function validateAndNormalize(Request $request): array
+    {
+        // Treat '__other__' sentinel or blank string as null university_id so manual institution_name is used
+        if ($request->input('university_id') === '__other__' || $request->input('university_id') === '') {
+            $request->merge(['university_id' => null]);
+        }
 
         $validated = $request->validate([
             'title' => 'required|string|max:255',
-            'university_id' => 'required|exists:universities,id',
-            'study_level' => 'nullable|string',
-            'funding_type' => 'nullable|string',
+            'university_id' => 'nullable|integer|exists:universities,id|required_without:institution_name',
+            'institution_name' => 'nullable|string|max:255|required_without:university_id',
+            'study_level' => 'nullable|string|max:500',
+            'study_levels' => 'nullable|array',
+            'study_levels.*' => 'string|max:100',
+            'funding_type' => 'nullable|string|max:255',
             'description' => 'nullable|string',
             'deadline' => 'nullable|date',
+        ], [
+            'university_id.required_without' => 'Please select a partner university or enter a custom institution/sponsor name.',
+            'institution_name.required_without' => 'Please enter the institution, organization, or government sponsor name.',
         ]);
 
-        if ($scholarship->title !== $validated['title']) {
-            $validated['slug'] = Str::slug($validated['title']) . '-' . Str::random(6);
+        // Normalize institution: partner university takes precedence if chosen; otherwise store manual sponsor name
+        if (! empty($validated['university_id'])) {
+            $validated['institution_name'] = null;
+        } else {
+            $validated['university_id'] = null;
+            $validated['institution_name'] = trim((string) ($validated['institution_name'] ?? ''));
         }
 
-        $scholarship->update($validated);
+        // Normalize multiple study levels into a clean comma-separated string
+        if (is_array($validated['study_levels'] ?? null)) {
+            $levels = array_values(array_unique(array_filter(
+                array_map(fn ($v) => trim((string) $v), $validated['study_levels']),
+                fn (string $v) => $v !== ''
+            )));
+            $validated['study_level'] = count($levels) > 0 ? implode(', ', $levels) : null;
+        } elseif (isset($validated['study_level'])) {
+            $levels = array_values(array_unique(array_filter(
+                array_map('trim', explode(',', (string) $validated['study_level'])),
+                fn (string $v) => $v !== ''
+            )));
+            $validated['study_level'] = count($levels) > 0 ? implode(', ', $levels) : null;
+        }
 
-        return redirect()->back();
+        unset($validated['study_levels']);
+
+        return $validated;
     }
 
     /**

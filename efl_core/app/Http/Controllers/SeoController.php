@@ -232,7 +232,7 @@ class SeoController extends Controller
             if (Schema::hasTable('scholarships')) {
                 $lines[] = '## Active Scholarships & Grants';
                 foreach (Scholarship::with('university')->where('is_active', true)->get() as $s) {
-                    $uni = $s->university?->name ?? 'Partner Universities';
+                    $uni = $s->institution_display ?: 'Partner Universities';
                     $lines[] = "- {$s->title} — {$uni} | Funding: " . ($s->funding_type ?: 'Merit / Tuition Grant') . " ({$baseUrl}/scholarships)";
                 }
                 $lines[] = '';

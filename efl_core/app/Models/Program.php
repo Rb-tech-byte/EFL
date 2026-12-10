@@ -24,7 +24,6 @@ class Program extends Model
 
     protected $casts = [
         'requirements' => 'array',
-        'intake_date' => 'date',
         'is_active' => 'boolean',
     ];
 

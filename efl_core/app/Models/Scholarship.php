@@ -11,6 +11,7 @@ class Scholarship extends Model
 
     protected $fillable = [
         'university_id',
+        'institution_name',
         'title',
         'slug',
         'description',
@@ -24,6 +25,40 @@ class Scholarship extends Model
         'deadline' => 'date',
         'is_active' => 'boolean',
     ];
+
+    protected $appends = [
+        'institution_display',
+        'study_levels',
+    ];
+
+    public function getInstitutionDisplayAttribute(): string
+    {
+        if ($this->relationLoaded('university') && $this->university) {
+            return (string) $this->university->name;
+        }
+
+        if ($this->university_id && $this->university) {
+            return (string) $this->university->name;
+        }
+
+        return trim((string) ($this->institution_name ?? '')) ?: 'Independent Sponsor';
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    public function getStudyLevelsAttribute(): array
+    {
+        $raw = trim((string) ($this->study_level ?? ''));
+        if ($raw === '') {
+            return [];
+        }
+
+        return array_values(array_unique(array_filter(
+            array_map('trim', explode(',', $raw)),
+            fn (string $v) => $v !== ''
+        )));
+    }
 
     public function university()
     {

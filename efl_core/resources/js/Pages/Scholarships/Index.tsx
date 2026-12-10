@@ -63,10 +63,15 @@ export default function ScholarshipsIndex({ scholarships, destinations, filters 
                                     value={data.level}
                                     onChange={e => setData('level', e.target.value)}
                                 >
-                                    <option value="">Post Graduate</option>
+                                    <option value="">All Study Levels</option>
+                                    <option value="Pre-University">Pre-University / Foundation</option>
+                                    <option value="Diploma">Diploma</option>
                                     <option value="Undergraduate">Undergraduate</option>
                                     <option value="Postgraduate">Postgraduate</option>
+                                    <option value="Masters">Masters</option>
                                     <option value="PhD">PhD</option>
+                                    <option value="Vocational">Vocational</option>
+                                    <option value="Short Courses">Short Courses</option>
                                 </select>
                             </div>
                             <div className="md:col-span-2">
@@ -102,7 +107,7 @@ export default function ScholarshipsIndex({ scholarships, destinations, filters 
                                             {scholarship.title}
                                         </h3>
                                         <div className="text-gray-500 text-sm mb-4 font-medium">
-                                            {scholarship.university?.name}
+                                            {scholarship.institution_display || scholarship.university?.name || scholarship.institution_name || 'Independent Sponsor'}
                                         </div>
 
                                         <div className="space-y-2 mb-6 mt-auto">

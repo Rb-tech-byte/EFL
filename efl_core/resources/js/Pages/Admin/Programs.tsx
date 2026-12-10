@@ -115,7 +115,7 @@ export default function Programs({ programs, universities }: { programs: any[], 
     const table = useAdminTable({
         items: programs,
         defaultPerPage: 5,
-        searchText: (p: any) => [p.title, p.university?.name, p.level, p.duration, p.tuition_fee].join(' '),
+        searchText: (p: any) => [p.title, p.university?.name, p.level, p.duration, p.tuition_fee, p.intake_date].join(' '),
         filters: programFilters,
     });
 
@@ -173,7 +173,9 @@ export default function Programs({ programs, universities }: { programs: any[], 
                                             <tr key={prog.id}>
                                                 <td className="px-6 py-4">
                                                     <div className="text-sm font-medium text-gray-900">{prog.title}</div>
-                                                    <div className="text-xs text-gray-500">{prog.duration} • {prog.tuition_fee}</div>
+                                                    <div className="text-xs text-gray-500">
+                                                        {[prog.duration, prog.tuition_fee, prog.intake_date ? `Intake: ${prog.intake_date}` : null].filter(Boolean).join(' • ')}
+                                                    </div>
                                                 </td>
                                                 <td className="px-6 py-4 whitespace-nowrap">
                                                     <div className="text-sm text-gray-900">{prog.university?.name}</div>
@@ -291,14 +293,28 @@ export default function Programs({ programs, universities }: { programs: any[], 
                         </div>
 
                         <div className="mb-4 col-span-2">
-                            <InputLabel htmlFor="intake_date" value="Intake Date" />
+                            <InputLabel htmlFor="intake_date" value="Intake Dates" />
                             <TextInput
                                 id="intake_date"
-                                type="date"
+                                type="text"
                                 value={data.intake_date}
                                 onChange={(e) => setData('intake_date', e.target.value)}
                                 className="mt-1 block w-full"
+                                placeholder="e.g. Jan / Feb / April, September & January, or Rolling"
                             />
+                            <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                                <span className="text-[11px] text-gray-500">Quick presets:</span>
+                                {['Jan / Feb / April', 'Jan / May / Sep', 'February / September', 'Rolling Admissions'].map((preset) => (
+                                    <button
+                                        key={preset}
+                                        type="button"
+                                        onClick={() => setData('intake_date', preset)}
+                                        className="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-gray-100 hover:bg-primary-50 hover:text-primary-700 text-gray-600 border border-gray-200 transition cursor-pointer"
+                                    >
+                                        {preset}
+                                    </button>
+                                ))}
+                            </div>
                             <InputError message={errors.intake_date} className="mt-2" />
                         </div>
 

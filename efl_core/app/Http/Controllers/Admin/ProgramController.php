@@ -29,7 +29,7 @@ class ProgramController extends Controller
             'tuition_fee' => 'nullable|string',
             'description' => 'nullable|string',
             'requirements' => 'nullable|string', // Expecting rich text or string for now, could be array if needed
-            'intake_date' => 'nullable|date',
+            'intake_date' => 'nullable|string|max:255',
             'is_active' => 'boolean',
         ]);
 
@@ -59,7 +59,7 @@ class ProgramController extends Controller
             'tuition_fee' => 'nullable|string',
             'description' => 'nullable|string',
             'requirements' => 'nullable|string',
-            'intake_date' => 'nullable|date',
+            'intake_date' => 'nullable|string|max:255',
             'is_active' => 'boolean',
         ]);
 

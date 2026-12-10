@@ -55,7 +55,14 @@ export default function ProgramShow({ program, relatedPrograms }: { program: Pro
                                 </div>
                                 <div className="flex items-center gap-2">
                                     
-                                    <span>Next Intake: {program.intake_date ? new Date(program.intake_date).toLocaleDateString() : 'Rolling'}</span>
+                                    <span>
+                                        Next Intake:{' '}
+                                        {program.intake_date
+                                            ? /^\d{4}-\d{2}-\d{2}/.test(program.intake_date)
+                                                ? new Date(program.intake_date).toLocaleDateString()
+                                                : program.intake_date
+                                            : 'Rolling'}
+                                    </span>
                                 </div>
                             </div>
                         </div>
